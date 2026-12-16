@@ -6,7 +6,18 @@
 
 [![Plato's Flashlight: Rigid O(d) Speech Prosody Alignment & Falsified Boundaries — Click to Open Playable 1080p 60fps Video on GitHub Pages](docs/media/platos_flashlight_typographic_reel.webp)](https://atlas3dss.github.io/platos-key-swiglu-pullback/#reel)
 
-> **Playable 1080p 60fps Video (Silent Loop):** [Watch inline on GitHub Pages (`#reel`)](https://atlas3dss.github.io/platos-key-swiglu-pullback/#reel) · [Direct MP4 (`docs/media/platos_flashlight_typographic_reel.mp4`)](docs/media/platos_flashlight_typographic_reel.mp4) — visual extension crediting **Vivien Cheng** and Stanford Hazy Research's *Plato's Key* animation.
+> **Playable 1080p 60fps Series (4 Silent Loops Extending *Plato's Key*):** [Watch all 4 inline on GitHub Pages (`#reel`)](https://atlas3dss.github.io/platos-key-swiglu-pullback/#reel) · Direct MP4s: [Overview (`#ss`)](docs/media/platos_flashlight_typographic_reel.mp4) · [1. Talker Transfer & Write Asymmetry (`#mx`)](docs/media/platos_flashlight_01_extract_map_swap.mp4) · [2. 3-Family Speech Mosaic (`#cx`)](docs/media/platos_flashlight_02_speech_mosaic_chaining.mp4) · [3. Sparse SwiGLU Switch Unlock (`#fig6`)](docs/media/platos_flashlight_03_sparse_switch_unlock.mp4) — visual extensions crediting **Vivien Cheng, Jerry Liu, Morris Yau & Chris Ré** (Stanford Hazy Research, *Plato's Key*).
+
+### Companion Beat-for-Beat Visual Extensions (Auto-Playing Previews — Click Any to Open 1080p 60fps Player)
+
+**1. Speech Talker Transfer & Write Asymmetry** (extends *Plato's Key* Fig. 1 `#mx` · [1080p MP4](docs/media/platos_flashlight_01_extract_map_swap.mp4))
+[![Speech Talker Transfer & Write Asymmetry — Click for 1080p 60fps player](docs/media/platos_flashlight_01_extract_map_swap.webp)](https://atlas3dss.github.io/platos-key-swiglu-pullback/#reel-1)
+
+**2. 3-Family Constant-Carrier Speech Mosaic** (extends *Plato's Key* Fig. 3 `#cx` · [1080p MP4](docs/media/platos_flashlight_02_speech_mosaic_chaining.mp4))
+[![3-Family Constant-Carrier Speech Mosaic — Click for 1080p 60fps player](docs/media/platos_flashlight_02_speech_mosaic_chaining.webp)](https://atlas3dss.github.io/platos-key-swiglu-pullback/#reel-2)
+
+**3. Sparse SwiGLU Switch Pullback & Codec Split** (extends *Plato's Key* Fig. 5 `#fig6` · [1080p MP4](docs/media/platos_flashlight_03_sparse_switch_unlock.mp4))
+[![Sparse SwiGLU Switch Pullback & Codec Split — Click for 1080p 60fps player](docs/media/platos_flashlight_03_sparse_switch_unlock.webp)](https://atlas3dss.github.io/platos-key-swiglu-pullback/#reel-3)
 
 ---
 

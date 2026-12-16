@@ -364,13 +364,42 @@
   
     <section class="card" id="reel">
       <div class="sec-head">
-        <h2>Plato's Flashlight — Rigid <code>O(d)</code> Geometry &amp; Falsified Boundaries (18.5 s Silent Loop)</h2>
-        <span class="badge badge-pass">1080P 60 FPS · SILENT LOOP · EXTENDING PLATO'S KEY</span>
+        <h2>Plato's Flashlight — Extending <em>Plato's Key</em> (4 Silent 1080p 60fps Loops)</h2>
+        <span class="badge badge-pass">1080P 60 FPS · SILENT LOOPS · EXTENDING PLATO'S KEY</span>
       </div>
-      <p>Visual extension crediting <strong>Vivien Cheng</strong> and Stanford Hazy Research's <em>Plato's Key</em> animation: five speech encoders/talkers rigidly align onto a shared prosody contour (<code>zohzoh</code> anchor), while <code>1-hop Text &rarr; TTS</code>, global text manifolds, and voiceless <code>shfsh</code> rebound at the <code>O(d)</code> boundary. <a href="media/platos_flashlight_typographic_reel.mp4" download>Download 1080p 60fps MP4</a>.</p>
-      <video class="safe-media reel-video" autoplay loop muted controls playsinline preload="metadata" src="media/platos_flashlight_typographic_reel.mp4">
-        Your browser does not support HTML5 video. <a href="media/platos_flashlight_typographic_reel.mp4">Download MP4</a>.
-      </video>
+      <p>Four beat-for-beat visual extensions crediting <strong>Vivien Cheng, Jerry Liu, Morris Yau &amp; Chris R&eacute;</strong> (Stanford Hazy Research, <em>Plato's Key</em>). Each loop extends one official <em>Plato's Key</em> figure onto speech prosody, SwiGLU switches, and falsified boundaries (<code>0 B</code> stock weights · <code>certifies_zero_unknowns: false</code>).</p>
+
+      <div style="margin-bottom:20px;">
+        <h3 style="margin:0 0 6px;">Overview · Shared Prosody Globe &amp; Falsified Boundaries (18.5 s · extends Fig. 6 <code>#ss</code>)</h3>
+        <p style="margin:0 0 8px;font-size:0.88rem;color:var(--muted);">Five speech encoders/talkers rigidly align onto a shared prosody contour (<code>zohzoh</code> anchor), while <code>1-hop Text &rarr; TTS</code>, global text manifolds, and voiceless <code>shfsh</code> rebound at the <code>O(d)</code> boundary. <a href="media/platos_flashlight_typographic_reel.mp4" download>Download 1080p 60fps MP4</a>.</p>
+        <video class="safe-media reel-video" autoplay loop muted controls playsinline preload="metadata" src="media/platos_flashlight_typographic_reel.mp4">
+          Your browser does not support HTML5 video. <a href="media/platos_flashlight_typographic_reel.mp4">Download MP4</a>.
+        </video>
+      </div>
+
+      <div id="reel-1" style="margin-bottom:20px;padding-top:12px;border-top:1px solid var(--border);">
+        <h3 style="margin:0 0 6px;">1 · Speech Talker Transfer &amp; Write Asymmetry (15.0 s · extends Fig. 1 <code>#mx</code>)</h3>
+        <p style="margin:0 0 8px;font-size:0.88rem;color:var(--muted);"><code>Extract</code> (<code>0.6B</code>, <code>0 B</code> kept) &rarr; <code>Rotate</code> (<code>0.6B &harr; 1.7B</code> Stiefel <code>+0.8884 / +0.9238</code>, RSA <code>+0.9748</code>; <code>1-hop Text &rarr; TTS</code> falsified) &rarr; <code>Write &amp; Test</code> (<code>Arm A 3.45 MB</code> meltdown vs. <code>Arm C 61.4 KB 0.0089 WER</code>, honestly noting <code>3/5</code> prereg / <code>Whispering 87.5%</code> voiced). <a href="media/platos_flashlight_01_extract_map_swap.mp4" download>Download 1080p 60fps MP4</a>.</p>
+        <video class="safe-media reel-video" autoplay loop muted controls playsinline preload="metadata" src="media/platos_flashlight_01_extract_map_swap.mp4">
+          Your browser does not support HTML5 video. <a href="media/platos_flashlight_01_extract_map_swap.mp4">Download MP4</a>.
+        </video>
+      </div>
+
+      <div id="reel-2" style="margin-bottom:20px;padding-top:12px;border-top:1px solid var(--border);">
+        <h3 style="margin:0 0 6px;">2 · 3-Family Constant-Carrier Speech Mosaic (18.0 s · extends Fig. 3 <code>#cx</code>)</h3>
+        <p style="margin:0 0 8px;font-size:0.88rem;color:var(--muted);"><code>Whisper</code> &middot; <code>WavLM</code> &middot; <code>Qwen-Tok 12Hz</code> on zero-text-variance <code>zohzoh</code> (<code>+0.2852..+0.3312</code>, <code>p = 0.0042</code>), sweeping <code>Ambient O(d)</code> &rarr; <code>Subspace O(16) +0.7313</code> &rarr; honest drop at voiceless <code>shfsh</code> (<code>F0 = 0</code>, <code>WavLM p = 0.172</code>) &rarr; shared equatorial plane (<code>Simultaneous-GPA +0.7248</code>). <a href="media/platos_flashlight_02_speech_mosaic_chaining.mp4" download>Download 1080p 60fps MP4</a>.</p>
+        <video class="safe-media reel-video" autoplay loop muted controls playsinline preload="metadata" src="media/platos_flashlight_02_speech_mosaic_chaining.mp4">
+          Your browser does not support HTML5 video. <a href="media/platos_flashlight_02_speech_mosaic_chaining.mp4">Download MP4</a>.
+        </video>
+      </div>
+
+      <div id="reel-3" style="padding-top:12px;border-top:1px solid var(--border);">
+        <h3 style="margin:0 0 6px;">3 · Sparse SwiGLU Switch Pullback &amp; Codec Split (15.5 s · extends Fig. 5 <code>#fig6</code>)</h3>
+        <p style="margin:0 0 8px;font-size:0.88rem;color:var(--muted);">Byte-matched linear probes track dense <code>L27</code> (<code>+0.8358</code>) yet flatten on sparse <code>Whispering L26#1854</code> (<code>+0.0843</code>); passing <code>8.2 KB</code> dual-weight <code>w_g, w_u</code> through <code>R &middot; SiLU</code> unlocks <code>+0.9200</code> (<code>17/17</code> switches <code>+0.9159</code> vs <code>+0.6007</code>, <code>Holm p = 4.58e-05</code>), while <code>Reverse Tok12Hz</code> preserves <code>0.0% F0</code> whisper at <code>0.0000 WER</code>. <a href="media/platos_flashlight_03_sparse_switch_unlock.mp4" download>Download 1080p 60fps MP4</a>.</p>
+        <video class="safe-media reel-video" autoplay loop muted controls playsinline preload="metadata" src="media/platos_flashlight_03_sparse_switch_unlock.mp4">
+          Your browser does not support HTML5 video. <a href="media/platos_flashlight_03_sparse_switch_unlock.mp4">Download MP4</a>.
+        </video>
+      </div>
     </section>
 
   <section class="card" id="audio-showcase">

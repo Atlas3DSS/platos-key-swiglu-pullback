@@ -238,9 +238,30 @@ def verify_showcase_html(repo_root: pathlib.Path = REPO_ROOT) -> Dict[str, Any]:
         "has_audio_controls": "<audio " in txt and "preview_lufs18/" in txt and "raw_24khz/" in txt,
         "authorized_typographic_reel_only": (
             sorted(str(p.relative_to(repo_root)) for p in repo_root.rglob("*.mp4"))
-            == ["docs/media/platos_flashlight_typographic_reel.mp4"]
-            and (repo_root / "docs" / "media" / "platos_flashlight_typographic_reel.webp").is_file()
-            and 'src="media/platos_flashlight_typographic_reel.mp4"' in txt
+            == [
+                "docs/media/platos_flashlight_01_extract_map_swap.mp4",
+                "docs/media/platos_flashlight_02_speech_mosaic_chaining.mp4",
+                "docs/media/platos_flashlight_03_sparse_switch_unlock.mp4",
+                "docs/media/platos_flashlight_typographic_reel.mp4",
+            ]
+            and all(
+                (repo_root / "docs" / "media" / name).is_file()
+                for name in (
+                    "platos_flashlight_typographic_reel.webp",
+                    "platos_flashlight_01_extract_map_swap.webp",
+                    "platos_flashlight_02_speech_mosaic_chaining.webp",
+                    "platos_flashlight_03_sparse_switch_unlock.webp",
+                )
+            )
+            and all(
+                f'src="media/{name}"' in txt
+                for name in (
+                    "platos_flashlight_typographic_reel.mp4",
+                    "platos_flashlight_01_extract_map_swap.mp4",
+                    "platos_flashlight_02_speech_mosaic_chaining.mp4",
+                    "platos_flashlight_03_sparse_switch_unlock.mp4",
+                )
+            )
         ),
         "has_12p5hz_meter": "meterCanvas" in txt and "arctic_a0096" in txt,
         "epistemic_flag": "certifies_zero_unknowns: false" in txt,
