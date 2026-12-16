@@ -163,11 +163,13 @@ def build_html(
         reel_block = f"""
     <section class="card" id="reel">
       <div class="sec-head">
-        <h2>43-Second Plain-English Listening Reel</h2>
-        <span class="badge badge-pass">NORMALIZED -18.4 LUFS / -3.3 dBTP · DEFAULT SLIDER 45%</span>
+        <h2>Plato's Flashlight — Rigid <code>O(d)</code> Geometry &amp; Falsified Boundaries (18.5 s Silent Loop)</h2>
+        <span class="badge badge-pass">1080P 60 FPS · SILENT LOOP · EXTENDING PLATO'S KEY</span>
       </div>
-      <p>Press Play once to hear the full story in 43 seconds: untouched baseline &rarr; naive transfer meltdown mid-sentence &rarr; clean 61 KB recovery &rarr; neural whisper failure &rarr; true 1980s pitch-free whisper &rarr; Qwen codec proof.</p>
-      <video class="safe-media reel-video" controls preload="metadata" playsinline src="{html.escape(reel_rel)}"></video>
+      <p>Visual extension crediting <strong>Vivien Cheng</strong> and Stanford Hazy Research's <em>Plato's Key</em> animation: five speech encoders/talkers rigidly align onto a shared prosody contour (<code>zohzoh</code> anchor), while <code>1-hop Text &rarr; TTS</code>, global text manifolds, and voiceless <code>shfsh</code> rebound at the <code>O(d)</code> boundary. <a href="{html.escape(reel_rel)}" download>Download 1080p 60fps MP4</a>.</p>
+      <video class="safe-media reel-video" autoplay loop muted controls playsinline preload="metadata" src="{html.escape(reel_rel)}">
+        Your browser does not support HTML5 video. <a href="{html.escape(reel_rel)}">Download MP4</a>.
+      </video>
     </section>"""
     else:
         reel_block = ""
@@ -348,7 +350,7 @@ def build_html(
     margin: 8px 0 10px;
   }}
   audio.safe-media {{ width: 100%; height: 38px; margin: 4px 0 8px; }}
-  video.reel-video {{ width: 100%; max-height: 540px; border-radius: 6px; background: #0b0f17; }}
+  video.reel-video {{ width: 100%; max-height: 600px; border-radius: 6px; border: 1px solid var(--border); background: #ffffff; display: block; }}
   .audio-meta {{
     display: flex;
     justify-content: space-between;

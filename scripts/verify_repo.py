@@ -19,7 +19,7 @@ from typing import Any, Dict, Iterable, List, Sequence, Tuple
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 APACHE2_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 TEXT_PNG_CHUNKS = {b"tEXt", b"zTXt", b"iTXt"}
-BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".wav", ".mp4", ".npz", ".pdf", ".zip"}
+BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".wav", ".mp4", ".npz", ".pdf", ".zip"}
 
 GENERIC_LEAK_PATTERNS: Tuple[Tuple[str, re.Pattern[str]], ...] = (
     ("abs_home_or_mount", re.compile(r"/(?:home|Users|mnt|root)/[A-Za-z0-9._-]+")),
@@ -236,7 +236,12 @@ def verify_showcase_html(repo_root: pathlib.Path = REPO_ROOT) -> Dict[str, Any]:
         "default_vol_0p45": "DEFAULT_VOL = 0.45" in txt and 'value="45"' in txt,
         "zero_external_cdn": not re.search(r"<(?:script|link)\b[^>]+https?://", txt, re.IGNORECASE),
         "has_audio_controls": "<audio " in txt and "preview_lufs18/" in txt and "raw_24khz/" in txt,
-        "video_held_back": "<video" not in txt and not list(repo_root.rglob("*.mp4")),
+        "authorized_typographic_reel_only": (
+            sorted(str(p.relative_to(repo_root)) for p in repo_root.rglob("*.mp4"))
+            == ["docs/media/platos_flashlight_typographic_reel.mp4"]
+            and (repo_root / "docs" / "media" / "platos_flashlight_typographic_reel.webp").is_file()
+            and 'src="media/platos_flashlight_typographic_reel.mp4"' in txt
+        ),
         "has_12p5hz_meter": "meterCanvas" in txt and "arctic_a0096" in txt,
         "epistemic_flag": "certifies_zero_unknowns: false" in txt,
     }

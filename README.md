@@ -4,6 +4,10 @@
 
 > **Intermediate Checkpoint — Active Investigation Ongoing.** All shipped experiments hold Codex-audited (`0` critical) sanitized CSV/JSON bundles, reproducible figures, and derived orthogonal maps (**zero stock model weights redistributed**). The full unified intermediate paper draft is held locally for owner review before publication.
 
+[![Plato's Flashlight: Rigid O(d) Speech Prosody Alignment & Falsified Boundaries — Click to Open Playable 1080p 60fps Video on GitHub Pages](docs/media/platos_flashlight_typographic_reel.webp)](https://atlas3dss.github.io/platos-key-swiglu-pullback/#reel)
+
+> **Playable 1080p 60fps Video (Silent Loop):** [Watch inline on GitHub Pages (`#reel`)](https://atlas3dss.github.io/platos-key-swiglu-pullback/#reel) · [Direct MP4 (`docs/media/platos_flashlight_typographic_reel.mp4`)](docs/media/platos_flashlight_typographic_reel.mp4) — visual extension crediting **Vivien Cheng** and Stanford Hazy Research's *Plato's Key* animation.
+
 ---
 
 ## Plain-English Digest (Layer-0 · 20 Seconds — Start Here)
