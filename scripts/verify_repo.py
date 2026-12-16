@@ -236,7 +236,7 @@ def verify_showcase_html(repo_root: pathlib.Path = REPO_ROOT) -> Dict[str, Any]:
         "default_vol_0p45": "DEFAULT_VOL = 0.45" in txt and 'value="45"' in txt,
         "zero_external_cdn": not re.search(r"<(?:script|link)\b[^>]+https?://", txt, re.IGNORECASE),
         "has_audio_controls": "<audio " in txt and "preview_lufs18/" in txt and "raw_24khz/" in txt,
-        "has_inline_reel": "platos_speech_comparison_reel_45s.mp4" in txt,
+        "video_held_back": "<video" not in txt and not list(repo_root.rglob("*.mp4")),
         "has_12p5hz_meter": "meterCanvas" in txt and "arctic_a0096" in txt,
         "epistemic_flag": "certifies_zero_unknowns: false" in txt,
     }

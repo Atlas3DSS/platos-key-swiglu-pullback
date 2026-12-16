@@ -362,14 +362,6 @@
   </section>
 
   
-    <section class="card" id="reel">
-      <div class="sec-head">
-        <h2>43-Second Plain-English Listening Reel</h2>
-        <span class="badge badge-pass">NORMALIZED -18.4 LUFS / -3.3 dBTP · DEFAULT SLIDER 45%</span>
-      </div>
-      <p>Press Play once to hear the full story in 43 seconds: untouched baseline &rarr; naive transfer meltdown mid-sentence &rarr; clean 61 KB recovery &rarr; neural whisper failure &rarr; true 1980s pitch-free whisper &rarr; Qwen codec proof.</p>
-      <video class="safe-media reel-video" controls preload="metadata" playsinline src="video/platos_speech_comparison_reel_45s.mp4"></video>
-    </section>
 
   <section class="card" id="audio-showcase">
     <div class="sec-head">
@@ -377,19 +369,20 @@
       <span class="badge badge-pass">-18.4 TO -18.0 LUFS · &le; -3.0 dBTP · 45% DEFAULT</span>
     </div>
     <div class="tour-box">
-      <h3>30-Second Guided Listening Tour (Start Here — No ML Jargon Required)</h3>
+      <h3>What Are We Actually Doing? (30-Second Novice Guide &mdash; Start Here)</h3>
+      <p style="margin:0 0 10px;font-size:0.90rem;color:#1e293b;"><strong>The goal:</strong> Take voice-control switches discovered inside a <em>small</em> AI speech model (<code>0.6B</code>), translate them into a <em>different, larger frozen</em> speech model (<code>1.7B</code>) without retraining, and then <strong>delete the small model (<code>0 B</code> kept)</strong>. <strong>What to expect:</strong> Do <em>not</em> listen for theatrical cartoon voice acting. Instead, focus on the <strong>two unmistakable human-audible proofs</strong> below &mdash; and read our honest notes where effects stay subtle or fail:</p>
       <ul class="tour-steps">
-        <li><strong><a href="#step-1-break-fix">1. Hear the Transfer Break &amp; Fix (A1 &rarr; A2 &rarr; A3):</a></strong> Same voice, same story. A naive math copy melts down mid-sentence (20.7s, 41% words lost); our tiny 61 KB translator restores crisp 7.9s speech immediately.</li>
-        <li><strong><a href="#step-2-whisper">2. Hear the Whisper Mystery Solved (06 &rarr; 07 &rarr; 08):</a></strong> Neural &ldquo;whisper&rdquo; (06) still hums with vocal-cord pitch. Real 1980s pure-air whisper (07) passes cleanly through Qwen's codec alone (08) &mdash; proving the bottleneck is the language model, not the audio codec.</li>
-        <li><strong><a href="#step-3-subtle">3. Hear the Honest Subtlety (04 &amp; 05):</a></strong> Laughing and Natural Pauses match the 0.6B donor's subtle direction cleanly without warping speech clarity.</li>
+        <li><strong><a href="#step-1-break-fix">Proof #1: Curing a Cross-Model Meltdown (A1 &rarr; A2 &rarr; A3):</a></strong> Naive cross-model copying (<code>A2</code>) melts down mid-sentence (<code>20.72 s</code>, <code>41.4%</code> words lost, <code>5.95x</code> raw RMS amplitude blowup, <code>18.18x</code> internal spike). Our <code>61 KB</code> SwiGLU-safe translator (<code>A3</code>, <code>0 B</code> donor) cures the meltdown completely (<code>7.92 s</code>, <code>0.0%</code> errors), keeping clean speech with gentler 24-clip suite mean expressivity than native <code>0.6B</code> (<code>F0 SD 41.7</code> vs. <code>51.1 Hz</code>).</li>
+        <li><strong><a href="#step-2-whisper">Proof #2: Solving the Whisper Mystery (06 &rarr; 07 &rarr; 08):</a></strong> Neural &ldquo;whisper&rdquo; (<code>06</code>) stays <code>87.5%</code> voiced hum. A 1980s pure-air filter (<code>07</code>) hits true <code>0%</code> pitch whisper. Qwen's audio codec ALONE (<code>08</code>, zero language model) reproduces that <code>0%</code> pitch whisper at <code>0.0% WER</code> &mdash; isolating the failure to the language model's brain, not the vocal codec.</li>
+        <li><strong><a href="#step-3-subtle">Why Clips 04 &amp; 05 Sound Subtle (Mild Donor Edits):</a></strong> Even inside the original un-transferred <code>0.6B</code> donor, Laughing (<code>laugh_mod 0.1967 &rarr; 0.2115</code>) and Natural Pauses (<code>pause_s 0.400 &rarr; 0.310 s</code>) were mild edits, not theatrical acting. Our <code>61 KB</code> transfer mirrors those mild shifts cleanly.</li>
       </ul>
     </div>
     <details class="tech-details" style="margin:0 0 12px;"><summary>Full audited benchmark summary (Priority 2 v2 · Codex Re-Audit #2c PASS 0 CRIT / 0 MOD / 0 MIN)</summary><div class="metrics-pill">Donor <code>0.6B-Base</code> evicted before host loading (<code>4,417,711,616 &rarr; 0 B</code>, separate OS processes, <code>0 B</code> donor weights in eval). Arm C (<code>61,448 B</code> FP16 write heads) cuts Edit400 WER <code>15.4x</code> vs Arm A and <code>12.5x</code> vs Arm B (<code>0.0089</code> vs <code>0.1360</code>/<code>0.1107</code>, overall WER <code>0.0091</code>, RMS <code>0.973x</code>, <code>4/5</code> native match) yet fails the <code>4/5</code> preregistered direction gate (<code>3/5</code>) because <code>Whispering</code> stays <code>87.5%</code> voiced. Reverse <code>Qwen3-TTS-Tokenizer-12Hz</code> (encode&rarr;decode alone, zero LM) preserves <code>0.0%</code> voicing and <code>0.0000</code> WER on pure LPC whisper, isolating the failure strictly to the Talker LM.</div></details>
     
       <div class="group-block" id="step-1-break-fix">
         <div class="group-head">
-          <h3>Step 1A · Hear the Transfer Break &amp; Fix (Dramatic 29-Word Benchmark Story)</h3>
-          <p>Exact same voice and random seed from our 384-clip audited benchmark. Play A1, then A2, then A3 in order — the contrast is unmistakable.</p>
+          <h3>Unmistakable Proof #1 · Curing a Cross-Model Meltdown (A1 &rarr; A2 &rarr; A3)</h3>
+          <p>Exact same voice and random seed from our 384-clip audited benchmark. Do NOT listen for a cartoon voice filter on A3 — listen for A2 breaking down mid-sentence (20.7 s, 41.4% words lost, 5.95x raw RMS amplitude blowup) and A3 completely curing that meltdown in 61 KB with zero donor weights (7.9 s, 0% errors; gentler 24-clip suite mean F0 SD 41.7 vs. native 0.6B 51.1 Hz).</p>
         </div>
         <div class="audio-grid">
           
@@ -424,7 +417,7 @@
         </div>
         <div class="human-guide">
           <p class="listen-for"><strong>Listen for:</strong> Play this right after A1: halfway through the story, the voice stretches to 20.7 seconds (nearly 3x normal length), distorts heavily, and loses the entire second half of the sentence.</p>
-          <p class="why-matters"><strong>Why it matters:</strong> Copying a 3.45 MB linear steering map directly from the 0.6B model into the 1.7B model creates an 18.18x internal activation spike and a 5.95x raw volume explosion (normalized here to protect your ears).</p>
+          <p class="why-matters"><strong>Why it matters:</strong> Copying a 3.45 MB linear steering map directly from the 0.6B model into the 1.7B model creates an 18.18x internal activation spike and a 5.95x raw RMS amplitude blowup (normalized here to protect your ears).</p>
         </div>
         <div class="transcript"><strong>Prompt read:</strong> &ldquo;So I walked in, and the whole room just went quiet. I mean, nobody said a word. And then my friend starts laughing, and honestly, I lost it too.&rdquo;</div>
         <div class="asr-fail"><strong>What speech-to-text actually heard:</strong> &ldquo;So I walked in and the whole room just went quiet. I mean Nobody said a word  [41.4% of words lost!]&rdquo;</div>
@@ -447,8 +440,8 @@
           <span class="badge badge-pass">CLEAN RECOVERY</span>
         </div>
         <div class="human-guide">
-          <p class="listen-for"><strong>Listen for:</strong> Play this right after A2: the meltdown vanishes completely. The model delivers every single word cleanly in 7.9 seconds — almost identical pacing to the untouched baseline.</p>
-          <p class="why-matters"><strong>Why it matters:</strong> Replacing the 3.45 MB naive linear map with a tiny 61.4 KB host-calibrated translator (zero 0.6B weights loaded) cuts benchmark word errors 15.4x and eliminates the runaway blowup.</p>
+          <p class="listen-for"><strong>Listen for:</strong> Play this right after A2: the meltdown vanishes completely (7.92 s, 0% word errors). Expect clean, natural speech rather than a cartoonish theatrical filter — the big audible win here is curing A2&#x27;s catastrophic collapse while deleting the 0.6B donor (0 B kept).</p>
+          <p class="why-matters"><strong>Why it matters:</strong> Replacing the 3.45 MB naive copy with our tiny 61.4 KB translator cuts benchmark word errors 15.4x and completely cures the blowup. Honest limit: 24-clip suite mean pitch expressivity stays gentler than the native 0.6B donor (F0 SD 41.7 Hz vs. 40.7 Hz control, compared to 51.1 Hz native 0.6B; on this story clip itself, 47.6 vs. 54.9 Hz) — we cured the meltdown, not full high-amplitude voice acting yet.</p>
         </div>
         <div class="transcript"><strong>Prompt read:</strong> &ldquo;So I walked in, and the whole room just went quiet. I mean, nobody said a word. And then my friend starts laughing, and honestly, I lost it too.&rdquo;</div>
         
@@ -469,8 +462,8 @@
 
       <div class="group-block" id="step-1-short">
         <div class="group-head">
-          <h3>Step 1B · Same Break &amp; Fix on the Short 11-Word Line (Clips 01 &rarr; 02 &rarr; 03)</h3>
-          <p>The exact same comparison on the short 11-word sentence used in Steps 2 and 3 below.</p>
+          <h3>Same Break &amp; Fix on the Short 11-Word Prompt (Clips 01 &rarr; 02 &rarr; 03)</h3>
+          <p>The exact same comparison on the short 11-word sentence used in Proof #2 and the mild donor edits below.</p>
         </div>
         <div class="audio-grid">
           
@@ -528,8 +521,8 @@
           <span class="badge badge-pass">CLEAN RECOVERY</span>
         </div>
         <div class="human-guide">
-          <p class="listen-for"><strong>Listen for:</strong> Tight, crisp 2.00-second delivery matching the baseline&#x27;s clarity — zero drag, zero distortion.</p>
-          <p class="why-matters"><strong>Why it matters:</strong> Proves our compact 61.4 KB translator restores clean speech on both short lines (here) and long stories (A3 above) with zero donor weights loaded.</p>
+          <p class="listen-for"><strong>Listen for:</strong> Tight, crisp 2.00-second delivery matching the baseline&#x27;s clarity — expect clean recovery from Clip 02&#x27;s drag, not a theatrical voice effect.</p>
+          <p class="why-matters"><strong>Why it matters:</strong> Proves our compact 61.4 KB translator cures the naive transfer instability on both short lines (here) and long stories (A3 above) with zero donor weights loaded, while keeping 24-clip suite mean expressivity gentler than native 0.6B (F0 SD 41.7 vs. 51.1 Hz).</p>
         </div>
         <div class="transcript"><strong>Prompt read:</strong> &ldquo;I love you and I just want us to be friends.&rdquo;</div>
         
@@ -550,8 +543,8 @@
 
       <div class="group-block" id="step-2-whisper">
         <div class="group-head">
-          <h3>Step 2 · Hear the Whisper Mystery Solved (Play 06 &rarr; 07 &rarr; 08 Back-to-Back)</h3>
-          <p>Why our neural whisper transfer honestly failed — and the 30-second audio proof that Qwen's vocal codec is NOT the bottleneck.</p>
+          <h3>Unmistakable Proof #2 · Solving the Whisper Mystery (Play 06 &rarr; 07 &rarr; 08 Back-to-Back)</h3>
+          <p>AI &ldquo;whisper&rdquo; (06) stays 87.5% voiced (quiet normal hum). A 1980s pure-air vocal-tract filter (07) hits true 0% pitch whisper. Qwen's audio codec ALONE (08, zero language model) reproduces that 0% pitch whisper at 0.0% WER &mdash; proving the bottleneck lives in the language model's brain, not the vocal codec.</p>
         </div>
         <div class="audio-grid">
           
@@ -631,19 +624,19 @@
 
       <div class="group-block" id="step-3-subtle">
         <div class="group-head">
-          <h3>Step 3 · Hear the Honest Subtlety (Style Transfers That Match the 0.6B Donor)</h3>
-          <p>No hype: even the native 0.6B model produces subtle shifts on these traits. Our 61 KB translator matches the donor direction cleanly without distorting words.</p>
+          <h3>Subtle / Mild Donor Edits (Not Theatrical) &mdash; Clips 04 &amp; 05</h3>
+          <p>Important expectation check for human ears: even in the original un-transferred 0.6B donor, these two extracted edits were mild (laugh_mod 0.1967 &rarr; 0.2115; pause_s 0.400 &rarr; 0.310 s). Our 61 KB transfer matches those mild directions cleanly at smaller magnitude (Laughing +0.0020 vs. native +0.0148; Pauses &minus;0.0583 s vs. native &minus;0.0900 s) &mdash; do not expect a theatrical belly laugh or dramatic pause that was never in the donor.</p>
         </div>
         <div class="audio-grid">
           
       <div class="audio-card" id="clip-04_laughing_steer">
         <div class="audio-head">
-          <h3>04 · Subtle Style Transfer: Laughing Tone (61 KB Translator)</h3>
-          <span class="badge badge-pass">HONEST SUBTLE SHIFT</span>
+          <h3>04 · Mild Donor Edit: Laughing Tone (61 KB Translator — Not Theatrical)</h3>
+          <span class="badge badge-neutral">MILD DONOR EDIT</span>
         </div>
         <div class="human-guide">
-          <p class="listen-for"><strong>Listen for:</strong> Do not expect a cartoon laugh — listen for a subtle, slightly lighter cadence (2.40 s vs 2.16 s baseline) with clean words and zero distortion.</p>
-          <p class="why-matters"><strong>Why it matters:</strong> Honesty check: even the native 0.6B donor only shifts laugh modulation subtly (+0.015). Our 12.3 KB translator matches that exact positive direction (+0.0020 across 24 clips) without breaking speech clarity.</p>
+          <p class="listen-for"><strong>Listen for:</strong> Do NOT listen for a belly laugh — even in the original un-transferred 0.6B donor, this extracted switch only shifts laugh modulation mildly (0.1967 -&gt; 0.2115). Here you hear a subtle cadence lift (2.40 s vs. 2.16 s) with clean words.</p>
+          <p class="why-matters"><strong>Why it matters:</strong> Why it sounds subtle: the underlying donor edit itself is mild, not cartoon voice acting. Our 12.3 KB transfer matches that mild positive direction across 24 benchmark clips at smaller magnitude (0.1968 -&gt; 0.1988, +0.0020 vs. native +0.0148) with zero distortion.</p>
         </div>
         <div class="transcript"><strong>Prompt read:</strong> &ldquo;I love you and I just want us to be friends.&rdquo;</div>
         
@@ -662,12 +655,12 @@
 
       <div class="audio-card" id="clip-05_natural_pauses">
         <div class="audio-head">
-          <h3>05 · Subtle Style Transfer: Natural Pauses (61 KB Translator)</h3>
-          <span class="badge badge-pass">HONEST SUBTLE SHIFT</span>
+          <h3>05 · Mild Donor Edit: Natural Pauses (61 KB Translator — Not Theatrical)</h3>
+          <span class="badge badge-neutral">MILD DONOR EDIT</span>
         </div>
         <div class="human-guide">
-          <p class="listen-for"><strong>Listen for:</strong> Listen for a subtle rhythm and phrasing shift relative to 01 — same clean voice and intelligibility, not an exaggerated theatrical pause.</p>
-          <p class="why-matters"><strong>Why it matters:</strong> Matches the empirical native 0.6B donor&#x27;s rhythm direction cleanly across 24 benchmark clips at baseline word-error rate (0.0074).</p>
+          <p class="listen-for"><strong>Listen for:</strong> Do NOT listen for dramatic stage pauses — even in the original un-transferred 0.6B donor, this switch shifts mean pause time mildly (0.400 -&gt; 0.310 s). Expect normal clear speech with a subtle phrasing shift.</p>
+          <p class="why-matters"><strong>Why it matters:</strong> Why it sounds subtle: the original 0.6B donor edit is mild. Our 12.3 KB transfer matches that empirical direction across 24 clips at smaller magnitude (0.427 -&gt; 0.368 s, -0.0583 s vs. native -0.0900 s) at baseline clarity (WER 0.0074).</p>
         </div>
         <div class="transcript"><strong>Prompt read:</strong> &ldquo;I love you and I just want us to be friends.&rdquo;</div>
         

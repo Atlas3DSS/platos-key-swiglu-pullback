@@ -103,26 +103,26 @@ def render_audio_cards(audio_cards: List[Dict[str, Any]]) -> str:
         (
             "step1_benchmark",
             "step-1-break-fix",
-            "Step 1A · Hear the Transfer Break &amp; Fix (Dramatic 29-Word Benchmark Story)",
-            "Exact same voice and random seed from our 384-clip audited benchmark. Play A1, then A2, then A3 in order — the contrast is unmistakable.",
+            "Unmistakable Proof #1 · Curing a Cross-Model Meltdown (A1 &rarr; A2 &rarr; A3)",
+            "Exact same voice and random seed from our 384-clip audited benchmark. Do NOT listen for a cartoon voice filter on A3 — listen for A2 breaking down mid-sentence (20.7 s, 41.4% words lost, 5.95x raw RMS amplitude blowup) and A3 completely curing that meltdown in 61 KB with zero donor weights (7.9 s, 0% errors; gentler 24-clip suite mean F0 SD 41.7 vs. native 0.6B 51.1 Hz).",
         ),
         (
             "step1_short",
             "step-1-short",
-            "Step 1B · Same Break &amp; Fix on the Short 11-Word Line (Clips 01 &rarr; 02 &rarr; 03)",
-            "The exact same comparison on the short 11-word sentence used in Steps 2 and 3 below.",
+            "Same Break &amp; Fix on the Short 11-Word Prompt (Clips 01 &rarr; 02 &rarr; 03)",
+            "The exact same comparison on the short 11-word sentence used in Proof #2 and the mild donor edits below.",
         ),
         (
             "step2_whisper",
             "step-2-whisper",
-            "Step 2 · Hear the Whisper Mystery Solved (Play 06 &rarr; 07 &rarr; 08 Back-to-Back)",
-            "Why our neural whisper transfer honestly failed — and the 30-second audio proof that Qwen's vocal codec is NOT the bottleneck.",
+            "Unmistakable Proof #2 · Solving the Whisper Mystery (Play 06 &rarr; 07 &rarr; 08 Back-to-Back)",
+            "AI &ldquo;whisper&rdquo; (06) stays 87.5% voiced (quiet normal hum). A 1980s pure-air vocal-tract filter (07) hits true 0% pitch whisper. Qwen's audio codec ALONE (08, zero language model) reproduces that 0% pitch whisper at 0.0% WER &mdash; proving the bottleneck lives in the language model's brain, not the vocal codec.",
         ),
         (
             "step3_subtle",
             "step-3-subtle",
-            "Step 3 · Hear the Honest Subtlety (Style Transfers That Match the 0.6B Donor)",
-            "No hype: even the native 0.6B model produces subtle shifts on these traits. Our 61 KB translator matches the donor direction cleanly without distorting words.",
+            "Subtle / Mild Donor Edits (Not Theatrical) &mdash; Clips 04 &amp; 05",
+            "Important expectation check for human ears: even in the original un-transferred 0.6B donor, these two extracted edits were mild (laugh_mod 0.1967 &rarr; 0.2115; pause_s 0.400 &rarr; 0.310 s). Our 61 KB transfer matches those mild directions cleanly at smaller magnitude (Laughing +0.0020 vs. native +0.0148; Pauses &minus;0.0583 s vs. native &minus;0.0900 s) &mdash; do not expect a theatrical belly laugh or dramatic pause that was never in the donor.",
         ),
     ]
     by_group: Dict[str, List[Dict[str, Any]]] = {}
@@ -543,11 +543,12 @@ def build_html(
       <span class="badge badge-pass">-18.4 TO -18.0 LUFS · &le; -3.0 dBTP · 45% DEFAULT</span>
     </div>
     <div class="tour-box">
-      <h3>30-Second Guided Listening Tour (Start Here — No ML Jargon Required)</h3>
+      <h3>What Are We Actually Doing? (30-Second Novice Guide &mdash; Start Here)</h3>
+      <p style="margin:0 0 10px;font-size:0.90rem;color:#1e293b;"><strong>The goal:</strong> Take voice-control switches discovered inside a <em>small</em> AI speech model (<code>0.6B</code>), translate them into a <em>different, larger frozen</em> speech model (<code>1.7B</code>) without retraining, and then <strong>delete the small model (<code>0 B</code> kept)</strong>. <strong>What to expect:</strong> Do <em>not</em> listen for theatrical cartoon voice acting. Instead, focus on the <strong>two unmistakable human-audible proofs</strong> below &mdash; and read our honest notes where effects stay subtle or fail:</p>
       <ul class="tour-steps">
-        <li><strong><a href="#step-1-break-fix">1. Hear the Transfer Break &amp; Fix (A1 &rarr; A2 &rarr; A3):</a></strong> Same voice, same story. A naive math copy melts down mid-sentence (20.7s, 41% words lost); our tiny 61 KB translator restores crisp 7.9s speech immediately.</li>
-        <li><strong><a href="#step-2-whisper">2. Hear the Whisper Mystery Solved (06 &rarr; 07 &rarr; 08):</a></strong> Neural &ldquo;whisper&rdquo; (06) still hums with vocal-cord pitch. Real 1980s pure-air whisper (07) passes cleanly through Qwen's codec alone (08) &mdash; proving the bottleneck is the language model, not the audio codec.</li>
-        <li><strong><a href="#step-3-subtle">3. Hear the Honest Subtlety (04 &amp; 05):</a></strong> Laughing and Natural Pauses match the 0.6B donor's subtle direction cleanly without warping speech clarity.</li>
+        <li><strong><a href="#step-1-break-fix">Proof #1: Curing a Cross-Model Meltdown (A1 &rarr; A2 &rarr; A3):</a></strong> Naive cross-model copying (<code>A2</code>) melts down mid-sentence (<code>20.72 s</code>, <code>41.4%</code> words lost, <code>5.95x</code> raw RMS amplitude blowup, <code>18.18x</code> internal spike). Our <code>61 KB</code> SwiGLU-safe translator (<code>A3</code>, <code>0 B</code> donor) cures the meltdown completely (<code>7.92 s</code>, <code>0.0%</code> errors), keeping clean speech with gentler 24-clip suite mean expressivity than native <code>0.6B</code> (<code>F0 SD 41.7</code> vs. <code>51.1 Hz</code>).</li>
+        <li><strong><a href="#step-2-whisper">Proof #2: Solving the Whisper Mystery (06 &rarr; 07 &rarr; 08):</a></strong> Neural &ldquo;whisper&rdquo; (<code>06</code>) stays <code>87.5%</code> voiced hum. A 1980s pure-air filter (<code>07</code>) hits true <code>0%</code> pitch whisper. Qwen's audio codec ALONE (<code>08</code>, zero language model) reproduces that <code>0%</code> pitch whisper at <code>0.0% WER</code> &mdash; isolating the failure to the language model's brain, not the vocal codec.</li>
+        <li><strong><a href="#step-3-subtle">Why Clips 04 &amp; 05 Sound Subtle (Mild Donor Edits):</a></strong> Even inside the original un-transferred <code>0.6B</code> donor, Laughing (<code>laugh_mod 0.1967 &rarr; 0.2115</code>) and Natural Pauses (<code>pause_s 0.400 &rarr; 0.310 s</code>) were mild edits, not theatrical acting. Our <code>61 KB</code> transfer mirrors those mild shifts cleanly.</li>
       </ul>
     </div>
     {p2_summary_html}
