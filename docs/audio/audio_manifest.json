@@ -1,0 +1,317 @@
+{
+  "benchmark_story_transcript": "So I walked in, and the whole room just went quiet. I mean, nobody said a word. And then my friend starts laughing, and honestly, I lost it too.",
+  "certifies_zero_unknowns": false,
+  "clips": [
+    {
+      "id": "01_normal_baseline",
+      "preview": {
+        "clipped_samples": 0,
+        "duration_s": 2.16,
+        "lufs_integrated": -18.137,
+        "peak_dbfs": -3.225,
+        "rms_dbfs": -18.176,
+        "sample_rate_hz": 24000,
+        "sha256": "772ae2d86aa9b77574419f12f270beb3f94ceaabf2f961bf01210c02097f867c",
+        "size_bytes": 103724,
+        "true_peak_dbtp": -3.123
+      },
+      "preview_rel": "audio/preview_lufs18/01_normal_baseline_lufs18.wav",
+      "raw": {
+        "clipped_samples": 0,
+        "duration_s": 2.16,
+        "lufs_integrated": -28.437,
+        "peak_dbfs": -12.048,
+        "rms_dbfs": -28.492,
+        "sample_rate_hz": 24000,
+        "sha256": "d4f1afbb071d2553248176ccf4c64e4d61e95defa2efc18d6470100a94cfb46d",
+        "size_bytes": 103724,
+        "true_peak_dbtp": -12.029
+      },
+      "raw_rel": "audio/raw_24khz/01_normal_baseline.wav"
+    },
+    {
+      "id": "02_naive_rback_blowup",
+      "preview": {
+        "clipped_samples": 0,
+        "duration_s": 2.72,
+        "lufs_integrated": -18.269,
+        "peak_dbfs": -3.36,
+        "rms_dbfs": -18.616,
+        "sample_rate_hz": 24000,
+        "sha256": "0574217cbed480e2c1534403a14ad8f47b3f0af176f0fa4159cb49847359b3a8",
+        "size_bytes": 130604,
+        "true_peak_dbtp": -3.109
+      },
+      "preview_rel": "audio/preview_lufs18/02_naive_rback_blowup_lufs18.wav",
+      "raw": {
+        "clipped_samples": 0,
+        "duration_s": 2.72,
+        "lufs_integrated": -26.29,
+        "peak_dbfs": -7.599,
+        "rms_dbfs": -26.725,
+        "sample_rate_hz": 24000,
+        "sha256": "4f87eecf3a0e7f8b61a260576978e9ae8f5bff7f7e2f038ff40a5edb730a0647",
+        "size_bytes": 130604,
+        "true_peak_dbtp": -7.514
+      },
+      "raw_rel": "audio/raw_24khz/02_naive_rback_blowup.wav"
+    },
+    {
+      "id": "03_arm_c_61kb_fix",
+      "preview": {
+        "clipped_samples": 0,
+        "duration_s": 2.0,
+        "lufs_integrated": -18.12,
+        "peak_dbfs": -3.24,
+        "rms_dbfs": -18.38,
+        "sample_rate_hz": 24000,
+        "sha256": "23176fb6a4814d32285645c828aeecd2e53423e917c0bcfac50eb8b7a3e753c6",
+        "size_bytes": 96044,
+        "true_peak_dbtp": -3.223
+      },
+      "preview_rel": "audio/preview_lufs18/03_arm_c_61kb_fix_lufs18.wav",
+      "raw": {
+        "clipped_samples": 0,
+        "duration_s": 2.0,
+        "lufs_integrated": -26.665,
+        "peak_dbfs": -11.685,
+        "rms_dbfs": -26.916,
+        "sample_rate_hz": 24000,
+        "sha256": "351d5d46ea61232031f8c9306d14e608852e41a47a52e89b7dd829eeb398cb7a",
+        "size_bytes": 96044,
+        "true_peak_dbtp": -11.667
+      },
+      "raw_rel": "audio/raw_24khz/03_arm_c_61kb_fix.wav"
+    },
+    {
+      "id": "04_laughing_steer",
+      "preview": {
+        "clipped_samples": 0,
+        "duration_s": 2.4,
+        "lufs_integrated": -18.285,
+        "peak_dbfs": -3.462,
+        "rms_dbfs": -18.528,
+        "sample_rate_hz": 24000,
+        "sha256": "ff122e532ada161169b453606e25a40c90dceaed00cee0ae6d3561ff32fac466",
+        "size_bytes": 115244,
+        "true_peak_dbtp": -3.123
+      },
+      "preview_rel": "audio/preview_lufs18/04_laughing_steer_lufs18.wav",
+      "raw": {
+        "clipped_samples": 0,
+        "duration_s": 2.4,
+        "lufs_integrated": -26.227,
+        "peak_dbfs": -11.398,
+        "rms_dbfs": -26.464,
+        "sample_rate_hz": 24000,
+        "sha256": "b583f638c936349a8c58155f95e11f54fb6bc9474a6c73f1d318268affad3e64",
+        "size_bytes": 115244,
+        "true_peak_dbtp": -11.057
+      },
+      "raw_rel": "audio/raw_24khz/04_laughing_steer.wav"
+    },
+    {
+      "id": "05_natural_pauses",
+      "preview": {
+        "clipped_samples": 0,
+        "duration_s": 2.16,
+        "lufs_integrated": -18.364,
+        "peak_dbfs": -3.46,
+        "rms_dbfs": -19.0,
+        "sample_rate_hz": 24000,
+        "sha256": "43d3df596ca5f3f30624f3b994858dc97b924e57dbec1a5dec7d1d524ec6282a",
+        "size_bytes": 103724,
+        "true_peak_dbtp": -3.122
+      },
+      "preview_rel": "audio/preview_lufs18/05_natural_pauses_lufs18.wav",
+      "raw": {
+        "clipped_samples": 0,
+        "duration_s": 2.16,
+        "lufs_integrated": -28.168,
+        "peak_dbfs": -11.844,
+        "rms_dbfs": -28.824,
+        "sample_rate_hz": 24000,
+        "sha256": "d3ba42d0843e4c1ef542f2547d227c8a94f92c19e897d6b405f0757073d1656f",
+        "size_bytes": 103724,
+        "true_peak_dbtp": -11.768
+      },
+      "raw_rel": "audio/raw_24khz/05_natural_pauses.wav"
+    },
+    {
+      "id": "06_whispering_honest_failure",
+      "preview": {
+        "clipped_samples": 0,
+        "duration_s": 2.24,
+        "lufs_integrated": -18.164,
+        "peak_dbfs": -3.26,
+        "rms_dbfs": -18.046,
+        "sample_rate_hz": 24000,
+        "sha256": "6027120177c4f3b8533611c1996a9e5abed3235a9913a9b7aee39da263626463",
+        "size_bytes": 107564,
+        "true_peak_dbtp": -3.123
+      },
+      "preview_rel": "audio/preview_lufs18/06_whispering_honest_failure_lufs18.wav",
+      "raw": {
+        "clipped_samples": 0,
+        "duration_s": 2.24,
+        "lufs_integrated": -33.109,
+        "peak_dbfs": -13.914,
+        "rms_dbfs": -33.069,
+        "sample_rate_hz": 24000,
+        "sha256": "0eb630395294de753263f961028c0d56ba80e221f151013845c0d54d1835c18f",
+        "size_bytes": 107564,
+        "true_peak_dbtp": -13.893
+      },
+      "raw_rel": "audio/raw_24khz/06_whispering_honest_failure.wav"
+    },
+    {
+      "id": "07_whispering_lpc1980s_collar",
+      "preview": {
+        "clipped_samples": 0,
+        "duration_s": 2.16,
+        "lufs_integrated": -18.166,
+        "peak_dbfs": -3.26,
+        "rms_dbfs": -19.42,
+        "sample_rate_hz": 24000,
+        "sha256": "b020fe4b24fa67002fa0ddb7f4ac6c9926cdd740fe8057b157cdafb55271ebe6",
+        "size_bytes": 103724,
+        "true_peak_dbtp": -3.122
+      },
+      "preview_rel": "audio/preview_lufs18/07_whispering_lpc1980s_collar_lufs18.wav",
+      "raw": {
+        "clipped_samples": 0,
+        "duration_s": 2.16,
+        "lufs_integrated": -27.245,
+        "peak_dbfs": -9.876,
+        "rms_dbfs": -28.492,
+        "sample_rate_hz": 24000,
+        "sha256": "eabeb318c0a49e1d3484aa3b8919484e6b27235f756dce5b065b2f5339e37962",
+        "size_bytes": 103724,
+        "true_peak_dbtp": -9.856
+      },
+      "raw_rel": "audio/raw_24khz/07_whispering_lpc1980s_collar.wav"
+    },
+    {
+      "id": "08_lpc_whisper_tok12hz_roundtrip",
+      "preview": {
+        "clipped_samples": 0,
+        "duration_s": 2.16,
+        "lufs_integrated": -18.118,
+        "peak_dbfs": -3.16,
+        "rms_dbfs": -19.492,
+        "sample_rate_hz": 24000,
+        "sha256": "eefa591b23775e91e8abab777dc7dac94c9d251713552c77852c154dddfc5cb3",
+        "size_bytes": 103724,
+        "true_peak_dbtp": -3.11
+      },
+      "preview_rel": "audio/preview_lufs18/08_lpc_whisper_tok12hz_roundtrip_lufs18.wav",
+      "raw": {
+        "clipped_samples": 0,
+        "duration_s": 2.16,
+        "lufs_integrated": -28.991,
+        "peak_dbfs": -12.766,
+        "rms_dbfs": -30.357,
+        "sample_rate_hz": 24000,
+        "sha256": "46e61e38ea389a90c6d3336ce6aaabb3ea71cca3fa6a5fbbbb740a0d050624fc",
+        "size_bytes": 103724,
+        "true_peak_dbtp": -12.746
+      },
+      "raw_rel": "audio/raw_24khz/08_lpc_whisper_tok12hz_roundtrip.wav"
+    },
+    {
+      "id": "09_benchmark_story_control",
+      "preview": {
+        "clipped_samples": 0,
+        "duration_s": 7.84,
+        "lufs_integrated": -18.237,
+        "peak_dbfs": -3.454,
+        "rms_dbfs": -18.498,
+        "sample_rate_hz": 24000,
+        "sha256": "eeb74a1470af6faaddfced8ff1ffbd78e36fa011f06e31a7959218c8720c6a73",
+        "size_bytes": 376364,
+        "true_peak_dbtp": -3.135
+      },
+      "preview_rel": "audio/preview_lufs18/09_benchmark_story_control_lufs18.wav",
+      "raw": {
+        "clipped_samples": 0,
+        "duration_s": 7.84,
+        "lufs_integrated": -27.192,
+        "peak_dbfs": -6.982,
+        "rms_dbfs": -27.604,
+        "sample_rate_hz": 24000,
+        "sha256": "1189fa7dc0a07ff26c2cf8e24db115b4261828c970638dd4b976e0a754d50062",
+        "size_bytes": 376364,
+        "true_peak_dbtp": -6.936
+      },
+      "raw_rel": "audio/raw_24khz/09_benchmark_story_control.wav"
+    },
+    {
+      "id": "10_benchmark_story_naive_blowup",
+      "preview": {
+        "clipped_samples": 0,
+        "duration_s": 20.72,
+        "lufs_integrated": -18.179,
+        "peak_dbfs": -5.649,
+        "rms_dbfs": -16.131,
+        "sample_rate_hz": 24000,
+        "sha256": "6cb0b131cbbfc4c496c9748bf1653b2bd38febc5af6e1ebe21059d855879cce9",
+        "size_bytes": 994604,
+        "true_peak_dbtp": -5.647
+      },
+      "preview_rel": "audio/preview_lufs18/10_benchmark_story_naive_blowup_lufs18.wav",
+      "raw": {
+        "clipped_samples": 0,
+        "duration_s": 20.72,
+        "lufs_integrated": -14.158,
+        "peak_dbfs": -1.629,
+        "rms_dbfs": -12.109,
+        "sample_rate_hz": 24000,
+        "sha256": "c8faac0d1a99c2e564e9a0a09ef21021ffe55700d5e8bb0105782e33de09cdd5",
+        "size_bytes": 994604,
+        "true_peak_dbtp": -1.628
+      },
+      "raw_rel": "audio/raw_24khz/10_benchmark_story_naive_blowup.wav"
+    },
+    {
+      "id": "11_benchmark_story_61kb_fixed",
+      "preview": {
+        "clipped_samples": 0,
+        "duration_s": 7.92,
+        "lufs_integrated": -18.22,
+        "peak_dbfs": -3.35,
+        "rms_dbfs": -18.144,
+        "sample_rate_hz": 24000,
+        "sha256": "f8ff921dc92769e734de952996bef00f76bf8586969f297c8d389f2f84aea429",
+        "size_bytes": 380204,
+        "true_peak_dbtp": -3.135
+      },
+      "preview_rel": "audio/preview_lufs18/11_benchmark_story_61kb_fixed_lufs18.wav",
+      "raw": {
+        "clipped_samples": 0,
+        "duration_s": 7.92,
+        "lufs_integrated": -27.031,
+        "peak_dbfs": -7.488,
+        "rms_dbfs": -26.986,
+        "sample_rate_hz": 24000,
+        "sha256": "bf1c5d7f16b0d7fb2f49cfac8654a2e9ffafa21bd669660b7518b295d703fe07",
+        "size_bytes": 380204,
+        "true_peak_dbtp": -7.489
+      },
+      "raw_rel": "audio/raw_24khz/11_benchmark_story_61kb_fixed.wav"
+    }
+  ],
+  "preview_loudness_spec": {
+    "clipped_samples_all_clips": 0,
+    "default_player_volume": 0.45,
+    "observed_integrated_lufs_range": [
+      -18.364,
+      -18.118
+    ],
+    "observed_max_true_peak_dbtp": -3.109,
+    "playback_safety_note": "Digital loudness normalization and a 0.45 browser slider reduce relative jumps between clips but cannot override system or headphone volume settings.",
+    "target_integrated_lufs": -18.0
+  },
+  "schema": "platos_key_swiglu_pullback.demo_audio_manifest/v3",
+  "short_prompt_transcript": "I love you and I just want us to be friends.",
+  "voice_id": "U4mQQc2XUOk"
+}

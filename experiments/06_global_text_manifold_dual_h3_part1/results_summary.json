@@ -1,0 +1,170 @@
+{
+  "audit_status": "CODEX_AUDITED_PASS_0_CRIT",
+  "certifies_zero_unknowns": false,
+  "headline_metrics": {
+    "geospatial_n_languages": 26796,
+    "m1_lorentz_tree_verdict": "FALSIFIED_NO_RIGID_ALIGNMENT",
+    "m3_panphon_prosody_4d_beats_ridge_banks": "6/6",
+    "m3_panphon_prosody_4d_best_holm_p": 0.0519,
+    "m3_panphon_prosody_4d_ood_n_families": 12,
+    "m3_panphon_prosody_4d_rigid_range": [
+      0.5983,
+      0.807
+    ],
+    "m4_wals_prosody_verdict": "FALSIFIED_NO_RIGID_ALIGNMENT",
+    "m5_m6_dual_h3_verdict": "BOTH_H3_NULL",
+    "max_orthogonality_err_frob": 1.11e-14
+  },
+  "integrity": {
+    "all_passed": true,
+    "checks": {
+      "frm_review_budget_no_single_layer_override_all_passed": true,
+      "frm_split_families_exit_0": true,
+      "frm_split_lexemes_exit_0": true,
+      "frm_verify_freeze_exit_0": true,
+      "hyperboloid_h3_constraint_verified": true,
+      "max_ortho_err_lt_1e6": true,
+      "os_isolated_vram_eviction_verified": true,
+      "prereg_sha256_verified": true,
+      "sqlite_sha256_verified": true,
+      "zero_downloads": true,
+      "zero_weight_drift": true
+    },
+    "max_orthogonality_err_all_operators": 1.1115766866201153e-14,
+    "min_evaluable_families": 4,
+    "orthogonality_tol": 1e-06
+  },
+  "kill_gates": {
+    "G_H3_DUAL_DECOMPOSITION": {
+      "per_bank_verdicts": {
+        "gemma4_e4b_l20_premlp": "BOTH_H3_NULL",
+        "gemma4_e4b_l28_premlp": "BOTH_H3_NULL",
+        "gemma4_e4b_l28_resid": "BOTH_H3_NULL",
+        "qwen35_4b_l19_premlp": "BOTH_H3_NULL",
+        "qwen35_4b_l19_resid": "BOTH_H3_NULL",
+        "qwen3_8b_l21_premlp": "BOTH_H3_NULL"
+      },
+      "primary_bank": "qwen35_4b_l19_premlp",
+      "scope": "V2_DUAL_H3_FOUR_REGIMES_ONLY",
+      "verdict": "BOTH_H3_NULL"
+    },
+    "G_INTEGRITY": {
+      "checks": {
+        "frm_review_budget_no_single_layer_override_all_passed": true,
+        "frm_split_families_exit_0": true,
+        "frm_split_lexemes_exit_0": true,
+        "frm_verify_freeze_exit_0": true,
+        "hyperboloid_h3_constraint_verified": true,
+        "max_ortho_err_lt_1e6": true,
+        "os_isolated_vram_eviction_verified": true,
+        "prereg_sha256_verified": true,
+        "sqlite_sha256_verified": true,
+        "zero_downloads": true,
+        "zero_weight_drift": true
+      },
+      "verdict": "PASS"
+    },
+    "G_RIGID_MANIFOLD": {
+      "per_bank_verdicts": {
+        "gemma4_e4b_l20_premlp": "FALSIFIED_NO_RIGID_ALIGNMENT",
+        "gemma4_e4b_l28_premlp": "FALSIFIED_NO_RIGID_ALIGNMENT",
+        "gemma4_e4b_l28_resid": "FALSIFIED_NO_RIGID_ALIGNMENT",
+        "qwen35_4b_l19_premlp": "FALSIFIED_NO_RIGID_ALIGNMENT",
+        "qwen35_4b_l19_resid": "FALSIFIED_NO_RIGID_ALIGNMENT",
+        "qwen3_8b_l21_premlp": "FALSIFIED_NO_RIGID_ALIGNMENT"
+      },
+      "primary_bank": "qwen35_4b_l19_premlp",
+      "scope": "BASE_PRIMARY_M1_M4_ONLY",
+      "targets_in_scope": [
+        "M1_LORENTZ_TREE",
+        "M2_PANPHON_SEGMENTAL_20D",
+        "M3_PANPHON_PROSODY_4D",
+        "M4_WALS_PROSODY_TYPOLOGY"
+      ],
+      "verdict": "FALSIFIED_NO_RIGID_ALIGNMENT"
+    },
+    "G_SKEW_TAX": {
+      "primary_bank_per_target_base_m1_m4": {
+        "M1_LORENTZ_TREE": "BOTH_NULL",
+        "M2_PANPHON_SEGMENTAL_20D": "BOTH_NULL",
+        "M3_PANPHON_PROSODY_4D": "SUBTHRESHOLD_RIGID_WITH_SKEW_LIFT",
+        "M4_WALS_PROSODY_TYPOLOGY": "BOTH_NULL"
+      },
+      "primary_bank_per_target_v2_m5_m6": {
+        "M5_HYPERBOLIC_H3": "BOTH_NULL",
+        "M6_UBER_H3_GEOSPATIAL": "BOTH_NULL"
+      },
+      "scope": "BASE_PRIMARY_M1_M4_ONLY",
+      "verdict": "SUBTHRESHOLD_RIGID_WITH_SKEW_LIFT"
+    },
+    "G_V2_DUAL_H3_RIGID": {
+      "per_bank_verdicts": {
+        "gemma4_e4b_l20_premlp": "FALSIFIED_NO_RIGID_ALIGNMENT",
+        "gemma4_e4b_l28_premlp": "FALSIFIED_NO_RIGID_ALIGNMENT",
+        "gemma4_e4b_l28_resid": "FALSIFIED_NO_RIGID_ALIGNMENT",
+        "qwen35_4b_l19_premlp": "FALSIFIED_NO_RIGID_ALIGNMENT",
+        "qwen35_4b_l19_resid": "FALSIFIED_NO_RIGID_ALIGNMENT",
+        "qwen3_8b_l21_premlp": "FALSIFIED_NO_RIGID_ALIGNMENT"
+      },
+      "primary_bank": "qwen35_4b_l19_premlp",
+      "scope": "V2_DUAL_H3_M5_M6_ONLY",
+      "targets_in_scope": [
+        "M5_HYPERBOLIC_H3",
+        "M6_UBER_H3_GEOSPATIAL"
+      ],
+      "verdict": "FALSIFIED_NO_RIGID_ALIGNMENT"
+    }
+  },
+  "models_provenance": {
+    "gemma4_e4b": {
+      "banks_extracted": [
+        "gemma4_e4b_l20_premlp",
+        "gemma4_e4b_l28_premlp",
+        "gemma4_e4b_l28_resid"
+      ],
+      "d_model": 2560,
+      "file_pins": {
+        "config.json": "33b10c02df3c2e8536cf323d29d53262aaa2f4d11dbe19bc729373fbe90295d4",
+        "model.safetensors.header": "3d3bfac0fbdf7bd65981df4033efb7690240a8fe6f92eb2f3e3846b289a6f994",
+        "model.safetensors.size_bytes": "15992595884",
+        "tokenizer.json": "91d9cf86906f78e197021fda88214d448e5c120665d0243a8e776e046986c6bc"
+      },
+      "gpu_replay_max_abs_diff": 0.0,
+      "local_files_only": true,
+      "model_id": "google/gemma-4-E4B-it"
+    },
+    "qwen35_4b": {
+      "banks_extracted": [
+        "qwen35_4b_l19_premlp",
+        "qwen35_4b_l19_resid"
+      ],
+      "d_model": 2560,
+      "file_pins": {
+        "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+        "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+      },
+      "gpu_replay_max_abs_diff": 0.0,
+      "local_files_only": true,
+      "model_id": "Qwen/Qwen3.5-4B"
+    },
+    "qwen3_8b": {
+      "banks_extracted": [
+        "qwen3_8b_l21_premlp"
+      ],
+      "d_model": 4096,
+      "file_pins": {
+        "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+        "model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "gpu_replay_max_abs_diff": 0.0,
+      "local_files_only": true,
+      "model_id": "Qwen/Qwen3-8B"
+    }
+  },
+  "part_id": "PART1_V2_GLOBAL_MANIFOLD_AND_DUAL_H3",
+  "primary_bank": "qwen35_4b_l19_premlp",
+  "schema": "platos_key_swiglu_pullback.exp06_part1_global_manifold_dual_h3/v1",
+  "study_id": "PVFT-PLATO-RIGID-PROSODY-MANIFOLD-01"
+}

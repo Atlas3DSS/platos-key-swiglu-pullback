@@ -1,0 +1,1122 @@
+{
+  "asset_sha256": {
+    "NEURONS.md": "426673b0646880072941d3e51ea8d98ca85f9a8fb5f2f61fe384d29c222d0272",
+    "cmuarctic.data": "60e3d9a4dc33732c9100baadd747312bdc1a200fc891766507397289753a25c7",
+    "directions.json": "41a4ea8c282679591779160eaec3ec84b5365353656d4c0df3b01202a3aa1751",
+    "neurons.json": "80768bed6f36f7c286db8e73abcce628dfa1f39cbeb8e43be7322a4a3183d326",
+    "refs/U4mQQc2XUOk.wav": "647ccb86ffa29222d5247059dadb99d106bfe282739b107d64c76d5ed264cafd",
+    "refs/l7UkhsylS34.wav": "adbe0360f967827c57b1f291c867b948c3c93445287be9d61709f9eb1b8a4c3e",
+    "refs/rKpltaOMFdc.wav": "1fc2aa835ff0812d208809598d2ebf855b4cc1d428f1ffd6f119e56c1f54f6b9",
+    "reproduce.py": "9185594d9daf95b92c96a7dc2d2b92ef083c557337dc7b0763d41f72c49098dc"
+  },
+  "audit_status": "CODEX_AUDITED_PASS_0_CRIT",
+  "certifies_zero_unknowns": false,
+  "corpus_split": {
+    "codec_clock_exact_hz": 12.5,
+    "codec_clock_marketing_hz": 12,
+    "codec_clock_ratio": "24000 / 1920",
+    "frame_duration_s": 0.08,
+    "n_test_frames": 896,
+    "n_test_utterances": 24,
+    "n_train_frames": 2775,
+    "n_train_utterances": 72,
+    "zero_utterance_overlap": true
+  },
+  "decoders": {
+    "DirectRidge": {
+      "active_only_neurons": {
+        "frac_ge_0p50": 0.9856115107913669,
+        "frac_ge_0p80": 0.8393285371702638,
+        "max_r": 0.9693838466609903,
+        "mean_r": 0.8201882372867162,
+        "median_r": 0.8398348979172395,
+        "min_r": 0.07629116541704592,
+        "n_neurons": 417,
+        "q25_r": 0.8195764279441715,
+        "q75_r": 0.8595510407129913
+      },
+      "all_neurons": {
+        "frac_ge_0p50": 0.9856115107913669,
+        "frac_ge_0p80": 0.8393285371702638,
+        "max_r": 0.9693838466609903,
+        "mean_r": 0.8201882372867162,
+        "median_r": 0.8398348979172395,
+        "min_r": 0.07629116541704592,
+        "n_neurons": 417,
+        "q25_r": 0.8195764279441715,
+        "q75_r": 0.8595510407129913
+      },
+      "budget_tier": "half-budget control (4100 B)",
+      "eval_generated_vector_bytes_per_neuron": 0,
+      "method": "DirectRidge",
+      "named_17_trait_neurons": {
+        "frac_ge_0p50": 0.6470588235294118,
+        "frac_ge_0p80": 0.11764705882352941,
+        "max_r": 0.8686744622271099,
+        "mean_r": 0.540826427355382,
+        "median_r": 0.6006852116792608,
+        "min_r": 0.07629116541704592,
+        "n_neurons": 17,
+        "q25_r": 0.42042607774785334,
+        "q75_r": 0.6792485659834459
+      },
+      "per_layer_median_r": {
+        "L17": 0.8017172998849584,
+        "L20": 0.8653831807007665,
+        "L21": 0.8538735963453599,
+        "L22": 0.8772219415876813,
+        "L23": 0.8879329575573808,
+        "L24": 0.8631438227184525,
+        "L25": 0.8670237917292812,
+        "L26": 0.8478455886474469,
+        "L27": 0.8357797139707512
+      },
+      "retained_fitted_bias_bytes_per_neuron": 4,
+      "retained_fitted_weight_bytes_per_neuron": 4096,
+      "retained_fixed_zero_bias_bytes_per_neuron": 0,
+      "retained_representation_bytes_all_neurons": 1709700,
+      "retained_representation_bytes_per_neuron": 4100
+    },
+    "DirectRidge_SharedLambda": {
+      "active_only_neurons": {
+        "frac_ge_0p50": 0.9856115107913669,
+        "frac_ge_0p80": 0.8393285371702638,
+        "max_r": 0.9693838466609903,
+        "mean_r": 0.8202643534217838,
+        "median_r": 0.8398348979172395,
+        "min_r": 0.07629116541704592,
+        "n_neurons": 417,
+        "q25_r": 0.8195764279441715,
+        "q75_r": 0.8595510407129913
+      },
+      "all_neurons": {
+        "frac_ge_0p50": 0.9856115107913669,
+        "frac_ge_0p80": 0.8393285371702638,
+        "max_r": 0.9693838466609903,
+        "mean_r": 0.8202643534217838,
+        "median_r": 0.8398348979172395,
+        "min_r": 0.07629116541704592,
+        "n_neurons": 417,
+        "q25_r": 0.8195764279441715,
+        "q75_r": 0.8595510407129913
+      },
+      "budget_tier": "half-budget auxiliary (4100 B)",
+      "eval_generated_vector_bytes_per_neuron": 0,
+      "method": "DirectRidge_SharedLambda",
+      "named_17_trait_neurons": {
+        "frac_ge_0p50": 0.6470588235294118,
+        "frac_ge_0p80": 0.11764705882352941,
+        "max_r": 0.8686744622271099,
+        "mean_r": 0.5426935113743935,
+        "median_r": 0.6006852116792608,
+        "min_r": 0.07629116541704592,
+        "n_neurons": 17,
+        "q25_r": 0.42042607774785334,
+        "q75_r": 0.6792485659834459
+      },
+      "per_layer_median_r": {
+        "L17": 0.8017172998849584,
+        "L20": 0.8653831807007665,
+        "L21": 0.8538735963453599,
+        "L22": 0.8772219415876813,
+        "L23": 0.8879329575573808,
+        "L24": 0.8631438227184525,
+        "L25": 0.8670237917292812,
+        "L26": 0.8478455886474469,
+        "L27": 0.8357797139707512
+      },
+      "retained_fitted_bias_bytes_per_neuron": 4,
+      "retained_fitted_weight_bytes_per_neuron": 4096,
+      "retained_fixed_zero_bias_bytes_per_neuron": 0,
+      "retained_representation_bytes_all_neurons": 1709700,
+      "retained_representation_bytes_per_neuron": 4100
+    },
+    "DualSum": {
+      "active_only_neurons": {
+        "frac_ge_0p50": 0.9112709832134293,
+        "frac_ge_0p80": 0.7865707434052758,
+        "max_r": 0.9764793759191988,
+        "mean_r": 0.7626318314785958,
+        "median_r": 0.8360011557546171,
+        "min_r": -0.5991141494526848,
+        "n_neurons": 417,
+        "q25_r": 0.8094783556254288,
+        "q75_r": 0.8572998382477373
+      },
+      "all_neurons": {
+        "frac_ge_0p50": 0.9112709832134293,
+        "frac_ge_0p80": 0.7865707434052758,
+        "max_r": 0.9764793759191988,
+        "mean_r": 0.7626318314785958,
+        "median_r": 0.8360011557546171,
+        "min_r": -0.5991141494526848,
+        "n_neurons": 417,
+        "q25_r": 0.8094783556254288,
+        "q75_r": 0.8572998382477373
+      },
+      "budget_tier": "byte-matched primary control (8200 B)",
+      "eval_generated_vector_bytes_per_neuron": 0,
+      "method": "DualSum",
+      "named_17_trait_neurons": {
+        "frac_ge_0p50": 0.23529411764705882,
+        "frac_ge_0p80": 0.11764705882352941,
+        "max_r": 0.8405891746096994,
+        "mean_r": 0.09833243026101905,
+        "median_r": 0.07849178693543524,
+        "min_r": -0.5826196726518563,
+        "n_neurons": 17,
+        "q25_r": -0.32395561688736335,
+        "q75_r": 0.4019634148945541
+      },
+      "per_layer_median_r": {
+        "L17": 0.8305998379808194,
+        "L20": 0.3980953737785169,
+        "L21": 0.5924982466828775,
+        "L22": 0.8720410896790847,
+        "L23": 0.8662712166385959,
+        "L24": 0.8724173855656125,
+        "L25": 0.8663567638336889,
+        "L26": 0.8481357617971051,
+        "L27": 0.832766761111126
+      },
+      "retained_fitted_bias_bytes_per_neuron": 8,
+      "retained_fitted_weight_bytes_per_neuron": 8192,
+      "retained_fixed_zero_bias_bytes_per_neuron": 0,
+      "retained_representation_bytes_all_neurons": 3419400,
+      "retained_representation_bytes_per_neuron": 8200
+    },
+    "DualWeight_SwiGLU": {
+      "active_only_neurons": {
+        "frac_ge_0p50": 1.0,
+        "frac_ge_0p80": 0.9784172661870504,
+        "max_r": 0.981970561622007,
+        "mean_r": 0.8606613995145622,
+        "median_r": 0.8532011299970373,
+        "min_r": 0.7632243485200737,
+        "n_neurons": 417,
+        "q25_r": 0.8327281414237937,
+        "q75_r": 0.8804338984430679
+      },
+      "all_neurons": {
+        "frac_ge_0p50": 1.0,
+        "frac_ge_0p80": 0.9784172661870504,
+        "max_r": 0.981970561622007,
+        "mean_r": 0.8606613995145622,
+        "median_r": 0.8532011299970373,
+        "min_r": 0.7632243485200737,
+        "n_neurons": 417,
+        "q25_r": 0.8327281414237937,
+        "q75_r": 0.8804338984430679
+      },
+      "budget_tier": "candidate_nonlinear (byte-matched 8200 B)",
+      "eval_generated_vector_bytes_per_neuron": 0,
+      "method": "DualWeight_SwiGLU",
+      "named_17_trait_neurons": {
+        "frac_ge_0p50": 1.0,
+        "frac_ge_0p80": 1.0,
+        "max_r": 0.9464009621056623,
+        "mean_r": 0.9088354239418157,
+        "median_r": 0.9158503037525992,
+        "min_r": 0.8433434172701237,
+        "n_neurons": 17,
+        "q25_r": 0.8826206235469657,
+        "q75_r": 0.9288231822221986
+      },
+      "per_layer_median_r": {
+        "L17": 0.8433434172701237,
+        "L20": 0.9134351803164046,
+        "L21": 0.9382840380411428,
+        "L22": 0.8943151736834942,
+        "L23": 0.901308047975828,
+        "L24": 0.9066573834836528,
+        "L25": 0.8898862462531397,
+        "L26": 0.8708198150525696,
+        "L27": 0.8444812299978381
+      },
+      "retained_fitted_bias_bytes_per_neuron": 8,
+      "retained_fitted_weight_bytes_per_neuron": 8192,
+      "retained_fixed_zero_bias_bytes_per_neuron": 0,
+      "retained_representation_bytes_all_neurons": 3419400,
+      "retained_representation_bytes_per_neuron": 8200
+    },
+    "Linear_PreAct": {
+      "active_only_neurons": {
+        "frac_ge_0p50": 0.03597122302158273,
+        "frac_ge_0p80": 0.009592326139088728,
+        "max_r": 0.867454480484296,
+        "mean_r": -0.019496106514364262,
+        "median_r": -0.006395820599123976,
+        "min_r": -0.881357017405718,
+        "n_neurons": 417,
+        "q25_r": -0.1065166009603707,
+        "q75_r": 0.09316953692409122
+      },
+      "all_neurons": {
+        "frac_ge_0p50": 0.03597122302158273,
+        "frac_ge_0p80": 0.009592326139088728,
+        "max_r": 0.867454480484296,
+        "mean_r": -0.019496106514364262,
+        "median_r": -0.006395820599123976,
+        "min_r": -0.881357017405718,
+        "n_neurons": 417,
+        "q25_r": -0.1065166009603707,
+        "q75_r": 0.09316953692409122
+      },
+      "budget_tier": "half-budget prior Track-B ref (4100 B)",
+      "eval_generated_vector_bytes_per_neuron": 0,
+      "method": "Linear_PreAct",
+      "named_17_trait_neurons": {
+        "frac_ge_0p50": 0.058823529411764705,
+        "frac_ge_0p80": 0.0,
+        "max_r": 0.7873207145659782,
+        "mean_r": -0.12551897480279084,
+        "median_r": -0.15223772311002093,
+        "min_r": -0.68907126241502,
+        "n_neurons": 17,
+        "q25_r": -0.40849466297608156,
+        "q75_r": 0.08327452241710198
+      },
+      "per_layer_median_r": {
+        "L17": -0.68907126241502,
+        "L20": -0.15223772311002093,
+        "L21": -0.026357486180324415,
+        "L22": 0.03541967505411761,
+        "L23": 0.13258720875917865,
+        "L24": -0.024555840230937393,
+        "L25": -0.07107957624110163,
+        "L26": -0.08987675398441734,
+        "L27": 0.0016034593897722392
+      },
+      "retained_fitted_bias_bytes_per_neuron": 4,
+      "retained_fitted_weight_bytes_per_neuron": 4096,
+      "retained_fixed_zero_bias_bytes_per_neuron": 0,
+      "retained_representation_bytes_all_neurons": 1709700,
+      "retained_representation_bytes_per_neuron": 4100
+    },
+    "Matched_Random_Direction": {
+      "active_only_neurons": {
+        "frac_ge_0p50": 0.0,
+        "frac_ge_0p80": 0.0,
+        "max_r": 0.11435342802691602,
+        "mean_r": 0.0004829670232316688,
+        "median_r": 0.0013443654960536187,
+        "min_r": -0.11957105622092265,
+        "n_neurons": 417,
+        "q25_r": -0.017380569242513622,
+        "q75_r": 0.017309994474798945
+      },
+      "all_neurons": {
+        "frac_ge_0p50": 0.0,
+        "frac_ge_0p80": 0.0,
+        "max_r": 0.11435342802691602,
+        "mean_r": 0.0004829670232316688,
+        "median_r": 0.0013443654960536187,
+        "min_r": -0.11957105622092265,
+        "n_neurons": 417,
+        "q25_r": -0.017380569242513622,
+        "q75_r": 0.017309994474798945
+      },
+      "budget_tier": "null control (0 B retained, 4096 B/seed generated)",
+      "eval_generated_vector_bytes_per_neuron": 4096,
+      "median_of_seed_medians": -0.0016611637087711902,
+      "method": "Matched_Random_Direction",
+      "n_seeds": 16,
+      "named_17_trait_neurons": {
+        "frac_ge_0p50": 0.0,
+        "frac_ge_0p80": 0.0,
+        "max_r": 0.07688313098730273,
+        "mean_r": -0.0008882218971929497,
+        "median_r": 0.007765534956906102,
+        "min_r": -0.082597493440492,
+        "n_neurons": 17,
+        "q25_r": -0.02164585930222316,
+        "q75_r": 0.022581006253886995
+      },
+      "per_layer_median_r": {
+        "L17": -0.07652947307732347,
+        "L20": 0.013612572301393048,
+        "L21": -0.014809966114769372,
+        "L22": -0.010430147412097256,
+        "L23": 0.009118558603165114,
+        "L24": 0.00455495022647986,
+        "L25": -0.007763207766243958,
+        "L26": 0.007505990639188357,
+        "L27": 0.0007804596727052404
+      },
+      "retained_fitted_bias_bytes_per_neuron": 0,
+      "retained_fitted_weight_bytes_per_neuron": 0,
+      "retained_fixed_zero_bias_bytes_per_neuron": 0,
+      "retained_representation_bytes_all_neurons": 0,
+      "retained_representation_bytes_per_neuron": 0,
+      "seed_medians": [
+        0.010288851905927448,
+        -0.00292970783163885,
+        0.008761614266229279,
+        0.0068838633433605505,
+        -0.0024614003315120638,
+        -0.00036802977202539996,
+        -0.0018926149148398362,
+        0.0021479052281214053,
+        -0.0019660340266971312,
+        -0.004600213667799289,
+        -0.004319315916048974,
+        -0.004180435182985584,
+        0.004761949248225664,
+        0.006566564659532841,
+        -0.0014297125027025442,
+        -0.0027457846986630083
+      ]
+    },
+    "Naive_SameIndex": {
+      "active_only_neurons": {
+        "frac_ge_0p50": 0.0,
+        "frac_ge_0p80": 0.0,
+        "max_r": 0.2725914994648296,
+        "mean_r": 0.0011983215456762334,
+        "median_r": 0.003367720147231928,
+        "min_r": -0.2230735365557445,
+        "n_neurons": 417,
+        "q25_r": -0.05135062138493036,
+        "q75_r": 0.04713698828497226
+      },
+      "all_neurons": {
+        "frac_ge_0p50": 0.0,
+        "frac_ge_0p80": 0.0,
+        "max_r": 0.2725914994648296,
+        "mean_r": 0.0011983215456762334,
+        "median_r": 0.003367720147231928,
+        "min_r": -0.2230735365557445,
+        "n_neurons": 417,
+        "q25_r": -0.05135062138493036,
+        "q75_r": 0.04713698828497226
+      },
+      "budget_tier": "null control (0 B retained)",
+      "eval_generated_vector_bytes_per_neuron": 0,
+      "method": "Naive_SameIndex",
+      "named_17_trait_neurons": {
+        "frac_ge_0p50": 0.0,
+        "frac_ge_0p80": 0.0,
+        "max_r": 0.1458832914717054,
+        "mean_r": 0.026513366739420122,
+        "median_r": 0.011534974923060909,
+        "min_r": -0.09113328680064169,
+        "n_neurons": 17,
+        "q25_r": -0.0010041786001222484,
+        "q75_r": 0.07343552730970755
+      },
+      "per_layer_median_r": {
+        "L17": -0.041721140166610174,
+        "L20": -0.0425026258050912,
+        "L21": 0.06599139489973228,
+        "L22": 0.019979624152869236,
+        "L23": 0.011534974923060909,
+        "L24": 0.031174537297776313,
+        "L25": -0.006556238272293654,
+        "L26": -0.016670475807893832,
+        "L27": -0.000209997677814049
+      },
+      "retained_fitted_bias_bytes_per_neuron": 0,
+      "retained_fitted_weight_bytes_per_neuron": 0,
+      "retained_fixed_zero_bias_bytes_per_neuron": 0,
+      "retained_representation_bytes_all_neurons": 0,
+      "retained_representation_bytes_per_neuron": 0
+    },
+    "TwoLayerNorm": {
+      "active_only_neurons": {
+        "frac_ge_0p50": 0.9832134292565947,
+        "frac_ge_0p80": 0.8369304556354916,
+        "max_r": 0.9693952740846719,
+        "mean_r": 0.8200852366317402,
+        "median_r": 0.8399719602719361,
+        "min_r": 0.08427831732270645,
+        "n_neurons": 417,
+        "q25_r": 0.8202779549816228,
+        "q75_r": 0.8597256384009482
+      },
+      "all_neurons": {
+        "frac_ge_0p50": 0.9832134292565947,
+        "frac_ge_0p80": 0.8369304556354916,
+        "max_r": 0.9693952740846719,
+        "mean_r": 0.8200852366317402,
+        "median_r": 0.8399719602719361,
+        "min_r": 0.08427831732270645,
+        "n_neurons": 417,
+        "q25_r": 0.8202779549816228,
+        "q75_r": 0.8597256384009482
+      },
+      "budget_tier": "byte-matched primary control (8200 B)",
+      "eval_generated_vector_bytes_per_neuron": 0,
+      "method": "TwoLayerNorm",
+      "named_17_trait_neurons": {
+        "frac_ge_0p50": 0.5882352941176471,
+        "frac_ge_0p80": 0.058823529411764705,
+        "max_r": 0.8666204620616208,
+        "mean_r": 0.5378952092785696,
+        "median_r": 0.5909746374587279,
+        "min_r": 0.08427831732270645,
+        "n_neurons": 17,
+        "q25_r": 0.4082343846340689,
+        "q75_r": 0.6756850615379277
+      },
+      "per_layer_median_r": {
+        "L17": 0.797525420595921,
+        "L20": 0.8652786990153399,
+        "L21": 0.853037918026836,
+        "L22": 0.8765101131865464,
+        "L23": 0.8888983663288377,
+        "L24": 0.862872992777201,
+        "L25": 0.8669929793912671,
+        "L26": 0.848723531751222,
+        "L27": 0.8358251233828111
+      },
+      "retained_fitted_bias_bytes_per_neuron": 4,
+      "retained_fitted_weight_bytes_per_neuron": 8192,
+      "retained_fixed_zero_bias_bytes_per_neuron": 4,
+      "retained_representation_bytes_all_neurons": 3419400,
+      "retained_representation_bytes_per_neuron": 8200
+    },
+    "TwoLayerNorm_Centered": {
+      "active_only_neurons": {
+        "frac_ge_0p50": 0.9832134292565947,
+        "frac_ge_0p80": 0.8369304556354916,
+        "max_r": 0.969404265882284,
+        "mean_r": 0.820085064727316,
+        "median_r": 0.8399430664065107,
+        "min_r": 0.08417939086660244,
+        "n_neurons": 417,
+        "q25_r": 0.8202657935336465,
+        "q75_r": 0.859741920394398
+      },
+      "all_neurons": {
+        "frac_ge_0p50": 0.9832134292565947,
+        "frac_ge_0p80": 0.8369304556354916,
+        "max_r": 0.969404265882284,
+        "mean_r": 0.820085064727316,
+        "median_r": 0.8399430664065107,
+        "min_r": 0.08417939086660244,
+        "n_neurons": 417,
+        "q25_r": 0.8202657935336465,
+        "q75_r": 0.859741920394398
+      },
+      "budget_tier": "byte-matched auxiliary (8200 B)",
+      "eval_generated_vector_bytes_per_neuron": 0,
+      "method": "TwoLayerNorm_Centered",
+      "named_17_trait_neurons": {
+        "frac_ge_0p50": 0.5882352941176471,
+        "frac_ge_0p80": 0.058823529411764705,
+        "max_r": 0.8665537993097504,
+        "mean_r": 0.53789749378199,
+        "median_r": 0.5909825949493791,
+        "min_r": 0.08417939086660244,
+        "n_neurons": 17,
+        "q25_r": 0.40851004412153313,
+        "q75_r": 0.6756938030999848
+      },
+      "per_layer_median_r": {
+        "L17": 0.7975653581905101,
+        "L20": 0.8652363257946815,
+        "L21": 0.853059388237461,
+        "L22": 0.8765321005506518,
+        "L23": 0.8888360409932551,
+        "L24": 0.862848953481544,
+        "L25": 0.8670522852178185,
+        "L26": 0.8486246219774882,
+        "L27": 0.8358014427581164
+      },
+      "retained_fitted_bias_bytes_per_neuron": 4,
+      "retained_fitted_weight_bytes_per_neuron": 8192,
+      "retained_fixed_zero_bias_bytes_per_neuron": 4,
+      "retained_representation_bytes_all_neurons": 3419400,
+      "retained_representation_bytes_per_neuron": 8200
+    },
+    "TwoLayerNorm_SharedLambda": {
+      "active_only_neurons": {
+        "frac_ge_0p50": 0.9832134292565947,
+        "frac_ge_0p80": 0.8369304556354916,
+        "max_r": 0.9693952740846719,
+        "mean_r": 0.8201556888820468,
+        "median_r": 0.8399719602719361,
+        "min_r": 0.08427831732270645,
+        "n_neurons": 417,
+        "q25_r": 0.8202779549816228,
+        "q75_r": 0.8597256384009482
+      },
+      "all_neurons": {
+        "frac_ge_0p50": 0.9832134292565947,
+        "frac_ge_0p80": 0.8369304556354916,
+        "max_r": 0.9693952740846719,
+        "mean_r": 0.8201556888820468,
+        "median_r": 0.8399719602719361,
+        "min_r": 0.08427831732270645,
+        "n_neurons": 417,
+        "q25_r": 0.8202779549816228,
+        "q75_r": 0.8597256384009482
+      },
+      "budget_tier": "byte-matched auxiliary (8200 B)",
+      "eval_generated_vector_bytes_per_neuron": 0,
+      "method": "TwoLayerNorm_SharedLambda",
+      "named_17_trait_neurons": {
+        "frac_ge_0p50": 0.5882352941176471,
+        "frac_ge_0p80": 0.058823529411764705,
+        "max_r": 0.8666204620616208,
+        "mean_r": 0.5403726423492924,
+        "median_r": 0.5909746374587279,
+        "min_r": 0.08427831732270645,
+        "n_neurons": 17,
+        "q25_r": 0.4082343846340689,
+        "q75_r": 0.6756850615379277
+      },
+      "per_layer_median_r": {
+        "L17": 0.797525420595921,
+        "L20": 0.8652786990153399,
+        "L21": 0.853037918026836,
+        "L22": 0.8765101131865464,
+        "L23": 0.8888983663288377,
+        "L24": 0.862872992777201,
+        "L25": 0.8669929793912671,
+        "L26": 0.848723531751222,
+        "L27": 0.8358251233828111
+      },
+      "retained_fitted_bias_bytes_per_neuron": 4,
+      "retained_fitted_weight_bytes_per_neuron": 8192,
+      "retained_fixed_zero_bias_bytes_per_neuron": 4,
+      "retained_representation_bytes_all_neurons": 3419400,
+      "retained_representation_bytes_per_neuron": 8200
+    },
+    "Wrong_Layer": {
+      "active_only_neurons": {
+        "frac_ge_0p50": 0.06235011990407674,
+        "frac_ge_0p80": 0.002398081534772182,
+        "max_r": 0.8410850914327355,
+        "mean_r": 0.2727218550200579,
+        "median_r": 0.24669054406001914,
+        "min_r": -0.09474146663392474,
+        "n_neurons": 417,
+        "q25_r": 0.17807662946720515,
+        "q75_r": 0.33931654330609884
+      },
+      "all_neurons": {
+        "frac_ge_0p50": 0.06235011990407674,
+        "frac_ge_0p80": 0.002398081534772182,
+        "max_r": 0.8410850914327355,
+        "mean_r": 0.2727218550200579,
+        "median_r": 0.24669054406001914,
+        "min_r": -0.09474146663392474,
+        "n_neurons": 417,
+        "q25_r": 0.17807662946720515,
+        "q75_r": 0.33931654330609884
+      },
+      "budget_tier": "null control (8200 B mismatched layer)",
+      "eval_generated_vector_bytes_per_neuron": 0,
+      "method": "Wrong_Layer",
+      "named_17_trait_neurons": {
+        "frac_ge_0p50": 0.11764705882352941,
+        "frac_ge_0p80": 0.0,
+        "max_r": 0.5598155563770697,
+        "mean_r": 0.38390819734780934,
+        "median_r": 0.3778922058631192,
+        "min_r": 0.1459132029617213,
+        "n_neurons": 17,
+        "q25_r": 0.3402332228737986,
+        "q75_r": 0.4135137209159556
+      },
+      "per_layer_median_r": {
+        "L17": 0.37321283434806635,
+        "L20": 0.5751596502841342,
+        "L21": 0.5203413062829811,
+        "L22": 0.4159501060331459,
+        "L23": 0.3646736461255529,
+        "L24": 0.39913173267102103,
+        "L25": 0.3298338168996416,
+        "L26": 0.3282861697489828,
+        "L27": 0.2299953439504387
+      },
+      "retained_fitted_bias_bytes_per_neuron": 8,
+      "retained_fitted_weight_bytes_per_neuron": 8192,
+      "retained_fixed_zero_bias_bytes_per_neuron": 0,
+      "retained_representation_bytes_all_neurons": 3419400,
+      "retained_representation_bytes_per_neuron": 8200
+    }
+  },
+  "donor_model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+  "donor_snapshot_rev": "5d83992436eae1d760afd27aff78a71d676296fc",
+  "holm_bonferroni_extended_m6_all417": {
+    "DirectRidge": 1.1991536458288909e-35,
+    "DirectRidge_SharedLambda": 1.1991536458288909e-35,
+    "DualSum": 3.1574241301032065e-39,
+    "TwoLayerNorm": 7.696149791653732e-13,
+    "TwoLayerNorm_Centered": 7.696149791653732e-13,
+    "TwoLayerNorm_SharedLambda": 7.696149791653732e-13
+  },
+  "holm_bonferroni_primary_m3_17trait_neurons": {
+    "DirectRidge": 4.57763671875e-05,
+    "DualSum": 4.57763671875e-05,
+    "TwoLayerNorm": 4.57763671875e-05
+  },
+  "holm_bonferroni_primary_m3_all417": {
+    "DirectRidge": 4.796614583315563e-36,
+    "DualSum": 1.5787120650516032e-39,
+    "TwoLayerNorm": 3.0197683820982526e-13
+  },
+  "host_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+  "host_snapshot_rev": "fd4b254389122332181a7c3db7f27e918eec64e3",
+  "integrity": {
+    "codec_clock_pinned_12p5hz_verified": true,
+    "donor_evicted_before_eval": true,
+    "exact_unclipped_torch_silu": true,
+    "hf_offline_env_enforced": true,
+    "local_files_only_verified": true,
+    "offline_evidence_scope": "HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1, local_files_only=True on pinned local snapshot directories; OS-level packet capture and network syscall counting are not claimed.",
+    "peak_host_rss_mib": 5745.53,
+    "pinned_reference_wavs_and_gate_verified": true,
+    "pinned_snapshot_revisions_verified": true,
+    "protected_services_zero_transitions_verified": true,
+    "serialized_roundtrip_verified": true,
+    "split_disjointness_passed": true,
+    "teacher_forcing_parity_passed": true,
+    "zero_weight_drift": true
+  },
+  "kill_gates": {
+    "G_INTEGRITY": {
+      "checks": {
+        "codec_clock_pinned_12p5hz_verified": true,
+        "complete_10comparator_and_holm_evidence": true,
+        "donor_evicted_before_eval": true,
+        "exact_unclipped_torch_silu": true,
+        "hf_offline_env_enforced": true,
+        "local_files_only_verified": true,
+        "pinned_reference_wavs_and_gate_verified": true,
+        "pinned_snapshot_revisions_verified": true,
+        "protected_services_zero_transitions_verified": true,
+        "serialized_roundtrip_verified": true,
+        "split_disjointness_passed": true,
+        "summary_margin_matches_medians": true,
+        "teacher_forcing_parity_passed": true,
+        "zero_weight_drift": true
+      },
+      "passed": true,
+      "verdict": "SURVIVED"
+    },
+    "G_TTS_NONLINEAR": {
+      "best_extended_linear_median_r": 0.8399719602719361,
+      "best_extended_linear_method": "TwoLayerNorm",
+      "best_primary_linear_median_r": 0.8399719602719361,
+      "best_primary_linear_method": "TwoLayerNorm",
+      "best_primary_per_draw_neuron_bootstrap_95ci": [
+        0.008131808492394166,
+        0.017277747452935754
+      ],
+      "checks": {
+        "all_primary_holm_p_lt_0p05": true,
+        "bootstrap_ci95_low_gt_0": true,
+        "delta_ge_0p10_vs_best_extended": false,
+        "delta_ge_0p10_vs_best_primary": false,
+        "integrity_survived": true
+      },
+      "dual_minus_best_extended_median_r": 0.013229169725101242,
+      "dual_minus_best_primary_median_r": 0.013229169725101242,
+      "dualweight_swiglu_median_r": 0.8532011299970373,
+      "failed_criteria": [
+        "delta_ge_0p10_vs_best_primary"
+      ],
+      "fixed_comparator_neuron_bootstrap_95ci": [
+        0.008180105205700361,
+        0.017401330452399222
+      ],
+      "holm_extended_m6_p_values": {
+        "DirectRidge": 1.1991536458288909e-35,
+        "DirectRidge_SharedLambda": 1.1991536458288909e-35,
+        "DualSum": 3.1574241301032065e-39,
+        "TwoLayerNorm": 7.696149791653732e-13,
+        "TwoLayerNorm_Centered": 7.696149791653732e-13,
+        "TwoLayerNorm_SharedLambda": 7.696149791653732e-13
+      },
+      "holm_primary_m3_p_values": {
+        "DirectRidge": 4.796614583315563e-36,
+        "DualSum": 1.5787120650516032e-39,
+        "TwoLayerNorm": 3.0197683820982526e-13
+      },
+      "passed": false,
+      "threshold_median_r": 0.1,
+      "verdict": "FALSIFIED_COLLAPSES_TO_LINEAR"
+    }
+  },
+  "neuron_best_primary_per_draw_bootstrap": {
+    "baseline_keys": [
+      "DirectRidge",
+      "DualSum",
+      "TwoLayerNorm"
+    ],
+    "best_primary_per_draw_boot_median": 0.012466818765397902,
+    "best_primary_per_draw_ci95": [
+      0.008131808492394166,
+      0.017277747452935754
+    ],
+    "fixed_comparator_ci95_same_draws": {
+      "DirectRidge": [
+        0.008670281208043898,
+        0.017714908967641607
+      ],
+      "DualSum": [
+        0.011512804052881798,
+        0.021615614164800512
+      ],
+      "TwoLayerNorm": [
+        0.008202075887435462,
+        0.017534048300800523
+      ]
+    },
+    "n_boot": 10000,
+    "n_paired": 417,
+    "observed_dual_minus_best_primary": 0.013229169725101242,
+    "per_draw_best_baseline_counts": {
+      "DirectRidge": 2375,
+      "DualSum": 0,
+      "TwoLayerNorm": 7625
+    },
+    "seed": 20261215
+  },
+  "nonlinear_advantage_summary": {
+    "best_extended_linear_median_417": 0.8399719602719361,
+    "best_extended_linear_method": "TwoLayerNorm",
+    "best_primary_linear_17trait_neurons_method": "DirectRidge",
+    "best_primary_linear_median_417": 0.8399719602719361,
+    "best_primary_linear_method": "TwoLayerNorm",
+    "dual_minus_best_extended_417": 0.013229169725101242,
+    "dual_minus_best_primary_17trait_neurons": 0.3151650920733384,
+    "dual_minus_best_primary_417": 0.013229169725101242,
+    "dualweight_swiglu_median_417": 0.8532011299970373,
+    "threshold_ge": 0.1
+  },
+  "per_17_named_trait_neurons": [
+    {
+      "delta_dual_minus_best_primary": 0.4666868578955658,
+      "id": "L26#281",
+      "index": 281,
+      "layer": 26,
+      "nudge": "down",
+      "r_direct_ridge": 0.4766204920898873,
+      "r_dualsum": 0.07849178693543524,
+      "r_dualweight_swiglu": 0.9464009621056623,
+      "r_linear_preact": -0.37722489436723106,
+      "r_two_layernorm": 0.47971410421009647,
+      "sd": 1.413,
+      "trait": "Laughing while talking"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.36797008250433083,
+      "id": "L24#837",
+      "index": 837,
+      "layer": 24,
+      "nudge": "up",
+      "r_direct_ridge": 0.5000756211847419,
+      "r_dualsum": -0.25337901411195074,
+      "r_dualweight_swiglu": 0.8680457036890727,
+      "r_linear_preact": -0.40849466297608156,
+      "r_two_layernorm": 0.4979235453640361,
+      "sd": 0.335,
+      "trait": "Laughing while talking"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.817905271495568,
+      "id": "L26#2805",
+      "index": 2805,
+      "layer": 26,
+      "nudge": "down",
+      "r_direct_ridge": 0.10456796664593605,
+      "r_dualsum": -0.4715462989160464,
+      "r_dualweight_swiglu": 0.927522107477172,
+      "r_linear_preact": 0.3166989526140607,
+      "r_two_layernorm": 0.10961683598160403,
+      "sd": 0.159,
+      "trait": "Laughing while talking"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.607226569277213,
+      "id": "L25#2430",
+      "index": 2430,
+      "layer": 25,
+      "nudge": "up",
+      "r_direct_ridge": 0.29951185716154144,
+      "r_dualsum": -0.5826196726518563,
+      "r_dualweight_swiglu": 0.9204318998951013,
+      "r_linear_preact": -0.4870063853440706,
+      "r_two_layernorm": 0.31320533061788836,
+      "sd": 1.062,
+      "trait": "Laughing while talking"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.012743579289304363,
+      "id": "L17#1652",
+      "index": 1652,
+      "layer": 17,
+      "nudge": "up",
+      "r_direct_ridge": 0.8017172998849584,
+      "r_dualsum": 0.8305998379808194,
+      "r_dualweight_swiglu": 0.8433434172701237,
+      "r_linear_preact": -0.68907126241502,
+      "r_two_layernorm": 0.797525420595921,
+      "sd": 0.114,
+      "trait": "Laughing while talking"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.03373462219102252,
+      "id": "L22#555",
+      "index": 555,
+      "layer": 22,
+      "nudge": "down",
+      "r_direct_ridge": 0.8686744622271099,
+      "r_dualsum": 0.8405891746096994,
+      "r_dualweight_swiglu": 0.9024090844181324,
+      "r_linear_preact": -0.5204707030885074,
+      "r_two_layernorm": 0.8666204620616208,
+      "sd": 0.073,
+      "trait": "Someone else joins in"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.4579239424044501,
+      "id": "L23#1430",
+      "index": 1430,
+      "layer": 23,
+      "nudge": "up",
+      "r_direct_ridge": 0.42042607774785334,
+      "r_dualsum": -0.11451372892349333,
+      "r_dualweight_swiglu": 0.8783500201523035,
+      "r_linear_preact": 0.2743435820919426,
+      "r_two_layernorm": 0.4082343846340689,
+      "sd": 1.762,
+      "trait": "Someone else joins in"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.4721673501989874,
+      "id": "L22#142",
+      "index": 142,
+      "layer": 22,
+      "nudge": "down",
+      "r_direct_ridge": 0.41045327334797826,
+      "r_dualsum": -0.32395561688736335,
+      "r_dualweight_swiglu": 0.8826206235469657,
+      "r_linear_preact": 0.08327452241710198,
+      "r_two_layernorm": 0.4023731672747947,
+      "sd": 0.67,
+      "trait": "Someone else joins in"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.2521823376404989,
+      "id": "L24#527",
+      "index": 527,
+      "layer": 24,
+      "nudge": "up",
+      "r_direct_ridge": 0.6636679661121003,
+      "r_dualsum": -0.40734704935579363,
+      "r_dualweight_swiglu": 0.9158503037525992,
+      "r_linear_preact": -0.5306171042341191,
+      "r_two_layernorm": 0.654754458863944,
+      "sd": 0.558,
+      "trait": "Someone else joins in"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.17382571126954183,
+      "id": "L21#175",
+      "index": 175,
+      "layer": 21,
+      "nudge": "up",
+      "r_direct_ridge": 0.7658055449529825,
+      "r_dualsum": -0.0031681322685087566,
+      "r_dualweight_swiglu": 0.9396312562225243,
+      "r_linear_preact": -0.011711374307014338,
+      "r_two_layernorm": 0.7505697363117816,
+      "sd": 0.105,
+      "trait": "Someone else joins in"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.16705785712951127,
+      "id": "L26#673",
+      "index": 673,
+      "layer": 26,
+      "nudge": "down",
+      "r_direct_ridge": 0.6006852116792608,
+      "r_dualsum": 0.7617653250926874,
+      "r_dualweight_swiglu": 0.9288231822221986,
+      "r_linear_preact": 0.7873207145659782,
+      "r_two_layernorm": 0.5909746374587279,
+      "sd": 0.697,
+      "trait": "Whispering"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.8357505865521412,
+      "id": "L26#1854",
+      "index": 1854,
+      "layer": 26,
+      "nudge": "up",
+      "r_direct_ridge": 0.07629116541704592,
+      "r_dualsum": -0.5066978549140926,
+      "r_dualweight_swiglu": 0.9200289038748476,
+      "r_linear_preact": -0.3683057484779006,
+      "r_two_layernorm": 0.08427831732270645,
+      "sd": 1.523,
+      "trait": "Whispering"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.3620300075804692,
+      "id": "L24#1485",
+      "index": 1485,
+      "layer": 24,
+      "nudge": "down",
+      "r_direct_ridge": 0.5133734221814135,
+      "r_dualsum": 0.4019634148945541,
+      "r_dualweight_swiglu": 0.8754034297618827,
+      "r_linear_preact": -0.3784834457502663,
+      "r_two_layernorm": 0.5101275667495002,
+      "sd": 0.28,
+      "trait": "Whispering"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.25442117846933254,
+      "id": "L24#1501",
+      "index": 1501,
+      "layer": 24,
+      "nudge": "up",
+      "r_direct_ridge": 0.6598407634386503,
+      "r_dualsum": 0.2969137114403692,
+      "r_dualweight_swiglu": 0.9142619419079828,
+      "r_linear_preact": 0.06398549834911264,
+      "r_two_layernorm": 0.6574059548054569,
+      "sd": 0.203,
+      "trait": "Whispering"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.21432289928919757,
+      "id": "L21#1474",
+      "index": 1474,
+      "layer": 21,
+      "nudge": "down",
+      "r_direct_ridge": 0.7281676317973987,
+      "r_dualsum": 0.5262917493000078,
+      "r_dualweight_swiglu": 0.9424905310865963,
+      "r_linear_preact": -0.041003598053634495,
+      "r_two_layernorm": 0.725024973508396,
+      "sd": 0.169,
+      "trait": "Natural pauses"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.23418661433295873,
+      "id": "L20#1712",
+      "index": 1712,
+      "layer": 20,
+      "nudge": "down",
+      "r_direct_ridge": 0.6792485659834459,
+      "r_dualsum": 0.3980953737785169,
+      "r_dualweight_swiglu": 0.9134351803164046,
+      "r_linear_preact": -0.15223772311002093,
+      "r_two_layernorm": 0.6756850615379277,
+      "sd": 0.105,
+      "trait": "Natural pauses"
+    },
+    {
+      "delta_dual_minus_best_primary": 0.30623171612210964,
+      "id": "L23#1075",
+      "index": 1075,
+      "layer": 23,
+      "nudge": "up",
+      "r_direct_ridge": 0.6249219431891888,
+      "r_dualsum": 0.20016830843433955,
+      "r_dualweight_swiglu": 0.9311536593112985,
+      "r_linear_preact": 0.3051810604382259,
+      "r_two_layernorm": 0.6201846004372117,
+      "sd": 0.406,
+      "trait": "Natural pauses"
+    }
+  ],
+  "revision_id": "v5",
+  "schema": "platos_key_swiglu_pullback.exp01_speech_switch/v2",
+  "snapshot_basis": "v5_audited_zero_error",
+  "study_id": "PVFT-TTS-DIRECTRIDGE-01",
+  "subsets": {
+    "all_417": {
+      "direct_ridge_median_r": 0.839835,
+      "dual_minus_best_primary_linear": 0.013229,
+      "dualsum_median_r": 0.836001,
+      "dualweight_swiglu_median_r": 0.853201,
+      "linear_preact_median_r": -0.006396,
+      "n_neurons": 417,
+      "two_layernorm_median_r": 0.839972,
+      "wins_over_all_3_primary_linear": 211
+    },
+    "dense_400_group": {
+      "direct_ridge_median_r": 0.841739,
+      "dual_minus_best_primary_linear": 0.009069,
+      "dualsum_median_r": 0.837818,
+      "dualweight_swiglu_median_r": 0.851045,
+      "linear_preact_median_r": -0.004413,
+      "n_neurons": 400,
+      "two_layernorm_median_r": 0.841976,
+      "wins_over_all_3_primary_linear": 194
+    },
+    "dense_l27_304": {
+      "direct_ridge_median_r": 0.83578,
+      "dual_minus_best_primary_linear": 0.008656,
+      "dualsum_median_r": 0.832767,
+      "dualweight_swiglu_median_r": 0.844481,
+      "linear_preact_median_r": 0.001603,
+      "n_neurons": 304,
+      "two_layernorm_median_r": 0.835825,
+      "wins_over_all_3_primary_linear": 133
+    },
+    "sparse_17_named_traits": {
+      "direct_ridge_median_r": 0.600685,
+      "dual_minus_best_primary_linear": 0.315165,
+      "dualsum_median_r": 0.078492,
+      "dualweight_swiglu_median_r": 0.91585,
+      "linear_preact_median_r": -0.152238,
+      "n_neurons": 17,
+      "two_layernorm_median_r": 0.590975,
+      "wins_over_all_3_primary_linear": 17
+    }
+  },
+  "upstream_catalog": "areu01or00/qwen-tts-neuron-mapping",
+  "utterance_cluster_bootstrap": {
+    "baseline_keys": [
+      "DirectRidge",
+      "DualSum",
+      "TwoLayerNorm"
+    ],
+    "best_primary_per_draw_boot_median": 0.013537902289646575,
+    "best_primary_per_draw_ci95": [
+      0.010969467467326868,
+      0.016413356712758908
+    ],
+    "candidate_median_ci95": [
+      0.8474222282468973,
+      0.8590121118410732
+    ],
+    "fixed_comparator_ci95_by_baseline": {
+      "DirectRidge": {
+        "boot_median": 0.014012969570761535,
+        "ci95_high": 0.01700469150437588,
+        "ci95_low": 0.0114622165465504,
+        "comparator_mode": "fixed_comparator"
+      },
+      "DualSum": {
+        "boot_median": 0.017411751338770265,
+        "ci95_high": 0.020610489828669143,
+        "ci95_low": 0.014402501011720567,
+        "comparator_mode": "fixed_comparator"
+      },
+      "TwoLayerNorm": {
+        "boot_median": 0.013569661518282039,
+        "ci95_high": 0.01643662952656557,
+        "ci95_low": 0.011002367000336494,
+        "comparator_mode": "fixed_comparator"
+      }
+    },
+    "n_boot": 1000,
+    "n_test_utterances": 24,
+    "per_draw_best_baseline_counts": {
+      "DirectRidge": 151,
+      "DualSum": 0,
+      "TwoLayerNorm": 849
+    },
+    "seed": 20270216
+  }
+}

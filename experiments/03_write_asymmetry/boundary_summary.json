@@ -1,0 +1,101 @@
+{
+  "active_experiment": {
+    "audited_artifacts": [
+      "results_summary.json",
+      "per_clip_dsp_wer.csv",
+      "reverse_tok12hz_whisper_split.json",
+      "docs/audio/preview_lufs18/",
+      "docs/audio/raw_24khz/"
+    ],
+    "purpose": "Controlled write-side steering diagnostic on Qwen3-TTS 1.7B with write-key sink ablation, calibrated alpha_400, 61.4 KB adapter fix vs naive blowup, Whispering honest failure, 1980s LPC collar, Reverse Tokenizer-12Hz causal split, and audible WAV comparisons.",
+    "status": "CODEX_AUDITED_PASS_0_CRIT_0_MOD_0_MIN",
+    "study_id": "PVFT-TTS-WRITE-DIAG-01-V2"
+  },
+  "certifies_zero_unknowns": false,
+  "prior_audited_write_boundaries": {
+    "gmt_m2_local_needle_field_boundary": {
+      "candidates": {
+        "M2_C1_TANGENT_RBF_POU": {
+          "kill_flags": {
+            "K_conditioning_ood_blowup": true,
+            "K_curvature_fold_collapse": true,
+            "K_destructive_cancellation": true,
+            "K_home_glide_fail": false,
+            "K_rank_starved": true,
+            "killed_general": true
+          },
+          "p0": 0.42,
+          "p1": 0.015286,
+          "r1_h0_global_ridge_nrmse": 0.193261,
+          "r1_home_nrmse": 0.018159,
+          "r2_h0_global_ridge_nrmse": 0.303524,
+          "r2_rank_starved_nrmse": 0.748696,
+          "verdict": "SCOPED_HOME_ONLY_KILLED_GENERAL",
+          "verifier_general_survival": false,
+          "verifier_home_regime_r1": true
+        },
+        "M2_C2_DUAL_GRAM_MLS": {
+          "kill_flags": {
+            "K_conditioning_ood_blowup": true,
+            "K_curvature_fold_collapse": false,
+            "K_destructive_cancellation": true,
+            "K_home_glide_fail": false,
+            "K_rank_starved": true,
+            "killed_general": true
+          },
+          "p0": 0.38,
+          "p1": 0.053309,
+          "r1_h0_global_ridge_nrmse": 0.193261,
+          "r1_home_nrmse": 0.020733,
+          "r2_h0_global_ridge_nrmse": 0.303524,
+          "r2_rank_starved_nrmse": 0.68931,
+          "verdict": "SCOPED_HOME_ONLY_KILLED_GENERAL",
+          "verifier_general_survival": false,
+          "verifier_home_regime_r1": true
+        }
+      },
+      "mechanism": "M2_LOCAL_NEEDLE_FIELD",
+      "overall_verdict": "SCOPED_HOME_ONLY_KILLED_GENERAL",
+      "regimes_tested": 5
+    },
+    "prior_text_write_cartridge_study": {
+      "best_s4_zero_backprop_delta_nats": -0.0021,
+      "best_s5_scalar_recal_delta_nats": -0.005,
+      "donor_mathspec_self_delta_nats": -0.197,
+      "h_s2_cells_passed": 0,
+      "h_s2_cells_total": 15,
+      "h_s2_threshold_nats": 0.015,
+      "host_model": "Qwen3.8-27B (post-L31, H=5120)",
+      "native_host_r2_2a_delta_nats": -0.4013,
+      "p_def95_waking_protection": {
+        "micro_eval_24_regressions": 0,
+        "null_dim": 2842,
+        "q_prot_dim": 2278,
+        "q_prot_leak_fro_max": 6.16e-14,
+        "q_prot_leak_fro_min": 3.93e-15
+      },
+      "s5_audit_note": "S5 ran 24 single-pass steps over 49 training batches (<0.5 epoch); step-0-to-23 fluctuations reflected stock batch difficulty variance rather than overfitting.",
+      "verdict": "405B_NO_GO_READ_ONLY"
+    },
+    "prior_track_b_speech_write_pilot": {
+      "direction_match_count": "2/5",
+      "direction_match_frac": 0.4,
+      "edit400_duration_delta_s": 7.7067,
+      "edit400_wer_after": 0.1437,
+      "edit400_wer_before": 0.0057,
+      "executed_params": {
+        "alpha_400": 6.0,
+        "beta_nudge": 3.0,
+        "n_eval_clips_per_arm": 6,
+        "seeds": 1
+      },
+      "l26_write_kappa1": 0.6159,
+      "read_keys_kappa1_gt_0p50": "0/9",
+      "verdict": "H_P3_WRITE_FAIL",
+      "whispering_noisy_delta_06b": 0.023,
+      "whispering_noisy_delta_17b_qmd": -0.0102,
+      "write_keys_kappa1_gt_0p50": "7/9"
+    }
+  },
+  "schema": "platos_key_swiglu_pullback.exp03_write_asymmetry/v2"
+}

@@ -1,0 +1,149 @@
+{
+  "audit_disclosures": [
+    "Re-Audit #2c verdict: PASS (0 CRIT / 0 MOD / 0 MIN). All three reporting corrections below are applied verbatim in both JSON and CSV.",
+    "Unmeasured down_proj columns: Arm B and Arm C registered residual observers only (native 0.6B ran no host 1.7B hooks); down_proj_rms_ratio_raw_mean and down_proj_rms_ratio_raw_token_max are blank ('') on all Arm B, Arm C, and native_06b rows in per_clip_dsp_wer.csv rather than placeholder 1.0.",
+    "Byte accounting: Arm A and Arm B hold 3,453,632 B serialized tensors (6,623,936 B active Edit400 FP32 parameters, 6,730,432 B summed FP32 across families). Arm C holds 61,448 B serialized FP16 tensors (67,192 B NPZ container, 32,784 B active Edit400 FP32, 122,896 B summed FP32 across families) and 0 B original donor weights in eval.",
+    "Centering disclosure: Arm A uncentered source kappa1 (0.6159) vs Arm B centered deployed output kappa1 (0.093038) compare different quantities; Arm A centered deployed output kappa1 was 0.093019, so spectral centering alone is confounded with normalization, hook placement, and RMS matching.",
+    "Public CSV sanitization: internal Arm A label was normalized to arm_a_raw_rback_naive with zero change to any numerical metric."
+  ],
+  "audit_status": "CODEX_AUDITED_PASS_0_CRIT_0_MOD_0_MIN",
+  "certifies_zero_unknowns": false,
+  "corpus_and_provenance": {
+    "arm_c_heads_only_bytes": 67192,
+    "arm_c_heads_only_fp16_payload_bytes": 61448,
+    "arm_c_heads_only_sha256": "072a8661d43498e02bc57442774eb2de8dfdbfbc9c7df45928bd65c283aa668d",
+    "donor_evicted_before_host_load": true,
+    "donor_model": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "donor_snapshot_rev": "5d83992436eae1d760afd27aff78a71d676296fc",
+    "host_model": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+    "host_snapshot_rev": "fd4b254389122332181a7c3db7f27e918eec64e3",
+    "n_clips_per_family_per_arm": 24,
+    "n_flat_rows": 528,
+    "n_wavs_verified": 384,
+    "zero_train_eval_overlap": true
+  },
+  "primary_paired_deltas": {
+    "Edit400_duration_s": {
+      "arm_a": 7.803335,
+      "arm_b": 7.273333,
+      "arm_c": 0.2,
+      "native_0p6b": 0.436667
+    },
+    "Laughing_while_talking": {
+      "arm_a": -0.013652,
+      "arm_b": -0.000373,
+      "arm_c": 0.001991,
+      "native_0p6b": 0.014848
+    },
+    "Natural_pauses": {
+      "arm_a": 0.068333,
+      "arm_b": -0.066667,
+      "arm_c": -0.058333,
+      "native_0p6b": -0.09
+    },
+    "Someone_else_joins_in": {
+      "arm_a": -2.068918,
+      "arm_b": 0.926262,
+      "arm_c": 1.85018,
+      "native_0p6b": 0.789002
+    },
+    "Whispering": {
+      "arm_a": -0.00494,
+      "arm_b": -0.008649,
+      "arm_c": -0.004165,
+      "native_0p6b": 0.007455
+    }
+  },
+  "reproduced_arms": {
+    "arm_a_naive_linear_pushforward": {
+      "active_edit400_fp32_bytes": 6623936,
+      "audio_rms_ratio_edit400": 3.451444,
+      "edit400_ci95_s": [
+        5.7199,
+        9.8868
+      ],
+      "edit400_delta_s": 7.803335,
+      "max_clip_wer": 0.526316,
+      "max_family_wer": 0.135989,
+      "native_agreement": "1/5",
+      "original_donor_weights_in_eval_bytes": 0,
+      "overall_wer": 0.034475,
+      "prereg_direction_match": "2/5",
+      "serialized_tensor_bytes": 3453632,
+      "verdict": "FAIL"
+    },
+    "arm_b_centered_norm_guarded_linear": {
+      "active_edit400_fp32_bytes": 6623936,
+      "audio_rms_ratio_edit400": 3.565917,
+      "edit400_ci95_s": [
+        5.2733,
+        9.2634
+      ],
+      "edit400_delta_s": 7.273333,
+      "max_clip_wer": 0.413793,
+      "max_family_wer": 0.110717,
+      "native_agreement": "3/5",
+      "original_donor_weights_in_eval_bytes": 0,
+      "overall_wer": 0.027741,
+      "prereg_direction_match": "2/5",
+      "serialized_tensor_bytes": 3453632,
+      "verdict": "FAIL"
+    },
+    "arm_c_61kb_swiglu_write_heads": {
+      "active_edit400_fp32_bytes": 32784,
+      "audio_rms_ratio_edit400": 0.97312,
+      "edit400_ci95_s": [
+        -0.0967,
+        0.5167
+      ],
+      "edit400_delta_s": 0.2,
+      "max_clip_wer": 0.068966,
+      "max_family_wer": 0.011273,
+      "native_agreement": "4/5",
+      "original_donor_weights_in_eval_bytes": 0,
+      "overall_wer": 0.009094,
+      "passes_both_wer_thresholds": true,
+      "prereg_direction_match": "3/5",
+      "serialized_tensor_bytes": 61448,
+      "summed_all_families_fp32_bytes": 122896,
+      "verdict": "FAIL_PREREG_DIRECTION_PASS_WER"
+    },
+    "native_0p6b_edited_reference": {
+      "edit400_ci95_s": [
+        0.1033,
+        0.7902
+      ],
+      "edit400_delta_s": 0.436667,
+      "max_clip_wer": 0.12,
+      "max_family_wer": 0.013103,
+      "native_agreement": "5/5",
+      "overall_wer": 0.008954,
+      "prereg_direction_match": "4/5",
+      "verdict": "REFERENCE"
+    },
+    "unedited_1p7b_control": {
+      "max_clip_wer": 0.04,
+      "overall_wer": 0.007414,
+      "verdict": "CONTROL"
+    }
+  },
+  "reverse_tok12hz_whisper_causal_split": {
+    "artifact": "experiments/03_write_asymmetry/reverse_tok12hz_whisper_split.json",
+    "control_voiced_pyin_voicing_in": 0.8492,
+    "control_voiced_pyin_voicing_out": 0.8883,
+    "eenah_whisper_log_mel_corr": 0.9923,
+    "lm_loaded_during_test": false,
+    "lpc_whisper_decoded_dsp_voiced": 0.0,
+    "lpc_whisper_decoded_hnr_db": -4.6413,
+    "lpc_whisper_decoded_pyin_voicing": 0.0,
+    "lpc_whisper_decoded_wer": 0.0,
+    "lpc_whisper_input_dsp_voiced": 0.009346,
+    "lpc_whisper_input_pyin_voicing": 0.0,
+    "lpc_whisper_log_mel_corr": 0.9625,
+    "tokenizer_repo_id": "Qwen/Qwen3-TTS-Tokenizer-12Hz",
+    "tokenizer_revision_sha": "7dd38ad4e9bad454aae9cd937d0cd577604fe229",
+    "verdict": "TOKENIZER_PRESERVES_UNVOICED_WHISPER_LM_BOTTLENECK"
+  },
+  "schema": "platos_key_swiglu_pullback.exp03_write_diag_v2/v1",
+  "study_id": "PVFT-TTS-WRITE-DIAG-01-V2"
+}

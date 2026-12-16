@@ -1,0 +1,347 @@
+{
+  "audit_status": "CODEX_AUDITED_PASS_0_CRIT",
+  "carriers": [
+    {
+      "carrier_id": "eenah",
+      "carrier_role": "fit_primary_reiterant",
+      "carrier_text": "eenah",
+      "ipa": "i\u02d0na",
+      "is_voiced": true,
+      "split_group": "fit_carrier",
+      "synthesis_source": "piper_vits_en_US_lessac_medium"
+    },
+    {
+      "carrier_id": "baba",
+      "carrier_role": "fit_plosive_control",
+      "carrier_text": "baba",
+      "ipa": "baba",
+      "is_voiced": true,
+      "split_group": "fit_carrier",
+      "synthesis_source": "piper_vits_en_US_lessac_medium"
+    },
+    {
+      "carrier_id": "mama",
+      "carrier_role": "fit_nasal_control",
+      "carrier_text": "mama",
+      "ipa": "mama",
+      "is_voiced": true,
+      "split_group": "fit_carrier",
+      "synthesis_source": "piper_vits_en_US_lessac_medium"
+    },
+    {
+      "carrier_id": "panphon_max_ortho",
+      "carrier_role": "fit_panphon_max_ortho_voiced",
+      "carrier_text": "googoo",
+      "ipa": "\u0261u\u0261u",
+      "is_voiced": true,
+      "panphon_max_abs_cos": 0.642416074439621,
+      "split_group": "fit_carrier",
+      "synthesis_source": "piper_vits_en_US_lessac_medium"
+    },
+    {
+      "carrier_id": "ood_panphon_voiced",
+      "carrier_role": "ood_heldout_voiced_carrier",
+      "carrier_text": "zohzoh",
+      "ipa": "zozo",
+      "is_voiced": true,
+      "panphon_max_abs_cos": 0.7737215173755119,
+      "split_group": "ood_voiced_carrier",
+      "synthesis_source": "piper_vits_en_US_lessac_medium"
+    },
+    {
+      "carrier_id": "voiceless_physics_ctrl",
+      "carrier_role": "ood_voiceless_f0_free_physics_control",
+      "carrier_text": "shfsh",
+      "ipa": "\u0283f\u0283",
+      "is_voiced": false,
+      "split_group": "ood_voiceless_ctrl",
+      "synthesis_source": "deterministic_unvoiced_sibilant_fricative_dsp"
+    }
+  ],
+  "centering_policy": "FIT_ONLY_GLOBAL_CENTERING_AND_ISOTROPIC_SCALAR_ZERO_TRANSDUCTIVE_OOD_RECENTERING",
+  "certifies_zero_unknowns": false,
+  "fit_ranks_by_chart": {
+    "acoustic_dsp_physics": 24,
+    "qwen3_tts_tok12hz_L4": 71,
+    "qwen3_tts_tok12hz_L8": 71,
+    "qwen3_tts_tok12hz_lat12hz": 71,
+    "wavlm_base_plus_sv_L12": 71,
+    "wavlm_base_plus_sv_L4": 71,
+    "wavlm_base_plus_sv_L8": 71,
+    "wavlm_base_plus_sv_xvector": 71,
+    "whisper_small_en_L12": 71,
+    "whisper_small_en_L4": 71,
+    "whisper_small_en_L8": 71
+  },
+  "headline_metrics": {
+    "contour_loo_unseen_carrier_acc": 1.0,
+    "max_orthogonality_err_frob": 5.52e-14,
+    "replay_max_abs_err": 0.0,
+    "simultaneous_gpa_3family_unseen_carrier_r": 0.7248,
+    "simultaneous_gpa_expanded_unseen_carrier_r": 0.6423,
+    "text_null_cross_carrier_var": 0.018533,
+    "text_null_within_carrier_var": 0.0,
+    "top_double_held_out_ambient_rigid_r": 0.3392,
+    "top_double_held_out_holm_p": 0.0042,
+    "top_unseen_carrier_ambient_rigid_r": 0.3312,
+    "top_unseen_carrier_holm_p": 0.0042,
+    "top_unseen_carrier_pair": "whisper_small_en_L8__vs__qwen3_tts_tok12hz_L8",
+    "top_unseen_seed_ambient_rigid_r": 0.8431,
+    "top_unseen_seed_holm_p": 0.003,
+    "voiceless_ctrl_f0_zero_top_neural_r": 0.3237,
+    "voiceless_ctrl_wavlm_vs_qwen_tok_holm_p": 0.1722,
+    "voiceless_ctrl_wavlm_vs_qwen_tok_r": 0.2105
+  },
+  "kill_gates": {
+    "DIAGNOSTIC_REDUCED_SUBSPACE_K16": {
+      "distinct_aligned_families": [
+        "qwen3_tts_mimi_rvq_codec",
+        "wavlm_ssl_raw_waveform_sv",
+        "whisper_seq2seq_mel_asr"
+      ],
+      "n_distinct_aligned_families": 3,
+      "note": "Auxiliary reduced-subspace Stiefel O(k) check; NEVER substituted for the registered ambient O(d_max) kill gate.",
+      "passing_cross_family_pairs": [
+        "whisper_small_en_L8__vs__wavlm_base_plus_sv_L8",
+        "whisper_small_en_L8__vs__qwen3_tts_tok12hz_L8",
+        "wavlm_base_plus_sv_L8__vs__qwen3_tts_tok12hz_L8"
+      ],
+      "would_pass_if_subspace_gated": true
+    },
+    "G_CONSTANT_CARRIER_PURE_PROSODY": {
+      "checks": {
+        "ge2_distinct_families_ambient_od_r_ge_0p25_holm_lt_0p05_disjoint_slices": true,
+        "integrity_survived": true,
+        "text_llm_0bit_null_exact_zero_variance": true
+      },
+      "distinct_aligned_families": [
+        "qwen3_tts_mimi_rvq_codec",
+        "wavlm_ssl_raw_waveform_sv",
+        "whisper_seq2seq_mel_asr"
+      ],
+      "failed_criteria": [],
+      "gated_disjoint_slices": [
+        "SLICE_UNSEEN_CARRIER",
+        "SLICE_UNSEEN_SEED"
+      ],
+      "gated_slice_composition": {
+        "SLICE_UNSEEN_CARRIER": "Pooled 24-row unseen-carrier slice combining 18 carrier-only rows (OOD_UNSEEN_CARRIER_FIT_SEEDS) + 6 double-held-out rows (OOD_DOUBLE_HELD_OUT); 0 FIT carriers and 0 FIT utterances in common, utterance-disjoint from SLICE_UNSEEN_SEED.",
+        "SLICE_UNSEEN_SEED": "24-row unseen-seed slice (OOD_UNSEEN_SEED_ONLY); 0 FIT seeds and 0 FIT utterances in common, utterance-disjoint from SLICE_UNSEEN_CARRIER."
+      },
+      "n_distinct_aligned_families": 3,
+      "passing_cross_family_pairs": [
+        "whisper_small_en_L8__vs__wavlm_base_plus_sv_L8",
+        "whisper_small_en_L8__vs__qwen3_tts_tok12hz_L8",
+        "wavlm_base_plus_sv_L8__vs__qwen3_tts_tok12hz_L8"
+      ],
+      "primary_alignment_scorer": "matrix_frobenius_r_fit_centered",
+      "registered_statistic": "full_space_ambient_O_d_max_isometric_procrustes",
+      "verdict": "SURVIVED"
+    },
+    "G_INTEGRITY": {
+      "checks": {
+        "certifies_zero_unknowns_false": true,
+        "device0_uuid_bound_and_vram_eviction_verified": true,
+        "max_orthogonality_error_lt_1e6": true,
+        "offline_flags_and_local_files_only_verified": true,
+        "prelaunch_freeze_verified": true,
+        "serialized_replay_parity_verified": true,
+        "simultaneous_gpa_order_invariance_verified": true,
+        "split_disjointness_verified": true,
+        "zero_weight_drift_including_text_shards": true
+      },
+      "failed_criteria": [],
+      "verdict": "SURVIVED"
+    },
+    "G_V2_SEAM_ADMISSION": {
+      "admitted_for_certification": true,
+      "largest_verified_component_charts": [
+        "qwen3_tts_tok12hz_L8",
+        "wavlm_base_plus_sv_L8",
+        "whisper_small_en_L8"
+      ],
+      "n_verified_seams": 3,
+      "status": "ADMITTED_VERIFIED_SUBGRAPH_GE3"
+    }
+  },
+  "models_provenance": {
+    "qwen3_tts_tokenizer_12hz": {
+      "license": "apache-2.0",
+      "live_cuda_tensors_after": 0,
+      "local_files_only": true,
+      "n_utterances": 144,
+      "peak_vram_mib": 408.934,
+      "post_exit_vram_mib": 0.0,
+      "repo_id": "Qwen/Qwen3-TTS-Tokenizer-12Hz",
+      "snapshot_rev": "7dd38ad4e9bad454aae9cd937d0cd577604fe229",
+      "weight_shards_sha256": null,
+      "weights_sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258",
+      "zero_weight_drift": true
+    },
+    "text_null_qwen35_4b": {
+      "license": "apache-2.0",
+      "live_cuda_tensors_after": 0,
+      "local_files_only": true,
+      "n_utterances": 144,
+      "peak_vram_mib": 8668.136,
+      "post_exit_vram_mib": 0.0,
+      "repo_id": "Qwen/Qwen3.5-4B",
+      "snapshot_rev": null,
+      "weight_shards_sha256": {
+        "model.safetensors-00001-of-00002.safetensors": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61",
+        "model.safetensors-00002-of-00002.safetensors": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+      },
+      "weights_sha256": null,
+      "zero_weight_drift": true
+    },
+    "wavlm_base_plus_sv": {
+      "license": "mit",
+      "live_cuda_tensors_after": 0,
+      "local_files_only": true,
+      "n_utterances": 144,
+      "peak_vram_mib": 424.062,
+      "post_exit_vram_mib": 0.0,
+      "repo_id": "microsoft/wavlm-base-plus-sv",
+      "snapshot_rev": "feb593a6",
+      "weight_shards_sha256": null,
+      "weights_sha256": "e906bce2fa42fb497a1d1a9ecf81548adb7e03b12a5644e32d2f42f0d6500fad",
+      "zero_weight_drift": true
+    },
+    "whisper_small_en": {
+      "license": "mit",
+      "live_cuda_tensors_after": 0,
+      "local_files_only": true,
+      "n_utterances": 144,
+      "peak_vram_mib": 538.916,
+      "post_exit_vram_mib": 0.0,
+      "repo_id": "openai/whisper-small.en",
+      "snapshot_rev": "e8727524f962ee844a7319d92be39ac1bd25655a",
+      "weight_shards_sha256": null,
+      "weights_sha256": "6014ac49b506df900f66f4aca6b0801eed7245594ace97bcaf73e0ae5b863066",
+      "zero_weight_drift": true
+    }
+  },
+  "revision_id": "v4_audit2_remediation",
+  "schema": "platos_key_swiglu_pullback.exp04_speech_mosaic_stage0/v1",
+  "scoring_policy": {
+    "preprocessing_policy": "FIT_ONLY_GLOBAL_CENTERING_AND_ISOTROPIC_SCALAR_ZERO_TRANSDUCTIVE_OOD_RECENTERING",
+    "primary_peer_dependence": "ZERO_HELD_OUT_PEER_DEPENDENCE_IN_PREPROCESSING_AND_PRIMARY_SCORING",
+    "primary_rigid_alignment_formula": "<A, B>_F / (||A||_F * ||B||_F) with zero held-out column-mean subtraction (A and B centered/scaled strictly by FIT statistics)",
+    "primary_rigid_alignment_scorer": "matrix_frobenius_r_fit_centered",
+    "primary_scored_quantities": [
+      "rigid_ambient_r",
+      "random_ambient_*_r",
+      "p_perm_rigid_ambient",
+      "p_holm_rigid_ambient",
+      "skewed_ridge_ambient_r",
+      "rigid_subspace_ok_r",
+      "random_subspace_ok_*_r",
+      "p_perm_rigid_subspace_ok",
+      "p_holm_rigid_subspace_ok",
+      "skewed_ridge_subspace_r",
+      "mosaic mean_pairwise_r / min_pairwise_r / mean_pairwise_stress"
+    ],
+    "secondary_batch_centered_diagnostics": [
+      "rigid_ambient_r_batch_centered_diag",
+      "skewed_ridge_ambient_r_batch_centered_diag",
+      "rigid_subspace_ok_r_batch_centered_diag",
+      "skewed_ridge_subspace_r_batch_centered_diag",
+      "cka_linear_ood"
+    ],
+    "secondary_batch_centered_disclosure": "Sample-centered Pearson Frobenius r (*_batch_centered_diag) and centered linear CKA (cka_linear_ood) subtract evaluation-batch column means by definition; they are strictly secondary diagnostics excluded from the zero-peer-dependence primary gate."
+  },
+  "serialized_replay_audit": {
+    "activations_npz_sha256": "3fae2e27c57d37778a3275ce7ba15d6e5c19ad37408b81e0572ce9dc68f44453",
+    "draw_key_set_exact_match": true,
+    "draws_npz_sha256": "e5ff8c742b6414211aa196bca05591617d588c18cecfda1f9f634874f0ec12ea",
+    "max_abs_err": 0.0,
+    "max_draw_array_abs_err": 0.0,
+    "max_q_ambient_abs_err": 0.0,
+    "max_q_ambient_fit_obj_err": 1.4210854715202004e-13,
+    "max_q_ambient_orth_err_qqt": 5.512200673380959e-14,
+    "max_q_ambient_orth_err_qtq": 5.522414690083979e-14,
+    "max_scalar_abs_err_fresh_1thread": 0.0,
+    "max_scalar_abs_err_from_archived_q_ambient": 0.0,
+    "n_draw_arrays_archived": 284,
+    "n_draw_arrays_expected": 284,
+    "n_draw_arrays_verified": 284,
+    "n_q_ambient_maps_verified": 6,
+    "n_scalars_replayed": 1440,
+    "passed": true,
+    "runtime_environment": {
+      "blas_env": {
+        "MKL_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "blas_single_thread_pinned": true,
+      "cuda_visible_devices": "",
+      "numpy_version": "2.4.3",
+      "python_version": "3.12.3",
+      "scipy_version": "1.17.0"
+    },
+    "tolerance": 1e-12
+  },
+  "split_axis_overlap": {
+    "evaluation_slice_overlap_with_fit": {
+      "SLICE_DOUBLE_HELD_OUT": {
+        "constituent_exclusive_split_labels": [
+          "OOD_DOUBLE_HELD_OUT"
+        ],
+        "fit_carriers_in_common": 0,
+        "fit_seeds_in_common": 0,
+        "fit_utterance_ids_in_common": 0,
+        "n_utterances": 6
+      },
+      "SLICE_UNSEEN_CARRIER": {
+        "constituent_exclusive_split_labels": [
+          "OOD_DOUBLE_HELD_OUT",
+          "OOD_UNSEEN_CARRIER_FIT_SEEDS"
+        ],
+        "fit_carriers_in_common": 0,
+        "fit_seeds_in_common": 3,
+        "fit_utterance_ids_in_common": 0,
+        "n_utterances": 24
+      },
+      "SLICE_UNSEEN_SEED": {
+        "constituent_exclusive_split_labels": [
+          "OOD_UNSEEN_SEED_ONLY"
+        ],
+        "fit_carriers_in_common": 4,
+        "fit_seeds_in_common": 0,
+        "fit_utterance_ids_in_common": 0,
+        "n_utterances": 24
+      },
+      "SLICE_VOICED_COMBINED": {
+        "constituent_exclusive_split_labels": [
+          "OOD_DOUBLE_HELD_OUT",
+          "OOD_UNSEEN_CARRIER_FIT_SEEDS",
+          "OOD_UNSEEN_SEED_ONLY"
+        ],
+        "fit_carriers_in_common": 4,
+        "fit_seeds_in_common": 3,
+        "fit_utterance_ids_in_common": 0,
+        "n_utterances": 48
+      },
+      "SLICE_VOICELESS_CTRL": {
+        "constituent_exclusive_split_labels": [
+          "OOD_VOICELESS_PHYSICS_CTRL"
+        ],
+        "fit_carriers_in_common": 0,
+        "fit_seeds_in_common": 3,
+        "fit_utterance_ids_in_common": 0,
+        "n_utterances": 24
+      }
+    },
+    "exclusive_split_label_counts": {
+      "FIT": 72,
+      "OOD_DOUBLE_HELD_OUT": 6,
+      "OOD_UNSEEN_CARRIER_FIT_SEEDS": 18,
+      "OOD_UNSEEN_SEED_ONLY": 24,
+      "OOD_VOICELESS_PHYSICS_CTRL": 24
+    }
+  },
+  "stage_id": "STAGE0_LOCAL_PRESCREEN",
+  "study_id": "PVFT-TTS-MOSAIC-RIGID-01"
+}
