@@ -83,6 +83,7 @@ For spoken languages, this repository verifies rigid `O(d)` voiced-prosody align
 - **Interactive Audio Showcase (GitHub Pages):** `https://atlas3dss.github.io/platos-key-swiglu-pullback/` ([local zero-CDN entry](docs/index.html))
 - **Hugging Face Derived Rigid Keys (Zero Stock Weights, Apache-2.0):** `https://huggingface.co/Atlas3D/platos-flashlight-speech-stage0-keys`
 - **Thin Links-Only Falsified-Maybes Registry:** `https://github.com/Atlas3DSS/frm-falsified-maybes`
+- **Literal Dialect, Speech Pathology (Incl. Australian/IPA), & Translation Examples (Plain View Above, Live 3-Tokenizer Splits Below):** [docs/slp_dialect_and_translation_examples.md](docs/slp_dialect_and_translation_examples.md)
 - **Pure-CPU `12.5 Hz` Trait Meter CLI:** [demos/audio_trait_meter/README.md](demos/audio_trait_meter/README.md)
 
 ## Pure-CPU Verification
