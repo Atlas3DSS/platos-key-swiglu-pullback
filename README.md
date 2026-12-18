@@ -19,6 +19,17 @@
 **3. Sparse SwiGLU Switch Pullback & Codec Split** (extends *Plato's Key* Fig. 5 `#fig6` · [1080p MP4](docs/media/platos_flashlight_03_sparse_switch_unlock.mp4))
 [![Sparse SwiGLU Switch Pullback & Codec Split — Click for 1080p 60fps player](docs/media/platos_flashlight_03_sparse_switch_unlock.webp)](https://atlas3dss.github.io/platos-key-swiglu-pullback/#reel-3)
 
+### Plato's Flashlight & Plato's Phonograph Walkthrough Reels (1440x1080 MP4 + GIF)
+
+Interactive zero-CDN lab companion: [Plato's Flashlight Interactive Lab](https://atlas3dss.github.io/platos-phonograph/flashlight/) · Full 8-beat acoustic + ancient-voice walkthrough & Apache-2.0 code: [Atlas3DSS/platos-phonograph](https://github.com/Atlas3DSS/platos-phonograph).
+
+| Beat | Topic | Animated Preview (Click for 1440x1080 MP4) |
+|---|---|---|
+| **0/7** | Overview: Frozen Speech Geometry to 102 Languages & Exact Failure Seams | [![Beat 0 Overview](docs/media/beat_0_intro.gif)](docs/media/beat_0_intro.mp4) |
+| **1/7** | Stage 0 Speech Mosaic: Nonsense `eenah/zohzoh` vs Voiceless `shfsh` (`F0=0`) | [![Beat 1 Speech Mosaic](docs/media/beat_1_nonsense_sphere.gif)](docs/media/beat_1_nonsense_sphere.mp4) |
+| **2/7** | Pre-Registered Falsification Wall (Exact `r` Passes vs `F0=0`, `Text->TTS`, & Separate `p_holm` Gate) | [![Beat 2 Falsification Wall](docs/media/beat_2_falsification_wall.gif)](docs/media/beat_2_falsification_wall.mp4) |
+| **3/7** | 17/17 Sparse SwiGLU Switches (`8.2 KB`, real `L#` IDs) & Write Asymmetry + 1980s LPC Collar | [![Beat 3 Switches & Write](docs/media/beat_3_switches_write.gif)](docs/media/beat_3_switches_write.mp4) |
+
 ---
 
 ## Plain-English Digest (Layer-0 · 20 Seconds — Start Here)
