@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0,<80.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "platos-key-swiglu-pullback"
+version = "0.2.0"
+description = "Pure-CPU verification, figure rendering, and 12.5 Hz trait meter toolkit for Plato's Key SwiGLU pullback and speech prosody alignment studies."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Atlas3DSS" },
+]
+dependencies = [
+    "numpy>=1.26.0,<3.0.0",
+    "matplotlib>=3.8.0,<4.0.0",
+    "Pillow>=10.0.0,<13.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/Atlas3DSS/platos-key-swiglu-pullback"
+Showcase = "https://atlas3dss.github.io/platos-key-swiglu-pullback/"
+DerivedKeys = "https://huggingface.co/Atlas3D/platos-flashlight-speech-stage0-keys"
+
+[tool.setuptools]
+packages = []
+py-modules = []

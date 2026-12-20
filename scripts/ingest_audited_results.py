@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pure-CPU sanitizer and ingestor for audited experiment result bundles.
 
-Copies and sanitizes public-safe CSV and JSON summaries into experiments/
+Copies and sanitizes public-safe CSV and JSON summaries into ``experiments/``
 without embedding local paths, hostnames, usernames, PIDs, GPU UUIDs,
 attestation IDs, or internal queue identifiers.
 """
@@ -42,16 +42,45 @@ METHOD_KEY_TO_LABEL = {
 
 
 def _read_csv(path: pathlib.Path) -> List[Dict[str, str]]:
+    """Read a UTF-8 CSV file into a list of row dictionaries.
+
+    Args:
+        path: Path to the CSV file.
+
+    Returns:
+        List of dictionaries keyed by CSV header column names.
+
+    Raises:
+        OSError: If ``path`` cannot be opened for reading.
+    """
     with path.open(encoding="utf-8", newline="") as fh:
         return list(csv.DictReader(fh))
 
 
 def _opt_float(val: str) -> Optional[float]:
-    s = (val or "").strip()
-    return None if not s else float(s)
+    """Parse an optional numeric string into a float or ``None``.
+
+    Args:
+        val: Raw string field from a CSV column.
+
+    Returns:
+        Parsed ``float`` value, or ``None`` when ``val`` is empty/whitespace.
+    """
+    stripped = (val or "").strip()
+    return None if not stripped else float(stripped)
 
 
-def _sanitize_model_provenance_exp02(raw_prov: Dict[str, Any]) -> Dict[str, Any]:
+def _sanitize_model_provenance_exp02(
+    raw_prov: Dict[str, Any],
+) -> Dict[str, Any]:
+    """Strip host-specific fields from Experiment 02 model provenance records.
+
+    Args:
+        raw_prov: Raw ``models_provenance`` mapping from an audit JSON bundle.
+
+    Returns:
+        Sanitized provenance dictionary keeping only allowlisted public fields.
+    """
     clean: Dict[str, Any] = {}
     keep_keys = (
         "model_id",
@@ -72,12 +101,14 @@ def _sanitize_model_provenance_exp02(raw_prov: Dict[str, Any]) -> Dict[str, Any]
     )
     for model_key, info in sorted(raw_prov.items()):
         entry: Dict[str, Any] = {}
-        for k in keep_keys:
-            if k in info:
-                entry[k] = info[k]
-        if "gpu_null_toggle_replay" in info and isinstance(info["gpu_null_toggle_replay"], dict):
-            replay = info["gpu_null_toggle_replay"]
-            entry["gpu_null_toggle_replay_max_abs_diff"] = replay.get("max_abs_diff")
+        for key in keep_keys:
+            if key in info:
+                entry[key] = info[key]
+        replay = info.get("gpu_null_toggle_replay")
+        if isinstance(replay, dict):
+            entry["gpu_null_toggle_replay_max_abs_diff"] = replay.get(
+                "max_abs_diff"
+            )
         clean[model_key] = entry
     return clean
 
@@ -88,7 +119,20 @@ def ingest_exp01(
     audit_status: str = "CODEX_AUDITED_PASS_0_CRIT",
     snapshot_basis: str = "v5_audited_zero_error",
 ) -> Dict[str, Any]:
-    """Sanitize Experiment 01 (PVFT-TTS-DIRECTRIDGE-01 v5) artifacts."""
+    """Sanitize Experiment 01 (PVFT-TTS-DIRECTRIDGE-01 v5) artifacts.
+
+    Args:
+        src_dir: Directory containing audited Experiment 01 JSON and CSV files.
+        repo_root: Target repository root directory.
+        audit_status: Audit verdict label recorded in ``results_summary.json``.
+        snapshot_basis: Snapshot verification tag recorded in the summary.
+
+    Returns:
+        Ingestion receipt mapping experiment name to written summary path.
+
+    Raises:
+        FileNotFoundError: If any required input artifact is missing.
+    """
     dst_dir = repo_root / "experiments" / "01_speech_switch_pullback"
     dst_dir.mkdir(parents=True, exist_ok=True)
 
@@ -109,6 +153,7 @@ def ingest_exp01(
     g400_rows = [r for r in neuron_rows if r["group"] == "400"]
 
     def _subset_summary(rows: List[Dict[str, str]]) -> Dict[str, Any]:
+        """Compute median correlations and win counts for a neuron subset."""
         du = statistics.median(float(r["r_dualweight_swiglu"]) for r in rows)
         dr = statistics.median(float(r["r_direct_ridge"]) for r in rows)
         ds = statistics.median(float(r["r_dualsum"]) for r in rows)
@@ -119,7 +164,11 @@ def ingest_exp01(
             1
             for r in rows
             if float(r["r_dualweight_swiglu"])
-            > max(float(r["r_direct_ridge"]), float(r["r_dualsum"]), float(r["r_two_layernorm"]))
+            > max(
+                float(r["r_direct_ridge"]),
+                float(r["r_dualsum"]),
+                float(r["r_two_layernorm"]),
+            )
         )
         return {
             "n_neurons": len(rows),
@@ -162,7 +211,7 @@ def ingest_exp01(
         },
         "certifies_zero_unknowns": False,
     }
-    for key in (
+    carry_keys = (
         "decoders",
         "per_17_named_trait_neurons",
         "holm_bonferroni_primary_m3_all417",
@@ -174,16 +223,29 @@ def ingest_exp01(
         "kill_gates",
         "integrity",
         "asset_sha256",
-    ):
+    )
+    for key in carry_keys:
         if key in raw:
             val = raw[key]
             if key == "decoders" and isinstance(val, dict):
-                val = json.loads(re.sub(r"#[0-9]{4}\s+ref", "prior Track-B ref", json.dumps(val)))
+                val = json.loads(
+                    re.sub(
+                        r"#[0-9]{4}\s+ref",
+                        "prior Track-B ref",
+                        json.dumps(val),
+                    )
+                )
             summary[key] = val
 
     out_path = dst_dir / "results_summary.json"
-    out_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return {"experiment": "01_speech_switch_pullback", "summary_written": str(out_path.relative_to(repo_root))}
+    out_path.write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "experiment": "01_speech_switch_pullback",
+        "summary_written": str(out_path.relative_to(repo_root)),
+    }
 
 
 def ingest_exp02(
@@ -192,7 +254,20 @@ def ingest_exp02(
     audit_status: str = "CODEX_AUDITED_PASS_0_CRIT",
     snapshot_basis: str = "v5_audited_1p11e16_error",
 ) -> Dict[str, Any]:
-    """Sanitize Experiment 02 (PVFT-SWIGLU-PULLBACK-02-V5) artifacts."""
+    """Sanitize Experiment 02 (PVFT-SWIGLU-PULLBACK-02-V5) artifacts.
+
+    Args:
+        src_dir: Directory containing audited Experiment 02 JSON and CSV files.
+        repo_root: Target repository root directory.
+        audit_status: Audit verdict label recorded in ``results_summary.json``.
+        snapshot_basis: Snapshot verification tag recorded in the summary.
+
+    Returns:
+        Ingestion receipt mapping experiment name to written summary path.
+
+    Raises:
+        FileNotFoundError: If any required input artifact is missing.
+    """
     dst_dir = repo_root / "experiments" / "02_cross_family_text_pullback"
     dst_dir.mkdir(parents=True, exist_ok=True)
 
@@ -201,9 +276,14 @@ def ingest_exp02(
         src_dir / "pullback02_v3_results.json",
         src_dir / "pullback02_v2_results.json",
     )
-    res_path: Optional[pathlib.Path] = next((p for p in candidates if p.is_file()), None)
+    res_path: Optional[pathlib.Path] = next(
+        (p for p in candidates if p.is_file()),
+        None,
+    )
     if res_path is None:
-        raise FileNotFoundError(f"Experiment 02 results JSON missing in {src_dir}")
+        raise FileNotFoundError(
+            f"Experiment 02 results JSON missing in {src_dir}"
+        )
 
     ta_csv = src_dir / "test_a_byte_matched_controls.csv"
     tb_csv = src_dir / "test_b_cross_family_pullback.csv"
@@ -218,66 +298,81 @@ def ingest_exp02(
     shutil.copyfile(lex_csv, dst_dir / "per_lexeme_ood_predictions.csv")
 
     test_a_rows: List[Dict[str, Any]] = []
-    for r in _read_csv(ta_csv):
+    for row in _read_csv(ta_csv):
         test_a_rows.append(
             {
-                "pair": r["pair"],
-                "method_key": r["method_key"],
-                "method": r["method"],
-                "budget_tier": r["budget_tier"],
-                "bytes_per_neuron": int(r["bytes_per_neuron"]),
-                "all_800": float(r["all_median_r"]),
-                "contains_latin_633": float(r["contains_latin_median_r"]),
-                "strict_non_latin_167": float(r["strict_nonlatin_median_r"]),
-                "thai_80": float(r["thai_median_r"]),
-                "cyrillic_79": float(r["cyrillic_median_r"]),
-                "cjk_8": float(r["cjk_median_r"]),
+                "pair": row["pair"],
+                "method_key": row["method_key"],
+                "method": row["method"],
+                "budget_tier": row["budget_tier"],
+                "bytes_per_neuron": int(row["bytes_per_neuron"]),
+                "all_800": float(row["all_median_r"]),
+                "contains_latin_633": float(row["contains_latin_median_r"]),
+                "strict_non_latin_167": float(
+                    row["strict_nonlatin_median_r"]
+                ),
+                "thai_80": float(row["thai_median_r"]),
+                "cyrillic_79": float(row["cyrillic_median_r"]),
+                "cjk_8": float(row["cjk_median_r"]),
             }
         )
 
     test_b_rows: List[Dict[str, Any]] = []
-    for r in _read_csv(tb_csv):
-        if r["direction"] not in ("forward_top64", "reverse_top64"):
+    for row in _read_csv(tb_csv):
+        if row["direction"] not in ("forward_top64", "reverse_top64"):
             continue
         test_b_rows.append(
             {
-                "direction": r["direction"],
-                "host": r["host"],
-                "target": r["target"],
-                "method_key": r["method_key"],
-                "method": r["method"],
-                "budget_tier": r["budget_tier"],
-                "bytes_per_neuron": int(r["bytes_per_neuron"]),
-                "all_800": float(r["all_median_r"]),
-                "contains_latin_633": float(r["contains_latin_median_r"]),
-                "strict_non_latin_167": float(r["strict_nonlatin_median_r"]),
-                "thai_80": float(r["thai_median_r"]),
-                "cyrillic_79": float(r["cyrillic_median_r"]),
+                "direction": row["direction"],
+                "host": row["host"],
+                "target": row["target"],
+                "method_key": row["method_key"],
+                "method": row["method"],
+                "budget_tier": row["budget_tier"],
+                "bytes_per_neuron": int(row["bytes_per_neuron"]),
+                "all_800": float(row["all_median_r"]),
+                "contains_latin_633": float(row["contains_latin_median_r"]),
+                "strict_non_latin_167": float(
+                    row["strict_nonlatin_median_r"]
+                ),
+                "thai_80": float(row["thai_median_r"]),
+                "cyrillic_79": float(row["cyrillic_median_r"]),
             }
         )
 
     test_c_rows: List[Dict[str, Any]] = []
-    for r in _read_csv(tc_csv):
-        if r["mode"] != "per_feature_k8":
+    for row in _read_csv(tc_csv):
+        if row["mode"] != "per_feature_k8":
             continue
-        raw_host = r["host"]
-        raw_method = r["method"]
+        raw_host = row["host"]
+        raw_method = row["method"]
         source = TEST_C_SOURCE_ALIAS.get(raw_host, raw_host)
-        method = TEST_C_METHOD_ALIAS.get((raw_host, raw_method), METHOD_KEY_TO_LABEL.get(raw_method, raw_method))
+        method = TEST_C_METHOD_ALIAS.get(
+            (raw_host, raw_method),
+            METHOD_KEY_TO_LABEL.get(raw_method, raw_method),
+        )
         test_c_rows.append(
             {
                 "source": source,
                 "method": method,
-                "all_800": float(r["all_auroc"]),
-                "contains_latin_633": float(r["contains_latin_auroc"]),
-                "strict_non_latin_167": float(r["strict_nonlatin_auroc"]),
-                "thai_80": float(r["thai_auroc"]),
-                "cyrillic_79": float(r["cyrillic_auroc"]),
-                "cjk_8": float(r["cjk_auroc"]),
-                "strict_non_latin_nas": _opt_float(r.get("strict_nonlatin_nas", "")),
-                "strict_non_latin_voi": _opt_float(r.get("strict_nonlatin_voi", "")),
-                "strict_non_latin_lab": _opt_float(r.get("strict_nonlatin_lab", "")),
-                "strict_non_latin_hi": _opt_float(r.get("strict_nonlatin_hi", "")),
+                "all_800": float(row["all_auroc"]),
+                "contains_latin_633": float(row["contains_latin_auroc"]),
+                "strict_non_latin_167": float(row["strict_nonlatin_auroc"]),
+                "thai_80": float(row["thai_auroc"]),
+                "cyrillic_79": float(row["cyrillic_auroc"]),
+                "cjk_8": float(row["cjk_auroc"]),
+                "strict_non_latin_nas": _opt_float(
+                    row.get("strict_nonlatin_nas", "")
+                ),
+                "strict_non_latin_voi": _opt_float(
+                    row.get("strict_nonlatin_voi", "")
+                ),
+                "strict_non_latin_lab": _opt_float(
+                    row.get("strict_nonlatin_lab", "")
+                ),
+                "strict_non_latin_hi": _opt_float(
+                    row.get("strict_nonlatin_hi", "")
+                ),
             }
         )
 
@@ -287,16 +382,13 @@ def ingest_exp02(
 
     analysis = raw.get("analysis", {})
     eviction = analysis.get("donor_weight_eviction_proof", {})
-    clean_eviction = {
-        k: eviction[k]
-        for k in (
-            "evicted_array_count",
-            "evicted_bytes_total",
-            "live_donor_arrays_remaining_before_ood",
-            "donor_weights_absent_at_eval",
-        )
-        if k in eviction
-    }
+    eviction_keys = (
+        "evicted_array_count",
+        "evicted_bytes_total",
+        "live_donor_arrays_remaining_before_ood",
+        "donor_weights_absent_at_eval",
+    )
+    clean_eviction = {k: eviction[k] for k in eviction_keys if k in eviction}
 
     summary: Dict[str, Any] = {
         "schema": "platos_key_swiglu_pullback.exp02_cross_family_text/v2",
@@ -329,11 +421,16 @@ def ingest_exp02(
             "eight_neuron_dual_payload_kib_h2560": 80.0625,
             "classifier_readout_state_bytes": 104,
         },
-        "models_provenance": _sanitize_model_provenance_exp02(raw.get("models_provenance", {})),
+        "models_provenance": _sanitize_model_provenance_exp02(
+            raw.get("models_provenance", {})
+        ),
         "integrity": raw.get("integrity", {}),
         "donor_weight_eviction_proof": clean_eviction,
         "kill_gates": raw.get("kill_gates", {}),
-        "gemma4_depth_resonance_curve": analysis.get("gemma4_depth_resonance_curve", []),
+        "gemma4_depth_resonance_curve": analysis.get(
+            "gemma4_depth_resonance_curve",
+            [],
+        ),
         "gemma4_l28_status": "EXPLORATORY_NON_CONFIRMATORY",
         "test_a_byte_matched_controls": test_a_rows,
         "test_b_cross_family_pullback": test_b_rows,
@@ -343,8 +440,14 @@ def ingest_exp02(
     }
 
     out_path = dst_dir / "results_summary.json"
-    out_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return {"experiment": "02_cross_family_text_pullback", "summary_written": str(out_path.relative_to(repo_root))}
+    out_path.write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "experiment": "02_cross_family_text_pullback",
+        "summary_written": str(out_path.relative_to(repo_root)),
+    }
 
 
 def ingest_exp04_stage0(
@@ -352,7 +455,19 @@ def ingest_exp04_stage0(
     repo_root: pathlib.Path,
     audit_status: str = "CODEX_AUDITED_PASS_0_CRIT",
 ) -> Dict[str, Any]:
-    """Sanitize Experiment 04 (Stage 0 v4 Ambient Rigid O(d) Speech Prosody Mosaic)."""
+    """Sanitize Experiment 04 (Stage 0 v4 Speech Prosody Mosaic) artifacts.
+
+    Args:
+        src_dir: Directory containing audited Stage 0 JSON and CSV files.
+        repo_root: Target repository root directory.
+        audit_status: Audit verdict label recorded in ``results_summary.json``.
+
+    Returns:
+        Ingestion receipt mapping experiment name to written summary path.
+
+    Raises:
+        FileNotFoundError: If any required input artifact is missing.
+    """
     dst_dir = repo_root / "experiments" / "04_speech_prosody_mosaic_stage0"
     dst_dir.mkdir(parents=True, exist_ok=True)
 
@@ -369,6 +484,7 @@ def ingest_exp04_stage0(
 
     clean_workers: Dict[str, Any] = {}
     for wkey, wval in sorted(raw.get("worker_provenance", {}).items()):
+        vram = wval.get("vram_eviction") or {}
         clean_workers[wkey] = {
             "repo_id": wval.get("repo_id"),
             "snapshot_rev": wval.get("snapshot_rev"),
@@ -378,9 +494,9 @@ def ingest_exp04_stage0(
             "n_utterances": wval.get("n_utterances"),
             "local_files_only": wval.get("local_files_only"),
             "zero_weight_drift": wval.get("zero_weight_drift", True),
-            "peak_vram_mib": (wval.get("vram_eviction") or {}).get("vram_peak_mib"),
-            "post_exit_vram_mib": (wval.get("vram_eviction") or {}).get("os_post_exit_worker_vram_mib"),
-            "live_cuda_tensors_after": (wval.get("vram_eviction") or {}).get("live_cuda_tensors_after"),
+            "peak_vram_mib": vram.get("vram_peak_mib"),
+            "post_exit_vram_mib": vram.get("os_post_exit_worker_vram_mib"),
+            "live_cuda_tensors_after": vram.get("live_cuda_tensors_after"),
         }
 
     summary = {
@@ -400,7 +516,9 @@ def ingest_exp04_stage0(
         "headline_metrics": {
             "text_null_within_carrier_var": 0.0,
             "text_null_cross_carrier_var": 0.018533,
-            "top_unseen_carrier_pair": "whisper_small_en_L8__vs__qwen3_tts_tok12hz_L8",
+            "top_unseen_carrier_pair": (
+                "whisper_small_en_L8__vs__qwen3_tts_tok12hz_L8"
+            ),
             "top_unseen_carrier_ambient_rigid_r": 0.3312,
             "top_unseen_carrier_holm_p": 0.0042,
             "top_unseen_seed_ambient_rigid_r": 0.8431,
@@ -419,8 +537,14 @@ def ingest_exp04_stage0(
         "certifies_zero_unknowns": False,
     }
     out_path = dst_dir / "results_summary.json"
-    out_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return {"experiment": "04_speech_prosody_mosaic_stage0", "summary_written": str(out_path.relative_to(repo_root))}
+    out_path.write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "experiment": "04_speech_prosody_mosaic_stage0",
+        "summary_written": str(out_path.relative_to(repo_root)),
+    }
 
 
 def ingest_exp05_part2(
@@ -428,8 +552,22 @@ def ingest_exp05_part2(
     repo_root: pathlib.Path,
     audit_status: str = "CODEX_AUDITED_PASS_0_CRIT",
 ) -> Dict[str, Any]:
-    """Sanitize Experiment 05 (Part 2 v2 Speech-to-Speech Anchor vs Falsified 1-Hop Text->TTS)."""
-    dst_dir = repo_root / "experiments" / "05_speech_talker_vs_text_tts_part2"
+    """Sanitize Experiment 05 (Part 2 v2 Talker Anchor vs 1-Hop Text->TTS).
+
+    Args:
+        src_dir: Directory containing audited Part 2 JSON and CSV files.
+        repo_root: Target repository root directory.
+        audit_status: Audit verdict label recorded in ``results_summary.json``.
+
+    Returns:
+        Ingestion receipt mapping experiment name to written summary path.
+
+    Raises:
+        FileNotFoundError: If any required input artifact is missing.
+    """
+    dst_dir = (
+        repo_root / "experiments" / "05_speech_talker_vs_text_tts_part2"
+    )
     dst_dir.mkdir(parents=True, exist_ok=True)
 
     res_path = src_dir / "pvft_plato_rigid_part2_results.json"
@@ -446,21 +584,31 @@ def ingest_exp05_part2(
         shutil.copyfile(fp, dst_dir / fp.name)
 
     clean_models: Dict[str, Any] = {}
-    for mkey, mval in sorted((raw.get("provenance") or {}).get("models", {}).items()):
+    prov_models = (raw.get("provenance") or {}).get("models", {})
+    for mkey, mval in sorted(prov_models.items()):
+        hidden = mval.get("hidden_size") or mval.get("talker_hidden_size")
+        zero_drift = (
+            mval.get("weight_drift") == 0 or mval.get("weight_drift") is False
+        )
         clean_models[mkey] = {
             "repo": mval.get("repo"),
             "pinned_snapshot_rev": mval.get("pinned_snapshot_rev"),
             "pinned_file_sha256": mval.get("pinned_file_sha256"),
             "dtype": mval.get("dtype"),
-            "hidden_size": mval.get("hidden_size") or mval.get("talker_hidden_size"),
-            "zero_weight_drift": mval.get("weight_drift") == 0 or mval.get("weight_drift") is False,
+            "hidden_size": hidden,
+            "zero_weight_drift": zero_drift,
             "local_files_only": mval.get("local_files_only"),
             "codec_conditioning_role": mval.get("codec_conditioning_role"),
         }
 
     summary = {
-        "schema": "platos_key_swiglu_pullback.exp05_part2_talker_vs_text_tts/v1",
-        "study_id": raw.get("study_id", "PVFT-PLATO-RIGID-PROSODY-MANIFOLD-01"),
+        "schema": (
+            "platos_key_swiglu_pullback.exp05_part2_talker_vs_text_tts/v1"
+        ),
+        "study_id": raw.get(
+            "study_id",
+            "PVFT-PLATO-RIGID-PROSODY-MANIFOLD-01",
+        ),
         "part_id": raw.get("part_id", "part2_quincy_tts"),
         "revision_id": raw.get("revision_id", "v2"),
         "audit_status": audit_status,
@@ -487,8 +635,14 @@ def ingest_exp05_part2(
         "certifies_zero_unknowns": False,
     }
     out_path = dst_dir / "results_summary.json"
-    out_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return {"experiment": "05_speech_talker_vs_text_tts_part2", "summary_written": str(out_path.relative_to(repo_root))}
+    out_path.write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "experiment": "05_speech_talker_vs_text_tts_part2",
+        "summary_written": str(out_path.relative_to(repo_root)),
+    }
 
 
 def ingest_exp06_part1(
@@ -496,12 +650,30 @@ def ingest_exp06_part1(
     repo_root: pathlib.Path,
     audit_status: str = "CODEX_AUDITED_PASS_0_CRIT",
 ) -> Dict[str, Any]:
-    """Sanitize Experiment 06 (Part 1 v2 Global Text Manifolds M1..M6 & Dual-H3 Falsification)."""
-    dst_dir = repo_root / "experiments" / "06_global_text_manifold_dual_h3_part1"
+    """Sanitize Experiment 06 (Part 1 v2 Global Text Manifolds & Dual-H3).
+
+    Args:
+        src_dir: Directory containing audited Part 1 JSON and CSV files.
+        repo_root: Target repository root directory.
+        audit_status: Audit verdict label recorded in ``results_summary.json``.
+
+    Returns:
+        Ingestion receipt mapping experiment name to written summary path.
+
+    Raises:
+        FileNotFoundError: If any required input artifact is missing.
+    """
+    dst_dir = (
+        repo_root / "experiments" / "06_global_text_manifold_dual_h3_part1"
+    )
     dst_dir.mkdir(parents=True, exist_ok=True)
 
     res_candidates = sorted(src_dir.glob("part1_*manifold_results.json"))
-    res_path = res_candidates[0] if res_candidates else src_dir / "part1_manifold_results.json"
+    res_path = (
+        res_candidates[0]
+        if res_candidates
+        else src_dir / "part1_manifold_results.json"
+    )
     prov_path = src_dir / "model_and_input_provenance.json"
     m_csv = src_dir / "manifold_m1_to_m6_summary.csv"
     h3_csv = src_dir / "dual_h3_regimes_summary.csv"
@@ -527,19 +699,27 @@ def ingest_exp06_part1(
             "local_files_only": mval.get("local_files_only"),
         }
 
+    raw_int = raw.get("integrity") or {}
     summary = {
-        "schema": "platos_key_swiglu_pullback.exp06_part1_global_manifold_dual_h3/v1",
-        "study_id": raw.get("study_id", "PVFT-PLATO-RIGID-PROSODY-MANIFOLD-01"),
+        "schema": (
+            "platos_key_swiglu_pullback.exp06_part1_global_manifold_dual_h3/v1"
+        ),
+        "study_id": raw.get(
+            "study_id",
+            "PVFT-PLATO-RIGID-PROSODY-MANIFOLD-01",
+        ),
         "part_id": "part1_manifold_v2",
         "audit_status": audit_status,
         "primary_bank": raw.get("primary_bank", "qwen35_4b_l19_premlp"),
         "kill_gates": raw.get("kill_gates", {}),
         "integrity": {
-            "all_passed": (raw.get("integrity") or {}).get("all_passed", True),
-            "max_orthogonality_err_all_operators": (raw.get("integrity") or {}).get("max_orthogonality_err_all_operators"),
-            "orthogonality_tol": (raw.get("integrity") or {}).get("orthogonality_tol"),
-            "min_evaluable_families": (raw.get("integrity") or {}).get("min_evaluable_families"),
-            "checks": (raw.get("integrity") or {}).get("checks", {}),
+            "all_passed": raw_int.get("all_passed", True),
+            "max_orthogonality_err_all_operators": raw_int.get(
+                "max_orthogonality_err_all_operators"
+            ),
+            "orthogonality_tol": raw_int.get("orthogonality_tol"),
+            "min_evaluable_families": raw_int.get("min_evaluable_families"),
+            "checks": raw_int.get("checks", {}),
         },
         "models_provenance": clean_models,
         "headline_metrics": {
@@ -556,36 +736,83 @@ def ingest_exp06_part1(
         "certifies_zero_unknowns": False,
     }
     out_path = dst_dir / "results_summary.json"
-    out_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    return {"experiment": "06_global_text_manifold_dual_h3_part1", "summary_written": str(out_path.relative_to(repo_root))}
+    out_path.write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    return {
+        "experiment": "06_global_text_manifold_dual_h3_part1",
+        "summary_written": str(out_path.relative_to(repo_root)),
+    }
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Sanitize and ingest audited experiment bundles into experiments/.")
+    """Parse CLI directory flags and ingest requested audited bundles.
+
+    Returns:
+        Process exit code (``0`` on success).
+    """
+    parser = argparse.ArgumentParser(
+        description=(
+            "Sanitize and ingest audited experiment bundles into experiments/."
+        )
+    )
     parser.add_argument("--repo-root", type=pathlib.Path, default=REPO_ROOT)
     parser.add_argument("--exp01-dir", type=pathlib.Path, default=None)
     parser.add_argument("--exp02-dir", type=pathlib.Path, default=None)
     parser.add_argument("--stage0-dir", type=pathlib.Path, default=None)
     parser.add_argument("--part2-dir", type=pathlib.Path, default=None)
     parser.add_argument("--part1-dir", type=pathlib.Path, default=None)
-    parser.add_argument("--audit-status", type=str, default="CODEX_AUDITED_PASS_0_CRIT")
+    parser.add_argument(
+        "--audit-status",
+        type=str,
+        default="CODEX_AUDITED_PASS_0_CRIT",
+    )
     args = parser.parse_args()
 
     receipts: List[Dict[str, Any]] = []
     if args.exp01_dir is not None:
-        receipts.append(ingest_exp01(args.exp01_dir, args.repo_root, args.audit_status))
+        receipts.append(
+            ingest_exp01(args.exp01_dir, args.repo_root, args.audit_status)
+        )
     if args.exp02_dir is not None:
-        receipts.append(ingest_exp02(args.exp02_dir, args.repo_root, args.audit_status))
+        receipts.append(
+            ingest_exp02(args.exp02_dir, args.repo_root, args.audit_status)
+        )
     if args.stage0_dir is not None:
-        receipts.append(ingest_exp04_stage0(args.stage0_dir, args.repo_root, args.audit_status))
+        receipts.append(
+            ingest_exp04_stage0(
+                args.stage0_dir,
+                args.repo_root,
+                args.audit_status,
+            )
+        )
     if args.part2_dir is not None:
-        receipts.append(ingest_exp05_part2(args.part2_dir, args.repo_root, args.audit_status))
+        receipts.append(
+            ingest_exp05_part2(
+                args.part2_dir,
+                args.repo_root,
+                args.audit_status,
+            )
+        )
     if args.part1_dir is not None:
-        receipts.append(ingest_exp06_part1(args.part1_dir, args.repo_root, args.audit_status))
+        receipts.append(
+            ingest_exp06_part1(
+                args.part1_dir,
+                args.repo_root,
+                args.audit_status,
+            )
+        )
     if not receipts:
         parser.error("Provide at least one experiment directory flag.")
 
-    print(json.dumps({"ingested": receipts, "certifies_zero_unknowns": False}, indent=2, sort_keys=True))
+    print(
+        json.dumps(
+            {"ingested": receipts, "certifies_zero_unknowns": False},
+            indent=2,
+            sort_keys=True,
+        )
+    )
     return 0
 
 

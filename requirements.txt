@@ -1,0 +1,5 @@
+# Pure-CPU verification, figure rendering, and 12.5 Hz trait meter dependencies.
+# Tested on Python 3.12.3 with numpy 2.4.3, matplotlib 3.10.8, and Pillow 12.1.1.
+numpy>=1.26.0,<3.0.0
+matplotlib>=3.8.0,<4.0.0
+Pillow>=10.0.0,<13.0.0
