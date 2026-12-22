@@ -1,6 +1,6 @@
 # Experiment 03: Write-Side Asymmetry & `PVFT-TTS-WRITE-DIAG-01` v2
 
-> **Credit First:** First and foremost, we thank **Vivien Cheng** (Stanford Hazy Research) — whose public post on X/Twitter announcing *Plato's Key* initiated this investigation — alongside Jerry Liu, Morris Yau, and Chris Ré (Cheng et al., 2026) and `areu01or00/qwen-tts-neuron-mapping` (2026).
+> We thank Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau and Christopher Ré at Stanford Hazy Research for [Plato's Key](https://github.com/HazyResearch/platos-key) and [areu01or00](https://github.com/areu01or00/qwen-tts-neuron-mapping) for the speech catalog.
 
 **Audit Status:** `CODEX_AUDITED_PASS_0_CRIT_0_MOD_0_MIN` (Re-Audit #2c `PASS` with `0 CRIT / 0 MOD / 0 MIN`; all three pre-registered arm verdicts, `384/384` WAVs, and `528/528` flat rows independently reproduced, with all audit disclosures applied verbatim in both JSON and CSV.)
 

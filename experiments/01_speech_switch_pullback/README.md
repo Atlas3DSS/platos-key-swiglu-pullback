@@ -1,6 +1,6 @@
 # Experiment 01: Speech SwiGLU Switch-Neuron Pullback (`PVFT-TTS-DIRECTRIDGE-01` v5)
 
-> **Credit First:** First and foremost, we thank **Vivien Cheng** (Stanford Hazy Research) — whose public post on X/Twitter announcing *Plato's Key* initiated this investigation — alongside Jerry Liu, Morris Yau, and Chris Ré (Cheng et al., 2026) and `areu01or00/qwen-tts-neuron-mapping` (2026).
+> We thank Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau and Christopher Ré at Stanford Hazy Research for [Plato's Key](https://github.com/HazyResearch/platos-key) and [areu01or00](https://github.com/areu01or00/qwen-tts-neuron-mapping) for the speech catalog.
 
 **Audit Status:** `CODEX_AUDITED_PASS_0_CRIT` (`v5`, `0.0` replay error)  
 **Pre-Registered Gates:** `G_TTS_NONLINEAR = FALSIFIED_COLLAPSES_TO_LINEAR`; `G_INTEGRITY = SURVIVED`

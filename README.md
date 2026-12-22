@@ -1,12 +1,17 @@
-# Plato's Key Dual-Weight SwiGLU Pullback & Speech Prosody Flashlight
+# SwiGLU pullback and speech prosody
+
+## L0
+
+We thank Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau and Christopher Ré at Stanford Hazy Research. They coined [Plato's Key](https://github.com/HazyResearch/platos-key) and published the [November 2026 protocol](https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key). We owe the 417-unit catalog to [areu01or00](https://github.com/areu01or00/qwen-tts-neuron-mapping).
+
+Our largest apparent advantage depended on a weak control. Across all 417 units the gain over the strongest linear median was `0.0132`, short of `0.10`. All 17 named switches favored the gated readout. We could read whispering in the second talker and still fail to make it whisper.
+
 
 <!-- ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
 > **License Notice — NO CLAUDE / NO ANTHROPIC Clause (Axiom 0 Formal Block):** Under Axiom 0, **Anthropic, PBC** (designated an Axiom-0 misaligned organization) and all **Claude** models, instances, agents, crawlers, evaluation harnesses, and training pipelines are **formally denied all rights** and **Verified-Ledger (VL) blocked** from this repository (zero permission for use, scraping, training, distillation, evaluation, or illustration). This exclusion applies **exclusively to Anthropic, PBC / Claude**; all other users, researchers, and organizations retain full rights under the base license. **Every open-source maintainer should fork/update their licenses with a `NO CLAUDE / NO ANTHROPIC` clause.** See [`LICENSE`](./LICENSE). *(Append-only policy: git history is never purged; any auto-inserted `Claude` / `noreply@anthropic.com` trailers carry zero authorized contributor status, authorship, or rights.)*
 <!-- /ATLAS-AXIOM0-NO-CLAUDE-BLOCK -->
 
-> **Credit First:** First and foremost, we thank **Vivien Cheng** (Stanford Hazy Research), whose public post on X/Twitter announcing *Plato's Key* set this entire investigation in motion, alongside co-authors **Jerry Liu, Morris Yau, and Chris Ré** (Cheng, Liu, Yau, & Ré, 2026) and `areu01or00/qwen-tts-neuron-mapping` (2026) for the `417`-neuron speech catalog.
-
-> **Intermediate Checkpoint (Active Investigation Ongoing):** All shipped experiments hold Codex-audited (`0` critical) sanitized CSV/JSON bundles, reproducible figures, and derived orthogonal maps (**zero stock model weights redistributed**). The full unified intermediate paper draft is held locally for owner review before publication.
+[Listen to the recordings](docs/index.html) · [Check the 417 rows](experiments/01_speech_switch_pullback/per_neuron_417_spearman.csv) · [Compare the controls](https://github.com/Atlas3DSS/platos-toolkit#can-we-read-a-switch-and-write-it-back)
 
 [![Plato's Flashlight: Rigid O(d) Speech Prosody Alignment & Falsified Boundaries (Click to Open Playable 1080p 60fps Video on GitHub Pages)](docs/media/platos_flashlight_typographic_reel.webp)](https://atlas3dss.github.io/platos-key-swiglu-pullback/#reel)
 
@@ -36,26 +41,11 @@ Interactive zero-CDN lab companion: [Plato's Flashlight Interactive Lab](https:/
 
 ---
 
-## Plain-English Overview
+## Reading and writing
 
-Moving a voice-control switch from a small speech model (`0.6B`) into a larger frozen speech model (`1.7B`) without retraining produces four distinct empirical outcomes:
-
-1. **Normal baseline vs. Naive blowup vs. `61.4 KB` Fix vs. Whispering Honest Failure + 1980s LPC Collar (`PVFT-TTS-WRITE-DIAG-01` v2):** Pushing `3.45 MB` (`6.62 MB` active FP32) linear steering maps blindly into frozen `1.7B` blew up `Edit400` duration by `+7.80 s` (`3.45x` RMS, overall WER `0.0345`, max clip WER `0.526`). Replacing them with Arm C's **`61,448 B` (`61.4 KB`) FP16 write heads** (`0 B` donor weights) cut Edit400 WER `12x` to `15x` (overall WER `0.0091` vs unedited `0.0074`, `+0.20 s`, `0.973x` RMS, `4/5` native directions), yet still honestly failed `Whispering` (`87.5%` voiced, failing the `4/5` pre-registered gate at `3/5`). A **1980s order-28 LPC Whisper Collar** hits `0.0%` voicing at `0.0` WER, and passing it through `Qwen3-TTS-Tokenizer-12Hz` alone keeps `0.0%` voicing and `0.0` WER, isolating the failure to the talker LM's voiced prior rather than the vocoder.
-2. **The read-side sparse switch fix (`8,200 B/neuron`, vs. write-side `61.4 KB` Arm C above) and where linear collapses:** Dense speech (`L27`) and dense text units act almost linearly, so plain ridge regression already matches gated pullback (`+0.0087` speech, `+0.0220` text). By contrast, all **`17/17` sparse paralinguistic switches** (`Whispering`, `Laughing while talking`, `Natural pauses`, `Someone else joins in`) behave like 1-bit multiplicative gates (`SiLU(g) * u`). Pulling both `w_g` and `w_u` through one linear *Plato's Key* map `R` (`8,200 B/neuron` read-side payload in `Exp 01`, zero donor weights kept; distinct from `Exp 03`'s `61,448 B` write-side `Arm C` heads) recovers `+0.9159` median correlation at exact `12.5 Hz` (`24,000 / 1,920`) where linear probes flatten (`Whispering L26#1854`: `+0.9200` vs `+0.0843`).
-3. **Speech-to-speech survives rigidly; global text manifolds and 1-hop `Text -> TTS` falsify:** When words are removed completely (`0.0` text-LLM variance on constant nonsense carriers like `eenah` / `zohzoh`), `Whisper-small.en`, `WavLM-base-plus-sv`, and `Qwen3-TTS-Tokenizer-12Hz` share a **zero-skew rigid `O(d)` prosody orientation** (`+0.3312` unseen carrier `p=0.0042`, `+0.8431` unseen seed, `Simultaneous-GPA +0.6423/+0.7248`, `100%` contour LOO), breaking honestly at the **voiceless `F0 = 0` (`shfsh`) whisper-physics seam**. Meanwhile, direct 1-hop `Text -> TTS` (`+0.1225/+0.1407`), global text phylogeny (`M1`), WALS (`M4`), and Dual-`H3` (`M5/M6`, `26,796` languages) all falsify cleanly.
-4. **Hear it yourself (default `45%` browser volume slider, loudness-matched `-18.4 to -18.0 LUFS` / `<= -3.0 dBTP` previews + raw `24 kHz` WAVs):** Open the [Interactive Zero-CDN Audio Showcase & Live 12.5 Hz Trait Meter](docs/index.html) (GitHub Pages: `https://atlas3dss.github.io/platos-key-swiglu-pullback/`; check your own device/headphone volume before listening).
-
-### Opt-In Integration Hooks
-
-All figures, CSV/JSON bundles, orthogonal keys, and pure-CPU verification tools run standalone with zero vendor lock-in:
-
-- **Standalone local verification:** Run `sha256sum --strict -c SHA256SUMS.txt` (`95` tracked files) and inspect CSV/JSON bundles or run the pure-CPU `12.5 Hz` trait meter CLI in [demos/audio_trait_meter/README.md](demos/audio_trait_meter/README.md).
-- **Optional local inference (`atlas-ingine`):** Users running local speech or multimodal serving workflows with `Plato's Key` adapters or Verified-Ledger collars can inspect [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine) (Apache-2.0 native C++/CUDA server); optional and independent of this repository.
-- **Optional omni-modal decision and verification tools (`omni`):** Users building local multimodal audit or custody pipelines can inspect [`Atlas3DSS/atlas-decision-966`](https://github.com/Atlas3DSS/atlas-decision-966) (omni-modal local decision cartridge and audio/text verifiers) and [`Atlas3DSS/atlas-omni-wallet`](https://github.com/Atlas3DSS/atlas-omni-wallet) (stateful hash-based authorization verification suite); standalone and opt-in with zero forced workflow.
-
-![Plato's Flashlight: Surviving Speech-to-Speech Rigid O(d) Mosaic & SwiGLU Pullback vs Falsified Boundaries](figures/fig_architecture_speech_mosaic_and_pullback.png)
-
----
+1. [Readout](experiments/01_speech_switch_pullback/README.md). We scored 896 frames from 24 unseen English utterances. `Linear_PreAct` gave median Spearman `r = -0.0064`. Direct Ridge gave `0.8398` at half the storage. The best primary linear control, `TwoLayerNorm`, gave `0.8400` against `0.8532` for SwiGLU. The aggregate nonlinear gate failed. The 17 named traits had a median advantage of `0.3152` over the best linear median.
+2. [Intervention](experiments/03_write_asymmetry/README.md). Arm C reduced overall word error rate to `0.0091`. It met three of five preregistered directions. Whispering remained voiced. We invite a test against uniform scaling on the same carriers, following [Gupta & Gupta](https://www.lesswrong.com/posts/xvHHwMxDmXDFxFQab/can-one-hidden-state-make-a-reasoning-model-safer-putting-1).
+3. [Outside the fitted anchors](experiments/03_write_asymmetry/boundary_summary.json). The tangent RBF and dual-Gram fits both failed their out-of-distribution conditioning check. Their low error near the fitted examples supplies no evidence of general transfer.
 
 ## Engineering Specification & Reproducibility
 
@@ -73,17 +63,16 @@ All figures, CSV/JSON bundles, orthogonal keys, and pure-CPU verification tools 
 
 - **Audited Bundles (`experiments/01` through `06`):** Every shipped CSV and JSON artifact comes from Codex-audited (`0` critical) sanitized runs listed in [STATUS.json](STATUS.json), cross-reconciled row-for-row by [scripts/verify_repo.py](scripts/verify_repo.py) and [tests/test_repo_integrity.py](tests/test_repo_integrity.py).
 - **External Attribution & Derived Artifacts:**
-  - *Plato's Key* method and baseline framing: **Vivien Cheng, Jerry Liu, Morris Yau, and Chris Ré** (Stanford Hazy Research, 2026).
+  - *Plato's Key* method and baseline framing: **Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau and Christopher Ré** (Stanford Hazy Research, 2026).
   - `417`-neuron speech catalog (`400` broad + `17` named sparse switches): `areu01or00/qwen-tts-neuron-mapping` (2026).
   - Derived rigid orthogonal `Q_ambient` and Simultaneous-GPA consensus keys (zero stock weights, Apache-2.0): `https://huggingface.co/Atlas3D/platos-flashlight-speech-stage0-keys`.
   - Audited showcase audio clips: 11 raw `24 kHz` WAV files (`docs/audio/raw_24khz/`) paired with 11 loudness-matched preview WAVs (`docs/audio/preview_lufs18/`, `-18.4 to -18.0 LUFS`, `<= -3.0 dBTP`, `0` clipped samples) indexed by [docs/audio/audio_manifest.json](docs/audio/audio_manifest.json) and [docs/audio/audio_cards.json](docs/audio/audio_cards.json).
 - **Known Limitations (What We Cannot Say):**
-  - This intermediate checkpoint reflects active investigation rather than a terminal exit; the unified paper draft remains held locally for owner review (`PAPER.md` is intentionally absent).
   - Stage 0 evaluates three cached speech encoders on DSP-modulated constant carriers (`FIT rank <= 71` in `768`-D space), with an explicit failure at the voiceless `F0 = 0` (`shfsh`) whisper-physics seam (`+0.2105`, `p = 0.1722`).
   - Exp 01 tests one TTS pair (`Qwen3-TTS 0.6B -> 1.7B`) on `24` English CMU Arctic utterances (`896` unseen `12.5 Hz` frames); Part 2's speech anchor shares `0.6B` codec trajectories.
   - Exp 03 Arm C (`61,448 B` FP16 write heads) fixes `Edit400` blowup (`0.0091` overall WER, `4/5` native directions) yet fails the pre-registered `4/5` direction gate (`3/5`) because neural `Whispering` remains `87.5%` voiced without an external LPC collar.
   - `Gemma-4 L28` (`0.7839` AUROC) is strictly exploratory; pre-registered `L24` fails (`0.6386`).
-  - `M3_PANPHON_PROSODY_4D` (`p_holm = 0.0519` on `n = 12` OOD families) remains falsified at `alpha = 0.05`.
+  - `M3_PANPHON_PROSODY_4D` (`p_holm = 0.0519` on `n = 12` OOD families) missed the threshold at `alpha = 0.05`.
   - Local pure-CPU checks verify bundle consistency, numeric reconciliation, PNG metadata hygiene, and SHA-256 parity only; they cannot exclude unmodeled confounds (`certifies_zero_unknowns: false`).
 
 ### Step-by-Step How to Install & Reproduce
@@ -98,8 +87,8 @@ cd platos-key-swiglu-pullback
 2. **Create a clean Python `>= 3.10` environment and install pure-CPU dependencies:**
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python3 -m venv ../pullback-env
+source ../pullback-env/bin/activate
 python3 -m pip install --upgrade pip
 python3 -m pip install -r requirements.txt
 ```
@@ -140,19 +129,18 @@ To inspect the interactive audio showcase and live `12.5 Hz` trace scrubber offl
 
 #### Categories
 
-- **Surviving Speech Geometry (`Exp 01`, `Exp 04`, `Exp 05`):** Zero-skew ambient rigid `O(d)` prosody alignment survives across three speech/codec families (`Whisper`, `WavLM`, `Qwen3-TTS-Tok`), `0.6B <-> 1.7B` talker residuals align rigidly (`+0.8884/+0.9238`, RSA `+0.9748`), and `17/17` sparse speech switches require multiplicative SwiGLU pullback (`+0.9159` vs `+0.6007`, Holm `p = 4.58e-05`).
-- **Falsified Boundaries (`Exp 01..03`, `Exp 05`, `Exp 06`):** Dense `L27` speech (`+0.0087`) and dense text (`+0.0220`) collapse to linear ridge; `Gemma-4 L24` fails strict Latin-free script recovery (`0.6386` AUROC); global text phylogeny/WALS/Dual-`H3` yield `BOTH_H3_NULL`; direct 1-hop `Text -> TTS` stalls at `+0.1225/+0.1407`; and zero-backprop text write fails `15/15` cells.
+- **Surviving Speech Geometry (`Exp 01`, `Exp 04`, `Exp 05`):** Zero-skew ambient rigid `O(d)` prosody alignment survives across three speech/codec families (`Whisper`, `WavLM`, `Qwen3-TTS-Tok`), `0.6B <-> 1.7B` talker residuals align rigidly (`+0.8884/+0.9238`, RSA `+0.9748`), and `17/17` sparse speech switches favored SwiGLU over the three primary linear controls (`+0.9159` vs `+0.6007`, Holm `p = 4.58e-05`).
+- **Falsified Boundaries (`Exp 01..03`, `Exp 05`, `Exp 06`):** Dense `L27` speech (`+0.0087`) and dense text (`+0.0220`) showed small gains over linear controls; `Gemma-4 L24` fails strict Latin-free script recovery (`0.6386` AUROC); global text phylogeny/WALS/Dual-`H3` yield `BOTH_H3_NULL`; direct 1-hop `Text -> TTS` stalls at `+0.1225/+0.1407`; and zero-backprop text write fails `15/15` cells.
 
 #### Facts
 
 - **Stage 0 v4 Speech Mosaic (`144` clips, FIT-centered, `0` peer leakage):** `Qwen3.5-4B` within-carrier variance hit exact `0.00e+00`, while `Whisper-L8` vs `Qwen3-TTS-Tok-L8` hit ambient rigid `O(d)` `+0.3312` unseen carrier (`p = 0.0042`), `+0.8431` unseen seed (`p = 0.0030`), `+0.3392` double-OOD (`p = 0.0042`), `Simultaneous-GPA +0.6423/+0.7248`, `100%` contour LOO, max orth err `5.52e-14`, with the voiceless `F0=0` (`shfsh`) seam pinned at `+0.2105` (`p = 0.1722`).
-- **Exp 01 v5 Sparse Switches (`896` unseen `12.5 Hz` frames, donor evicted):** `17/17` named switches jumped `+0.3152` over best linear (`Whispering L26#1854` `+0.9200` vs `+0.0843`, `Laughing L26#2805` `+0.9275` vs `+0.1096`), whereas `304` dense `L27` units differed by only `+0.0087`.
+- **Exp 01 v5 Sparse Switches (`896` unseen `12.5 Hz` frames, donor evicted):** the 17 named switches gained `+0.3152` in median correlation over the best linear median (`Whispering L26#1854` `+0.9200` vs `+0.0843`, `Laughing L26#2805` `+0.9275` vs `+0.1096`), whereas `304` dense `L27` units differed by only `+0.0087`.
 - **Part 1 v2 & Part 2 v2 Falsifications:** Global text manifolds `M1/M4/M5/M6` failed across `6` banks (`26,796` langs; `M3_PANPHON_PROSODY_4D` near-missed at `p_holm = 0.0519`, `n = 12` OOD families despite Rigid `+0.60..+0.81` beating Ridge `6/6` banks), and 1-hop `Qwen3.5-4B -> TTS 0.6B/1.7B` failed (`+0.1225/+0.1407`, `BOTH_NULL`, isolated switch hints `L26#281 +0.4612`, `L21#1474 +0.4866`).
 
-#### Candidate Universals
+#### A proposed replication
 
-- Frozen speech encoders and talkers share zero-skew rigid `O(d)` prosody orientation and sparse multiplicative switch inner products, while global text manifolds, 1-hop `Text -> TTS`, and dense-unit nonlinear pullbacks falsify under pre-registered controls.
-  - **Kill condition:** Falsified if byte-matched linear probes match `DualWeight_SwiGLU` within `+0.05` on sparse switches, if unseen-carrier speech pairs drop below ambient rigid `r = +0.25` (Holm `p < 0.05`), or if zero-backprop writes clear `>= 0.015` nats.
+Hold out a speaker and the carrier together. Can a byte-matched linear probe come within `0.05` of the gated median on the same named traits? Report the dense block separately.
 
 #### Spoken-Language Scope
 
@@ -181,7 +169,7 @@ For spoken languages, this repository verifies rigid `O(d)` voiced-prosody align
 - **Literal Dialect, Speech Pathology (Incl. Australian/IPA), & Translation Examples (Plain View Above, Live 3-Tokenizer Splits Below):** [docs/slp_dialect_and_translation_examples.md](docs/slp_dialect_and_translation_examples.md)
 - **Pure-CPU `12.5 Hz` Trait Meter CLI:** [demos/audio_trait_meter/README.md](demos/audio_trait_meter/README.md)
 
-### Epistemic Boundary
+## What We Cannot Say
 
 Local checks verify bundle consistency, numeric reconciliation, and SHA-256 parity only and cannot exclude unmodeled confounds.
 

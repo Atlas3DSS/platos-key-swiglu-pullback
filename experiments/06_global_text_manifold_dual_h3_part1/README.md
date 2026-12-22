@@ -1,6 +1,6 @@
 # Experiment 06: Global Text Phylogeny, WALS, and Dual-`H3` Falsification (`PVFT-PLATO-RIGID-PROSODY-MANIFOLD-01` Part 1 v2)
 
-> **Credit First:** First and foremost, we thank **Vivien Cheng** (Stanford Hazy Research) — whose public post on X/Twitter announcing *Plato's Key* initiated this investigation — alongside Jerry Liu, Morris Yau, and Chris Ré (Cheng et al., 2026).
+> We thank Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau and Christopher Ré at Stanford Hazy Research for [Plato's Key](https://github.com/HazyResearch/platos-key).
 
 **Audit Status:** `CODEX_AUDITED_PASS_0_CRIT` (`Part 1 v2`, `GPT-6.3-Astra PASS 0/3/2`)  
 **Pre-Registered Gates:** Base `G_RIGID_MANIFOLD (M1..M4) = FALSIFIED_NO_RIGID_ALIGNMENT`; V2 `G_H3_DUAL_DECOMPOSITION = BOTH_H3_NULL`; `G_INTEGRITY = PASS`

@@ -1,6 +1,6 @@
 # Demo: 12.5 Hz Speech Trait Meter (Read-PASS vs Linear-FAIL)
 
-> **Credit First:** First and foremost, we thank **Vivien Cheng** (Stanford Hazy Research) — whose public post on X/Twitter announcing *Plato's Key* initiated this line of work — alongside Jerry Liu, Morris Yau, and Chris Ré (Cheng et al., 2026) and `areu01or00/qwen-tts-neuron-mapping` (2026).
+> We thank Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau and Christopher Ré at Stanford Hazy Research for [Plato's Key](https://github.com/HazyResearch/platos-key) and [areu01or00](https://github.com/areu01or00/qwen-tts-neuron-mapping) for the speech catalog.
 
 **Status:** Read-side frame traces are finalized from Codex-audited `PVFT-TTS-DIRECTRIDGE-01` (`v5`, `0` critical findings, `0.0` replay error). Paired audible comparison WAV clips from Codex-audited `PVFT-TTS-WRITE-DIAG-01` v2 (`PASS`, `0 CRIT / 0 MOD / 0 MIN`) and the live browser `12.5 Hz` trait meter are live in [docs/index.html](../../docs/index.html).
 

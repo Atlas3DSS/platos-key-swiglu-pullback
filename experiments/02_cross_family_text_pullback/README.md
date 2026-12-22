@@ -1,6 +1,6 @@
 # Experiment 02: Cross-Family Text Pullback & Script/Depth Boundaries (`PVFT-SWIGLU-PULLBACK-02-V5`)
 
-> **Credit First:** First and foremost, we thank **Vivien Cheng** (Stanford Hazy Research) — whose public post on X/Twitter announcing *Plato's Key* initiated this investigation — alongside Jerry Liu, Morris Yau, and Chris Ré (Cheng et al., 2026).
+> We thank Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau and Christopher Ré at Stanford Hazy Research for [Plato's Key](https://github.com/HazyResearch/platos-key).
 
 **Audit Status:** `CODEX_AUDITED_PASS_0_CRIT` (`V5`, `1.11e-16` replay error)  
 **Pre-Registered Gates:** `G_BYTE = FALSIFIED`; `G_XFAM = FALSIFIED`; `G_SCRIPT = FALSIFIED_CROSSFAMILY_RECOVERY`; `G_INTEGRITY = SURVIVED`

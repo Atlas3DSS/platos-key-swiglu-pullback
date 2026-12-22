@@ -1,6 +1,6 @@
 # Experiment 04: Constant-Carrier Zero-Skew Ambient Rigid `O(d)` Speech Prosody Mosaic (`PVFT-TTS-MOSAIC-RIGID-01` Stage 0 v4)
 
-> **Credit First:** First and foremost, we thank **Vivien Cheng** (Stanford Hazy Research) — whose public post on X/Twitter announcing *Plato's Key* initiated this investigation — alongside Jerry Liu, Morris Yau, and Chris Ré (Cheng et al., 2026).
+> We thank Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau and Christopher Ré at Stanford Hazy Research for [Plato's Key](https://github.com/HazyResearch/platos-key).
 
 **Audit Status:** `CODEX_AUDITED_PASS_0_CRIT` (`Stage 0 v4`)  
 **Pre-Registered Gates:** `G_CONSTANT_CARRIER_PURE_PROSODY = SURVIVED` (`3` distinct families on ambient `O(d_max)`); `G_V2_SEAM_ADMISSION = ADMITTED_VERIFIED_SUBGRAPH_GE3`; `G_INTEGRITY = SURVIVED`

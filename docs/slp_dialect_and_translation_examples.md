@@ -1,6 +1,6 @@
 # Plato's Flashlight: Literal Dialect, Clinical Speech Pathology, & Translation Examples
 
-> **Credit First:** Extending *Plato's Key* by **Vivien Cheng, Jerry Liu, Morris Yau, and Chris Re** (**Stanford Hazy Research**, 2026). All examples below are pure CPU tokenizer inspections on public linguistic, clinical speech pathology, and IPA benchmark passages (zero stock weights redistributed, zero private patient data).
+> **Credit First:** Extending *Plato's Key* by **Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau and Christopher Ré** (**Stanford Hazy Research**, 2026). All examples below are pure CPU tokenizer inspections on public linguistic, clinical speech pathology, and IPA benchmark passages (zero stock weights redistributed, zero private patient data).
 
 ---
 
@@ -73,7 +73,7 @@ Measured directly on local `tokenizer.json` files for `Qwen3.5-4B`, `Qwen3-8B`, 
 
 - Ardila, R., et al. (2020). Common Voice: A Massively-Multilingual Speech Corpus. *LREC*.
 - Cassidy, F. G., & Le Page, R. B. (1967/2002). *Dictionary of Jamaican English*.
-- Cheng, V., Liu, J., Yau, M., & Re, C. (2026). *Plato's Key*. Stanford Hazy Research.
+- Cheng, V., Liu, J., Sul, S. H., Baig, Y., Yau, M., & Ré, C. (2026). *Plato's Key*. Stanford Hazy Research.
 - Cox, F., & Palethorpe, S. (2007). Australian English. *Journal of the International Phonetic Association*, 37(3), 341-350.
 - Darley, F. L., Aronson, A. E., & Brown, J. R. (1975). *Motor Speech Disorders*. W. B. Saunders.
 - Deterding, D. (2007). *Singapore English*. Edinburgh University Press.
