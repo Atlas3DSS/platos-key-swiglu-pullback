@@ -183,7 +183,7 @@ def render_audio_cards(audio_cards: List[Dict[str, Any]]) -> str:
             "step1_benchmark",
             "step-1-break-fix",
             (
-                "Unmistakable Proof #1 · Curing a Cross-Model Meltdown "
+                "Control #1: Naive Linear Blowup vs. 61 KB SwiGLU Write Heads "
                 "(A1 &rarr; A2 &rarr; A3)"
             ),
             (
@@ -205,23 +205,24 @@ def render_audio_cards(audio_cards: List[Dict[str, Any]]) -> str:
             ),
             (
                 "The exact same comparison on the short 11-word sentence "
-                "used in Proof #2 and the mild donor edits below."
+                "used in Control #2 and the mild donor edits below."
             ),
         ),
         (
             "step2_whisper",
             "step-2-whisper",
             (
-                "Unmistakable Proof #2 · Solving the Whisper Mystery "
+                "Control #2: Codec vs. Talker-LM Voicing Split "
                 "(Play 06 &rarr; 07 &rarr; 08 Back-to-Back)"
             ),
             (
-                "AI &ldquo;whisper&rdquo; (06) stays 87.5% voiced (quiet "
-                "normal hum). A 1980s pure-air vocal-tract filter (07) hits "
-                "true 0% pitch whisper. Qwen's audio codec ALONE (08, zero "
-                "language model) reproduces that 0% pitch whisper at 0.0% "
-                "WER &mdash; proving the bottleneck lives in the language "
-                "model's brain, not the vocal codec."
+                "AI &ldquo;whisper&rdquo; (06) stays 87.5% pYIN-voiced (quiet "
+                "normal hum, HNR +5.27 dB). A 1980s order-28 LPC vocal-tract "
+                "filter (07) measures 0.0% pYIN-voiced frames (HNR &minus;4.94 dB). "
+                "Qwen's audio codec ALONE (08, zero language model) reproduces "
+                "0.0% pYIN-voiced frames (HNR &minus;4.64 dB, log-mel r = 0.9625, "
+                "0.0% WER), isolating the voicing shift to the talker LM on this "
+                "utterance rather than the vocal codec."
             ),
         ),
         (
@@ -1103,12 +1104,12 @@ def build_html(
         "(<code>1.7B</code>) without retraining, and then <strong>delete the "
         "small model (<code>0 B</code> kept)</strong>. <strong>What to "
         "expect:</strong> Do <em>not</em> listen for theatrical cartoon voice "
-        "acting. Instead, focus on the <strong>two unmistakable human-audible "
-        "proofs</strong> below &mdash; and read our honest notes where "
+        "acting. Instead, focus on the <strong>two primary audible "
+        "controls</strong> below &mdash; and read our honest notes where "
         "effects stay subtle or fail:</p>\n"
         '      <ul class="tour-steps">\n'
-        '        <li><strong><a href="#step-1-break-fix">Proof #1: Curing a '
-        "Cross-Model Meltdown (A1 &rarr; A2 &rarr; A3):</a></strong> Naive "
+        '        <li><strong><a href="#step-1-break-fix">Control #1: Naive '
+        "Linear Blowup vs. 61 KB SwiGLU Heads (A1 &rarr; A2 &rarr; A3):</a></strong> Naive "
         "cross-model copying (<code>A2</code>) melts down mid-sentence "
         "(<code>20.72 s</code>, <code>41.4%</code> words lost, "
         "<code>5.95x</code> raw RMS amplitude blowup, <code>18.18x</code> "
@@ -1118,15 +1119,17 @@ def build_html(
         "clean speech with gentler 24-clip suite mean expressivity than "
         "native <code>0.6B</code> (<code>F0 SD 41.7</code> vs. "
         "<code>51.1 Hz</code>).</li>\n"
-        '        <li><strong><a href="#step-2-whisper">Proof #2: Solving the '
-        "Whisper Mystery (06 &rarr; 07 &rarr; 08):</a></strong> Neural "
+        '        <li><strong><a href="#step-2-whisper">Control #2: Codec vs. '
+        "Talker-LM Voicing Split (06 &rarr; 07 &rarr; 08):</a></strong> Neural "
         "&ldquo;whisper&rdquo; (<code>06</code>) stays <code>87.5%</code> "
-        "voiced hum. A 1980s pure-air filter (<code>07</code>) hits true "
-        "<code>0%</code> pitch whisper. Qwen's audio codec ALONE "
-        "(<code>08</code>, zero language model) reproduces that "
-        "<code>0%</code> pitch whisper at <code>0.0% WER</code> &mdash; "
-        "isolating the failure to the language model's brain, not the vocal "
-        "codec.</li>\n"
+        "pYIN-voiced (<code>HNR +5.27 dB</code>). A 1980s order-28 LPC filter "
+        "(<code>07</code>) measures <code>0.0%</code> pYIN-voiced frames "
+        "(<code>HNR &minus;4.94 dB</code>). Qwen's audio codec ALONE "
+        "(<code>08</code>, zero language model) reproduces "
+        "<code>0.0%</code> pYIN-voiced frames (<code>HNR &minus;4.64 dB</code>, "
+        "<code>log-mel r = 0.9625</code>, <code>0.0% WER</code>), isolating "
+        "the voicing shift to the talker LM on this utterance rather than the "
+        "vocal codec.</li>\n"
         '        <li><strong><a href="#step-3-subtle">Why Clips 04 &amp; 05 '
         "Sound Subtle (Mild Donor Edits):</a></strong> Even inside the "
         "original un-transferred <code>0.6B</code> donor, Laughing "

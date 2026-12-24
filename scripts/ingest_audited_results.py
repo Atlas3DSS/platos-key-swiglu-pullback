@@ -609,7 +609,7 @@ def ingest_exp05_part2(
             "study_id",
             "PVFT-PLATO-RIGID-PROSODY-MANIFOLD-01",
         ),
-        "part_id": raw.get("part_id", "part2_quincy_tts"),
+        "part_id": raw.get("part_id", "part2_v100_tts"),
         "revision_id": raw.get("revision_id", "v2"),
         "audit_status": audit_status,
         "corpus_split": raw.get("corpus_split", {}),

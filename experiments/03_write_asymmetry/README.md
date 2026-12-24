@@ -25,7 +25,7 @@ All three arms ran with donor `0.6B-Base` evicted before host loading (`4,417,71
 
 ## 2. Prior Write-Asymmetry Boundaries
 
-- **Prior Text Write Cartridges (`405B_NO_GO_READ_ONLY`):** `0/15` cells cleared `>= 0.015` nats on frozen `Qwen3.8-27B` post-`L31` (`S4 = -0.0021`, `S5 = -0.0050` vs native `R2-2a = -0.4013` nats; waking leak `3.93e-15..6.16e-14`, `0` regressions).
+- **Prior Text Write Cartridges (`405B_NO_GO_READ_ONLY`, archived pre-`<=4B`-cap historical read-only negative):** `0/15` cells cleared `>= 0.015` nats on frozen `Qwen3.5-27B` post-`L31` (`H=5120`; corrected from prior typo label `Qwen3.8-27B`; `S4 = -0.0021`, `S5 = -0.0050` vs native `R2-2a = -0.4013` nats; waking leak `3.93e-15..6.16e-14`, `0` regressions). All `>= 27B` models remain strictly frozen with zero active write interventions; active write diagnostics (`Arm C`, `1.7B`) stay `<= 4B` and require explicit `Toggle-OFF = 0.0` verification for any active deployment (the upstream Priority-2 bundle evaluated unedited `1.7B` control separately without logging a dedicated tensor-level `Toggle-OFF` diff).
 - **Prior Track-B Speech Write Pilot (`H_P3_WRITE_FAIL`):** `2/5 = 40.0%` direction match (`beta_nudge = 3.0`, `alpha_400 = 6.0`, `n = 6`); `Edit400` `+7.7067 s`, WER `0.0057 -> 0.1437`.
 - **`GMT M2` Local Needle Field (`SCOPED_HOME_ONLY_KILLED_GENERAL`):** Beat global ridge on home glide `R1` (`NRMSE 0.0182/0.0207` vs `0.1933`) yet failed rank-starved (`R2`: `0.7487/0.6893` vs `0.3035`), orientation-cut (`R3`), and OOD (`R4`) regimes.
 

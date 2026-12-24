@@ -52,12 +52,18 @@ Interactive zero-CDN lab companion: [Plato's Flashlight Interactive Lab](https:/
 ### Target System & Hardware
 
 - **Local Verification, Figure Generation & Trait Meter (This Repository):**
-  - **Hardware:** Standard CPU-only workstation or CI runner (`x86_64` or `arm64`), `>= 512 MB` RAM, zero GPU required (`CUDA_VISIBLE_DEVICES=`), zero internet or CDN access required.
+  - **Hardware:** Standard CPU-only workstation or CI runner (`x86_64` or `arm64`), `>= 512 MB` RAM, zero GPU required (`CUDA_VISIBLE_DEVICES=`), zero internet or CDN access required. Verified locally on `AMD Ryzen 9 5900XT 16-Core` (`62 GiB` RAM, Ubuntu 24.04, Python `3.12.3`).
   - **Operating System:** Linux (tested on Ubuntu 24.04), macOS, or Windows with standard POSIX `sha256sum` (or Python's `hashlib` via `scripts/verify_repo.py`).
   - **Runtime & Packages:** Python `>= 3.10` (verified on Python `3.12.3`), `numpy>=1.26.0,<3.0.0` (tested `2.4.3`), `matplotlib>=3.8.0,<4.0.0` (tested `3.10.8`), and `Pillow>=10.0.0,<13.0.0` (tested `12.1.1`), declared in [pyproject.toml](pyproject.toml) and [requirements.txt](requirements.txt).
-  - **Wall-Clock Budget:** Under `15 s` on a single CPU core for deterministic `300 DPI` figure rebuilds, full integrity verification, `unittest` execution, and `SHA256SUMS.txt` checking.
-- **Upstream Activation Extraction & Audio Synthesis (Audit Provenance Only):**
+  - **Wall-Clock Budget:** Under `15 s` on a single CPU core (`~1.5 s` for `scripts/verify_repo.py` + `8`-test `unittest` suite on Ryzen 9 5900XT) for deterministic `300 DPI` figure rebuilds, full integrity verification, `unittest` execution, and `SHA256SUMS.txt` checking.
+- **Upstream Activation Extraction & Audio Synthesis (Audit Provenance & Recorded Compute):**
   - Upstream GPU runs that produced the audited CSV/JSON tables and `24 kHz` WAV clips evaluated frozen `Qwen3-TTS-12Hz-0.6B-Base`, `Qwen3-TTS-12Hz-1.7B-Base`, `Qwen3-TTS-Tokenizer-12Hz`, `Whisper-small.en`, `WavLM-base-plus-sv`, `Qwen3.5-4B`, and `Gemma-4` text models under CUDA inference with donor weights evicted prior to cross-model scoring. No stock model weights are distributed in this repository.
+  - **Recorded upstream VRAM & wall-clock measurements (exact values logged in bundled JSONs; unlogged fields marked explicitly rather than estimated):**
+    - `Exp 02` ([results_summary.json](experiments/02_cross_family_text_pullback/results_summary.json)): Peak VRAM `161.92 MiB` (embedding baseline), `8,865.82 MiB` (`Qwen3.5-4B`), `15,322.77 MiB` (`gemma-4-E4B-it`), `15,785.04 MiB` (`Qwen3-8B`), with `gpu_null_toggle_replay_max_abs_diff = 0.0`.
+    - `Exp 03` ([results_summary.json](experiments/03_write_asymmetry/results_summary.json), [reverse_tok12hz_whisper_split.json](experiments/03_write_asymmetry/reverse_tok12hz_whisper_split.json)): Reverse Tokenizer-12Hz causal split wall-clock `58.436 s` (`0.1108..0.1834 s` per clip encode/decode, `14.69 MiB` VRAM pre-tokenizer); Arm C serialized payload `61,448 B` FP16 (`67,192 B` NPZ, `32,784 B` active Edit400 FP32). Exact GPU SKU and total wall-clock/peak-VRAM for the main 384-WAV synthesis run were not logged in the upstream bundle.
+    - `Exp 04` ([results_summary.json](experiments/04_speech_prosody_mosaic_stage0/results_summary.json)): Peak VRAM `408.93 MiB`, `424.06 MiB`, `538.92 MiB`, `8,668.14 MiB` across the four workers (`post_exit_vram_mib = 0.0` verified after every subprocess).
+    - `Exp 01` & `Exp 05`: Exact GPU SKU, peak VRAM, and wall-clock runtimes were not logged inside those two upstream summary JSONs (`not_logged_in_upstream_bundle`); `separate_subprocesses_vram_zero = true` and `zero_weight_drift = true` were verified.
+  - **Active `<= 4B` Intervention Cap & `>= 27B` Freeze Policy:** Active write diagnostics (`Arm C`, `Qwen3-TTS-1.7B`) remain strictly `<= 4B` and require explicit `Toggle-OFF = 0.0` parity for any active deployment; the historical `Qwen3.5-27B` negative boundary in [experiments/03_write_asymmetry/boundary_summary.json](experiments/03_write_asymmetry/boundary_summary.json) is archived read-only (`0/15`, `405B_NO_GO_READ_ONLY`, zero active writes). See [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) for full prior-art attribution.
 
 ### Data Provenance & Known Limitations
 
@@ -93,7 +99,7 @@ python3 -m pip install --upgrade pip
 python3 -m pip install -r requirements.txt
 ```
 
-3. **Verify SHA-256 integrity across all `95` tracked files:**
+3. **Verify SHA-256 integrity across all `96` tracked files:**
 
 ```bash
 sha256sum --strict -c SHA256SUMS.txt
@@ -151,7 +157,7 @@ For spoken languages, this repository verifies rigid `O(d)` voiced-prosody align
 ### Companion Releases and Drill-Down Index
 
 - **Derived Keys & Links Registry:** Derived square `Q_ambient` rigid orthogonal maps and Simultaneous-GPA consensus bases ship on Hugging Face (`Atlas3D/platos-flashlight-speech-stage0-keys`, Apache-2.0, zero stock weights), and the thin links-only falsification ledger ships in `Atlas3DSS/frm-falsified-maybes`.
-- **Pure-CPU Reproducibility & Packaging:** All five `300 DPI` figures rebuild deterministically from local sanitized CSVs with zero PNG text chunks, Apache-2.0 + Axiom-0 / MITNC-1.0 [LICENSE](LICENSE), packaging manifests ([pyproject.toml](pyproject.toml), [requirements.txt](requirements.txt), [.gitignore](.gitignore)), and [SHA256SUMS.txt](SHA256SUMS.txt) parity across all `95` tracked files (`docs/media/beat_{0..3}_*.{gif,mp4}` included).
+- **Pure-CPU Reproducibility & Packaging:** All five `300 DPI` figures rebuild deterministically from local sanitized CSVs with zero PNG text chunks, Apache-2.0 + Axiom-0 / MITNC-1.0 [LICENSE](LICENSE), [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md), packaging manifests ([pyproject.toml](pyproject.toml), [requirements.txt](requirements.txt), [.gitignore](.gitignore)), and [SHA256SUMS.txt](SHA256SUMS.txt) parity across all `96` tracked files (`docs/media/beat_{0..3}_*.{gif,mp4}` included).
 
 **Backing links:** [Exp 01](experiments/01_speech_switch_pullback/README.md) | [Exp 02](experiments/02_cross_family_text_pullback/README.md) | [Exp 03](experiments/03_write_asymmetry/README.md) | [Exp 04](experiments/04_speech_prosody_mosaic_stage0/README.md) | [Exp 05](experiments/05_speech_talker_vs_text_tts_part2/README.md) | [Exp 06](experiments/06_global_text_manifold_dual_h3_part1/README.md) | [Verify Script](scripts/verify_repo.py)
 

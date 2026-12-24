@@ -7,7 +7,24 @@
     "Public CSV sanitization: internal Arm A label was normalized to arm_a_raw_rback_naive with zero change to any numerical metric."
   ],
   "audit_status": "CODEX_AUDITED_PASS_0_CRIT_0_MOD_0_MIN",
+  "active_intervention_policy": {
+    "arm_c_host_params_b": 1.7,
+    "arm_c_within_4b_cap": true,
+    "max_active_params_b": 4.0,
+    "toggle_off_parity_status": "unedited_1p7b_control_evaluated_separately_tensor_diff_not_logged_in_upstream_bundle_required_0_0_for_active_deployment"
+  },
   "certifies_zero_unknowns": false,
+  "upstream_compute_provenance": {
+    "donor_evicted_before_host_load": true,
+    "gpu_model_recorded_in_bundle": "not_logged_in_upstream_bundle (CUDA inference on frozen Qwen3-TTS-12Hz-0.6B-Base, 1.7B-Base, and Tokenizer-12Hz)",
+    "peak_vram_mib_recorded_in_bundle": "not_logged_in_upstream_bundle (reverse_tok12hz_whisper_split.json logs vram_allocated_before_tokenizer_mib=14.6885)",
+    "reverse_tok12hz_per_clip_encode_decode_wall_s_range": [
+      0.1108,
+      0.1834
+    ],
+    "reverse_tok12hz_tokenizer_test_wall_s": 58.436,
+    "main_384wav_wall_clock_s_recorded_in_bundle": "not_logged_in_upstream_bundle"
+  },
   "corpus_and_provenance": {
     "arm_c_heads_only_bytes": 67192,
     "arm_c_heads_only_fp16_payload_bytes": 61448,

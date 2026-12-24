@@ -11,6 +11,13 @@
     "status": "CODEX_AUDITED_PASS_0_CRIT_0_MOD_0_MIN",
     "study_id": "PVFT-TTS-WRITE-DIAG-01-V2"
   },
+  "active_intervention_policy": {
+    "arm_c_host_params_b": 1.7,
+    "arm_c_within_4b_cap": true,
+    "frozen_ge_27b_zero_active_writes": true,
+    "max_active_params_b": 4.0,
+    "toggle_off_parity_status": "Arm C runs on 1.7B (<=4B) with unedited 1.7B control evaluated separately (overall WER 0.0074, Edit400 delta 0.00s, RMS 1.00x); explicit numerical Toggle-OFF=0.0 tensor diff was not separately logged in the upstream Priority-2 WAV bundle and is required fail-closed for any active deployment."
+  },
   "certifies_zero_unknowns": false,
   "prior_audited_write_boundaries": {
     "gmt_m2_local_needle_field_boundary": {
@@ -59,13 +66,15 @@
       "regimes_tested": 5
     },
     "prior_text_write_cartridge_study": {
+      "active_deployment_claim": false,
       "best_s4_zero_backprop_delta_nats": -0.0021,
       "best_s5_scalar_recal_delta_nats": -0.005,
       "donor_mathspec_self_delta_nats": -0.197,
+      "frozen_ge_27b_zero_active_writes": true,
       "h_s2_cells_passed": 0,
       "h_s2_cells_total": 15,
       "h_s2_threshold_nats": 0.015,
-      "host_model": "Qwen3.8-27B (post-L31, H=5120)",
+      "host_model": "Qwen3.5-27B (post-L31, H=5120; corrected from prior typo label Qwen3.8-27B)",
       "native_host_r2_2a_delta_nats": -0.4013,
       "p_def95_waking_protection": {
         "micro_eval_24_regressions": 0,
@@ -74,6 +83,8 @@
         "q_prot_leak_fro_max": 6.16e-14,
         "q_prot_leak_fro_min": 3.93e-15
       },
+      "policy_note": "Archived pre-<=4B-cap historical negative boundary (0/15 cells, 405B_NO_GO_READ_ONLY) preserved without deletion. All >= 27B models remain strictly frozen with zero active write interventions and no active Toggle-OFF=0.0 deployment claim.",
+      "policy_status": "archived_pre_4b_cap_historical_readonly_negative",
       "s5_audit_note": "S5 ran 24 single-pass steps over 49 training batches (<0.5 epoch); step-0-to-23 fluctuations reflected stock batch difficulty variance rather than overfitting.",
       "verdict": "405B_NO_GO_READ_ONLY"
     },

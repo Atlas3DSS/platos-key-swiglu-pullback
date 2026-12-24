@@ -427,9 +427,15 @@
       "zero_weight_drift": true
     }
   },
-  "part_id": "PART2_QUINCY_TTS",
+  "part_id": "PART2_V100_TTS",
   "revision_id": "v2",
   "schema": "platos_key_swiglu_pullback.exp05_part2_talker_vs_text_tts/v1",
+  "upstream_compute_provenance": {
+    "gpu_model_recorded_in_bundle": "not_logged_in_upstream_bundle (CUDA V100-class multi-subprocess run with separate_subprocesses_vram_zero=true)",
+    "peak_vram_mib_recorded_in_bundle": "not_logged_in_upstream_bundle",
+    "wall_clock_s_recorded_in_bundle": "not_logged_in_upstream_bundle",
+    "zero_weight_drift_verified": true
+  },
   "stratified_slices": {
     "ENGLISH_ARCTIC_72_24": {
       "qwen4b_l19_to_tts06b_17traits": {

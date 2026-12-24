@@ -11,6 +11,12 @@
   },
   "audit_status": "CODEX_AUDITED_PASS_0_CRIT",
   "certifies_zero_unknowns": false,
+  "upstream_compute_provenance": {
+    "donor_evicted_before_host_load": true,
+    "gpu_model_recorded_in_bundle": "not_logged_in_upstream_bundle (CUDA inference on frozen Qwen3-TTS-12Hz-0.6B-Base and 1.7B-Base)",
+    "peak_vram_mib_recorded_in_bundle": "not_logged_in_upstream_bundle",
+    "wall_clock_s_recorded_in_bundle": "not_logged_in_upstream_bundle"
+  },
   "corpus_split": {
     "codec_clock_exact_hz": 12.5,
     "codec_clock_marketing_hz": 12,
