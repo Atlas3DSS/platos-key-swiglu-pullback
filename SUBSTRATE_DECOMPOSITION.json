@@ -1,0 +1,144 @@
+{
+  "schema": "atlas_phase2_substrate_decomposition/v1",
+  "repo": "platos-key-swiglu-pullback",
+  "phase": "t1_to_t2",
+  "status": "DECOMPOSED_PUSHED_DOWN",
+  "certifies_zero_unknowns": false,
+  "t1_commit_sha": "8f3e5d4",
+  "runtime_neural_tier_t3": {
+    "present_in_repo_code": false,
+    "toggle_off_max_abs_diff": 0.0,
+    "notes": "Offline verification, figure rendering, and 12.5 Hz trait meter operate strictly on precomputed CSV/JSON traces (0 neural weights, 0 VRAM, 0 runtime neural FLOPs). Upstream evaluated architectures (<=4B active models) are documented in experiments/ results only."
+  },
+  "pushdowns_executed": [
+    {
+      "id": "PD1_DEDUP_AND_STDLIB_RANK_SPEARMAN",
+      "from_tier": "T2_NUMPY_DUPLICATED",
+      "to_tier": "T2_LOW_LEVEL_KERNEL",
+      "files_changed": [
+        "scripts/atomic_stdlib.py",
+        "demos/audio_trait_meter/render_trait_meter.py",
+        "scripts/build_figures.py",
+        "scripts/ingest_audited_results.py"
+      ],
+      "description": "Extracted single canonical pure-stdlib rankdata, spearman_r, load_csv_rows, and rewrite_clean_png_300dpi_bytes into scripts/atomic_stdlib.py; eliminated top-level numpy import from demos/audio_trait_meter/render_trait_meter.py and eliminated all 3 AST exact/alpha duplicate functions across scripts and demos.",
+      "measured_delta": {
+        "t0_exact_dup_funcs_before": 3,
+        "t0_exact_dup_funcs_after": 0,
+        "t1_alpha_dup_funcs_before": 3,
+        "t1_alpha_dup_funcs_after": 0,
+        "raw_loc_before": 4891,
+        "raw_loc_after": 4853,
+        "nontrivial_lines_before": 3945,
+        "nontrivial_lines_after": 3873,
+        "trait_meter_cli_rss_kib_before": 29440,
+        "trait_meter_cli_rss_kib_after": 15104,
+        "trait_meter_cli_rss_cut_pct": 48.7,
+        "trait_meter_cli_wall_s_before": 0.12,
+        "trait_meter_cli_wall_s_after": 0.06,
+        "parity_checks_n": 51,
+        "parity_max_abs_diff": 0.0
+      },
+      "kill_predicate": "Any non-zero Spearman diff (>1e-12) across 17 traits x 3 decoders, any verify_repo.py or unittest failure, or any scan FAIL."
+    }
+  ],
+  "modules": {
+    "scripts/atomic_stdlib.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Pure Python stdlib (csv, math, struct, zlib)",
+      "functions": {
+        "load_csv_rows": "T2_LOW_LEVEL_KERNEL",
+        "rankdata": "T2_LOW_LEVEL_KERNEL",
+        "spearman_r": "T2_LOW_LEVEL_KERNEL",
+        "rewrite_clean_png_300dpi_bytes": "T0_VL_EXACT"
+      }
+    },
+    "demos/audio_trait_meter/render_trait_meter.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Pure Python stdlib for CLI summary; optional lazy matplotlib for PNG export",
+      "functions": {
+        "load_utterance_traces": "T2_LOW_LEVEL_KERNEL",
+        "summarize_utterance": "T2_LOW_LEVEL_KERNEL",
+        "_rewrite_clean_png_300dpi": "T0_VL_EXACT",
+        "render_meter_png": "T2_LOW_LEVEL_KERNEL",
+        "main": "T2_LOW_LEVEL_KERNEL"
+      }
+    },
+    "scripts/verify_repo.py": {
+      "tier": "T0_VL_EXACT",
+      "substrate": "Pure Python stdlib cryptographic SHA-256, PNG CRC32, regex leak guard, and CSV/JSON reconciliation",
+      "functions": {
+        "runtime_identity_tokens": "T0_VL_EXACT",
+        "iter_repo_files": "T0_VL_EXACT",
+        "sha256_file": "T0_VL_EXACT",
+        "count_four_word_metrics": "T1_NGRAM_LUT",
+        "inspect_png": "T0_VL_EXACT",
+        "_walk_code_consts": "T0_VL_EXACT",
+        "scan_text_for_leaks": "T1_NGRAM_LUT",
+        "scan_repo_leaks": "T0_VL_EXACT",
+        "verify_sha256sums": "T0_VL_EXACT",
+        "verify_showcase_html": "T0_VL_EXACT",
+        "reconcile_experiment_data": "T0_VL_EXACT",
+        "verify_all": "T0_VL_EXACT",
+        "main": "T0_VL_EXACT"
+      }
+    },
+    "scripts/build_audio_showcase.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Pure Python stdlib static zero-CDN HTML/JS/CSS emitter",
+      "functions": {
+        "extract_meter_payload": "T2_LOW_LEVEL_KERNEL",
+        "_render_one_card": "T2_LOW_LEVEL_KERNEL",
+        "render_audio_cards": "T2_LOW_LEVEL_KERNEL",
+        "_render_reel_block": "T2_LOW_LEVEL_KERNEL",
+        "_render_css": "T0_VL_EXACT",
+        "_render_script": "T2_LOW_LEVEL_KERNEL",
+        "build_html": "T2_LOW_LEVEL_KERNEL",
+        "main": "T2_LOW_LEVEL_KERNEL"
+      }
+    },
+    "scripts/build_figures.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "CPU-only offline Matplotlib/Pillow/NumPy publication figure renderer (optional offline build tool)",
+      "functions": {
+        "_style_ax": "T2_LOW_LEVEL_KERNEL",
+        "save_clean_png": "T0_VL_EXACT",
+        "build_fig_architecture": "T2_LOW_LEVEL_KERNEL",
+        "build_fig1_mechanistic_split": "T2_LOW_LEVEL_KERNEL",
+        "build_fig2_12hz_trait_meter": "T2_LOW_LEVEL_KERNEL",
+        "build_fig3_gemma4_depth_and_script_boundaries": "T2_LOW_LEVEL_KERNEL",
+        "build_fig4_speech_mosaic_and_manifolds": "T2_LOW_LEVEL_KERNEL",
+        "build_all": "T2_LOW_LEVEL_KERNEL",
+        "main": "T2_LOW_LEVEL_KERNEL"
+      }
+    },
+    "scripts/ingest_audited_results.py": {
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Pure Python stdlib allowlist sanitizer and experiment summary builder",
+      "functions": {
+        "_opt_float": "T2_LOW_LEVEL_KERNEL",
+        "_sanitize_model_provenance_exp02": "T0_VL_EXACT",
+        "ingest_exp01": "T2_LOW_LEVEL_KERNEL",
+        "ingest_exp02": "T2_LOW_LEVEL_KERNEL",
+        "ingest_exp04_stage0": "T2_LOW_LEVEL_KERNEL",
+        "ingest_exp05_part2": "T2_LOW_LEVEL_KERNEL",
+        "ingest_exp06_part1": "T2_LOW_LEVEL_KERNEL",
+        "main": "T2_LOW_LEVEL_KERNEL"
+      }
+    },
+    "tests/test_repo_integrity.py": {
+      "tier": "T0_VL_EXACT",
+      "substrate": "Pure Python stdlib unittest integrity gate",
+      "functions": {
+        "TestRepoIntegrity.test_01_license_exact": "T0_VL_EXACT",
+        "TestRepoIntegrity.test_02_status_json_and_epistemic_flags": "T0_VL_EXACT",
+        "TestRepoIntegrity.test_03_generic_zero_leak_and_prose_hygiene": "T0_VL_EXACT",
+        "TestRepoIntegrity.test_04_png_crc_phys_zero_text_and_zero_jitter": "T0_VL_EXACT",
+        "TestRepoIntegrity.test_05_data_reconciliation_and_showcase": "T0_VL_EXACT",
+        "TestRepoIntegrity.test_06_word_budgets_and_relative_links": "T0_VL_EXACT",
+        "TestRepoIntegrity.test_07_demo_trait_meter_pure_cpu_and_no_pycache": "T0_VL_EXACT",
+        "TestRepoIntegrity.test_08_sha256sums_complete_and_valid": "T0_VL_EXACT"
+      }
+    }
+  }
+}

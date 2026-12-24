@@ -7,13 +7,11 @@ metadata chunks.
 """
 from __future__ import annotations
 
-import csv
 import json
 import pathlib
 import statistics
-import struct
-import zlib
-from typing import Any, Dict, List, Sequence, Tuple
+import sys
+from typing import Any, Dict, List, Tuple
 
 import matplotlib
 
@@ -21,6 +19,18 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
+
+_SCRIPTS_DIR = str(pathlib.Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from atomic_stdlib import (
+    TEXT_PNG_CHUNKS,
+    load_csv_rows,
+    rankdata as _rankdata,
+    rewrite_clean_png_300dpi_bytes,
+    spearman_r,
+)
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 EXP01_DIR = REPO_ROOT / "experiments" / "01_speech_switch_pullback"
@@ -43,54 +53,6 @@ OI = {
     "reddish_purple": "#CC79A7",
     "grey": "#7F8C8D",
 }
-
-TEXT_PNG_CHUNKS = {b"tEXt", b"zTXt", b"iTXt"}
-
-
-def _rankdata(values: Sequence[float]) -> np.ndarray:
-    """Compute 1-indexed average-tie ranks using stable mergesort.
-
-    Args:
-        values: Input numeric sequence.
-
-    Returns:
-        One-dimensional ``float64`` array of average ranks matching ``values``.
-    """
-    arr = np.asarray(values, dtype=np.float64)
-    order = np.argsort(arr, kind="mergesort")
-    ranks = np.empty(len(arr), dtype=np.float64)
-    i = 0
-    while i < len(arr):
-        j = i
-        while j + 1 < len(arr) and arr[order[j + 1]] == arr[order[i]]:
-            j += 1
-        avg_rank = 0.5 * (i + j) + 1.0
-        for k in range(i, j + 1):
-            ranks[order[k]] = avg_rank
-        i = j + 1
-    return ranks
-
-
-def spearman_r(x: Sequence[float], y: Sequence[float]) -> float:
-    """Compute Spearman rank correlation between two equal-length sequences.
-
-    Args:
-        x: First numeric sequence.
-        y: Second numeric sequence.
-
-    Returns:
-        Spearman correlation coefficient in ``[-1.0, 1.0]``, or ``0.0`` when
-        either sequence has zero variance.
-    """
-    rx = _rankdata(x)
-    ry = _rankdata(y)
-    rx = rx - rx.mean()
-    ry = ry - ry.mean()
-    denom = float(np.sqrt(np.sum(rx * rx) * np.sum(ry * ry)))
-    if denom == 0.0:
-        return 0.0
-    return float(np.sum(rx * ry) / denom)
-
 
 def _style_ax(ax: plt.Axes) -> None:
     """Apply consistent publication spine and tick styling to an axis.
@@ -139,66 +101,14 @@ def save_clean_png(
 
     raw = tmp_path.read_bytes()
     tmp_path.unlink()
-    if raw[:8] != b"\x89PNG\r\n\x1a\n":
-        raise ValueError(f"Invalid PNG signature generated for {out_path}")
-
-    out = bytearray(b"\x89PNG\r\n\x1a\n")
-    pos = 8
-    phys_written = False
-    phys_payload = struct.pack(">IIB", 11811, 11811, 1)
-    phys_crc = zlib.crc32(b"pHYs" + phys_payload) & 0xFFFFFFFF
-    phys_chunk = (
-        struct.pack(">I", len(phys_payload))
-        + b"pHYs"
-        + phys_payload
-        + struct.pack(">I", phys_crc)
-    )
-
-    width = 0
-    height = 0
-    while pos + 8 <= len(raw):
-        length = struct.unpack(">I", raw[pos : pos + 4])[0]
-        ctype = raw[pos + 4 : pos + 8]
-        cdata = raw[pos + 8 : pos + 8 + length]
-        pos += 12 + length
-        if ctype in TEXT_PNG_CHUNKS or ctype == b"pHYs":
-            continue
-        if ctype == b"IHDR":
-            width, height = struct.unpack(">II", cdata[:8])
-        crc = zlib.crc32(ctype + cdata) & 0xFFFFFFFF
-        out.extend(
-            struct.pack(">I", length)
-            + ctype
-            + cdata
-            + struct.pack(">I", crc)
-        )
-        if ctype == b"IHDR" and not phys_written:
-            out.extend(phys_chunk)
-            phys_written = True
-
-    out_path.write_bytes(bytes(out))
+    clean_bytes, width, height = rewrite_clean_png_300dpi_bytes(raw)
+    out_path.write_bytes(clean_bytes)
     return {
         "path": str(out_path.relative_to(REPO_ROOT)),
         "width": width,
         "height": height,
         "phys": [11811, 11811],
     }
-
-
-def load_csv_rows(path: pathlib.Path) -> List[Dict[str, str]]:
-    """Read a UTF-8 CSV file into a list of row dictionaries.
-
-    Args:
-        path: Path to the CSV file.
-
-    Returns:
-        List of row dictionaries keyed by header column names.
-
-    Raises:
-        OSError: If ``path`` cannot be read.
-    """
-    with path.open(encoding="utf-8", newline="") as fh:
-        return list(csv.DictReader(fh))
 
 
 def build_fig_architecture() -> Dict[str, Any]:

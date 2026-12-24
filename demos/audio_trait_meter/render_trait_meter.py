@@ -13,13 +13,20 @@ import argparse
 import csv
 import json
 import pathlib
-import struct
-import zlib
-from typing import Dict, List, Sequence, Tuple
-
-import numpy as np
+import sys
+from typing import Dict, List, Tuple
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
+_SCRIPTS_DIR = str(REPO_ROOT / "scripts")
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from atomic_stdlib import (
+    rankdata as _rankdata,
+    rewrite_clean_png_300dpi_bytes,
+    spearman_r,
+)
+
 DEFAULT_CSV = (
     REPO_ROOT
     / "experiments"
@@ -35,51 +42,6 @@ OKABE_ITO = {
     "ridge": "#D55E00",
     "twoln": "#CC79A7",
 }
-
-
-def _rankdata(values: Sequence[float]) -> np.ndarray:
-    """Compute average-tie ranks (1-indexed) using a stable mergesort.
-
-    Args:
-        values: Input sequence of numeric observations.
-
-    Returns:
-        One-dimensional ``float64`` array of average ranks matching ``values``.
-    """
-    arr = np.asarray(values, dtype=np.float64)
-    order = np.argsort(arr, kind="mergesort")
-    ranks = np.empty(len(arr), dtype=np.float64)
-    i = 0
-    while i < len(arr):
-        j = i
-        while j + 1 < len(arr) and arr[order[j + 1]] == arr[order[i]]:
-            j += 1
-        avg_rank = 0.5 * (i + j) + 1.0
-        for k in range(i, j + 1):
-            ranks[order[k]] = avg_rank
-        i = j + 1
-    return ranks
-
-
-def spearman_r(x: Sequence[float], y: Sequence[float]) -> float:
-    """Compute Spearman rank correlation between two equal-length sequences.
-
-    Args:
-        x: First numeric sequence.
-        y: Second numeric sequence.
-
-    Returns:
-        Spearman rank correlation coefficient in ``[-1.0, 1.0]``, or ``0.0``
-        when either sequence has zero variance.
-    """
-    rx = _rankdata(x)
-    ry = _rankdata(y)
-    rx = rx - rx.mean()
-    ry = ry - ry.mean()
-    denom = float(np.sqrt(np.sum(rx * rx) * np.sum(ry * ry)))
-    if denom == 0.0:
-        return 0.0
-    return float(np.sum(rx * ry) / denom)
 
 
 def load_utterance_traces(
@@ -169,38 +131,8 @@ def _rewrite_clean_png_300dpi(png_path: pathlib.Path) -> None:
     Raises:
         ValueError: If ``png_path`` does not start with a valid PNG signature.
     """
-    raw = png_path.read_bytes()
-    if raw[:8] != b"\x89PNG\r\n\x1a\n":
-        raise ValueError(f"Invalid PNG signature: {png_path}")
-    out = bytearray(b"\x89PNG\r\n\x1a\n")
-    pos = 8
-    phys_written = False
-    phys_payload = struct.pack(">IIB", 11811, 11811, 1)
-    phys_crc = zlib.crc32(b"pHYs" + phys_payload) & 0xFFFFFFFF
-    phys_chunk = (
-        struct.pack(">I", len(phys_payload))
-        + b"pHYs"
-        + phys_payload
-        + struct.pack(">I", phys_crc)
-    )
-    while pos + 8 <= len(raw):
-        length = struct.unpack(">I", raw[pos : pos + 4])[0]
-        ctype = raw[pos + 4 : pos + 8]
-        cdata = raw[pos + 8 : pos + 8 + length]
-        pos += 12 + length
-        if ctype in (b"tEXt", b"zTXt", b"iTXt", b"pHYs"):
-            continue
-        crc = zlib.crc32(ctype + cdata) & 0xFFFFFFFF
-        out.extend(
-            struct.pack(">I", length)
-            + ctype
-            + cdata
-            + struct.pack(">I", crc)
-        )
-        if ctype == b"IHDR" and not phys_written:
-            out.extend(phys_chunk)
-            phys_written = True
-    png_path.write_bytes(bytes(out))
+    clean_bytes, _, _ = rewrite_clean_png_300dpi_bytes(png_path.read_bytes())
+    png_path.write_bytes(clean_bytes)
 
 
 def render_meter_png(
@@ -234,22 +166,10 @@ def render_meter_png(
     )
     for ax, nid in zip(axes, DEFAULT_NEURONS):
         rows = traces[nid]
-        t_s = np.array(
-            [int(r["frame_in_utt"]) * EXACT_FRAME_DURATION_S for r in rows],
-            dtype=np.float64,
-        )
-        truth = np.array(
-            [float(r["donor_true_fp32"]) for r in rows],
-            dtype=np.float64,
-        )
-        dual = np.array(
-            [float(r["pred_dualweight_swiglu"]) for r in rows],
-            dtype=np.float64,
-        )
-        ridge = np.array(
-            [float(r["pred_direct_ridge"]) for r in rows],
-            dtype=np.float64,
-        )
+        t_s = [int(r["frame_in_utt"]) * EXACT_FRAME_DURATION_S for r in rows]
+        truth = [float(r["donor_true_fp32"]) for r in rows]
+        dual = [float(r["pred_dualweight_swiglu"]) for r in rows]
+        ridge = [float(r["pred_direct_ridge"]) for r in rows]
         r_dual = spearman_r(truth, dual)
         r_ridge = spearman_r(truth, ridge)
         ax.plot(

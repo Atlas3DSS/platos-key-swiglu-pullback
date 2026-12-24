@@ -14,9 +14,15 @@ import pathlib
 import re
 import shutil
 import statistics
+import sys
 from typing import Any, Dict, List, Optional
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+_SCRIPTS_DIR = str(pathlib.Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from atomic_stdlib import load_csv_rows as _read_csv
 
 TEST_C_SOURCE_ALIAS = {
     "native_qwen_l19": "native_qwen_l19",
@@ -39,22 +45,6 @@ METHOD_KEY_TO_LABEL = {
     "naive_same_index": "Naive_SameIndex",
     "random_matched": "Matched_Random_Direction",
 }
-
-
-def _read_csv(path: pathlib.Path) -> List[Dict[str, str]]:
-    """Read a UTF-8 CSV file into a list of row dictionaries.
-
-    Args:
-        path: Path to the CSV file.
-
-    Returns:
-        List of dictionaries keyed by CSV header column names.
-
-    Raises:
-        OSError: If ``path`` cannot be opened for reading.
-    """
-    with path.open(encoding="utf-8", newline="") as fh:
-        return list(csv.DictReader(fh))
 
 
 def _opt_float(val: str) -> Optional[float]:
